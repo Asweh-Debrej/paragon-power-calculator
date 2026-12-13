@@ -24,9 +24,12 @@ const toInput = (x: Record<string, number>): PowerInput => ({
 
 describe('degree thresholds (handoff degree-boundaries.csv)', () => {
   it('has 200 rows', () => expect(csv).toHaveLength(200));
-  it.each(csv.map((l: string) => l.split(',').map(Number) as [number, number]))('power %i is degree %i', (power: number, deg: number) => {
-    expect(degreeFor(profile, power)).toBe(deg);
-  });
+  it.each(csv.map((l: string) => l.split(',').map(Number) as [number, number]))(
+    'power %i is degree %i',
+    (power: number, deg: number) => {
+      expect(degreeFor(profile, power)).toBe(deg);
+    },
+  );
   it('matches the handoff threshold table exactly', () => {
     const handoff = JSON.parse(readFileSync('docs/handoff/data/degree-profile.json', 'utf8'));
     expect(profile.rules.thresholds).toEqual(handoff.powerDegreeRequirements);
@@ -73,7 +76,12 @@ describe('ranges', () => {
     expect(r.factors).toEqual(['rounding']);
   });
   it('attribute a split caused by extra-T5 cash', () => {
-    const r = evaluateRange(profile, { ...base, extraT5: 1, extraT5Cash: exact(17660), ordinaryCash: exact(0) });
+    const r = evaluateRange(profile, {
+      ...base,
+      extraT5: 1,
+      extraT5Cash: exact(17660),
+      ordinaryCash: exact(0),
+    });
     expect(r.low.total).toBe(6000);
     expect(r.high.total).toBe(6000 + Math.floor((20000 * 17660) / 150000));
     expect(r.factors).toEqual(['extraT5Cash']);

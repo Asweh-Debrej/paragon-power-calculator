@@ -94,7 +94,15 @@ export function defaultPlan(): PlanPrefs {
 export const defaultFamily = (): FamilyState => ({ setup: emptySetup(), plan: defaultPlan() });
 
 export function defaultWorkspace(profileId: string): Workspace {
-  return { schema: SCHEMA_VERSION, profileId, seq: 0, active: 'DartMonkey', game: defaultGame(), families: {} };
+  return {
+    schema: SCHEMA_VERSION,
+    profileId,
+    seq: 0,
+    active: 'DartMonkey',
+    game: defaultGame(),
+    families: {},
+  };
 }
 
-export const familyState = (w: Workspace, id: FamilyId = w.active): FamilyState => w.families[id] ?? defaultFamily();
+export const familyState = (w: Workspace, id: FamilyId = w.active): FamilyState =>
+  w.families[id] ?? defaultFamily();

@@ -32,11 +32,14 @@ test.describe('three journeys @smoke', () => {
     await settled(page);
     await expect(result(page).locator('.headline__degree')).toHaveText('Degree 20');
     await expect(result(page).locator('.headline__cash-value')).toHaveText('$236,877');
-    await page.getByRole('group', { name: 'Route preference' }).getByRole('button', { name: 'Cheapest' }).click();
+    await page
+      .getByRole('group', { name: 'Route preference' })
+      .getByRole('button', { name: 'Cheapest' })
+      .click();
     await settled(page);
     await expect(result(page).locator('.headline__degree')).toHaveText('Degree 20');
     await expect(result(page).locator('.headline__cash-value')).toHaveText('$232,740');
-    await expect(page.getByLabel('Target degree')).toHaveValue('20');
+    await expect(page.getByLabel('Target degree', { exact: true })).toHaveValue('20');
   });
 
   test('A01 empty setup lists the missing T5s and total cost', async ({ page }) => {

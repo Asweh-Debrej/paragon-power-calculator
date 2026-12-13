@@ -27,6 +27,11 @@ scope.onmessage = async (e: MessageEvent<WorkerRequest>) => {
     const result = solve(requireProfile(), request);
     scope.postMessage({ id, key, ok: true, result, ms: performance.now() - t0 } satisfies WorkerResponse);
   } catch (err) {
-    scope.postMessage({ id, key, ok: false, error: err instanceof Error ? err.message : String(err) } satisfies WorkerResponse);
+    scope.postMessage({
+      id,
+      key,
+      ok: false,
+      error: err instanceof Error ? err.message : String(err),
+    } satisfies WorkerResponse);
   }
 };

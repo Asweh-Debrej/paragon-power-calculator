@@ -23,6 +23,7 @@ jobs:
         run: pnpm check:handoff
       - name: Data validation
         run: pnpm data:validate
+      - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test

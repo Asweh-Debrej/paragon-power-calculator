@@ -1,6 +1,15 @@
 import type { Difficulty, FamilyData, FamilyId, Profile } from '../data/profile';
 import { formatPath, LANE_NAMES, t5Lane, type Lane, type Path } from './paths';
-import { addRange, exact, priceTable, scaleRange, towerCost, ZERO, type PriceTable, type Range } from './prices';
+import {
+  addRange,
+  exact,
+  priceTable,
+  scaleRange,
+  towerCost,
+  ZERO,
+  type PriceTable,
+  type Range,
+} from './prices';
 import type { PowerInput } from './power';
 
 /** A group of identical towers. `paid` is the actual price paid per tower, or null for the standard price. */
@@ -94,7 +103,12 @@ export function emptySetup(): FamilySetup {
 export const groupCost = (table: PriceTable, g: TowerGroup): Range =>
   g.paid !== null ? exact(g.paid * g.count) : scaleRange(towerCost(table, g.path), g.count);
 
-export function analyzeSetup(profile: Profile, familyId: FamilyId, setup: FamilySetup, game: GameContext): SetupAnalysis {
+export function analyzeSetup(
+  profile: Profile,
+  familyId: FamilyId,
+  setup: FamilySetup,
+  game: GameContext,
+): SetupAnalysis {
   const family = profile.families.find((f) => f.id === familyId)!;
   const table = priceTable(profile, family, game.difficulty);
   const issues: Issue[] = [];
@@ -147,7 +161,11 @@ export function analyzeSetup(profile: Profile, familyId: FamilyId, setup: Family
     historical = ordinaryCash;
     estimateNotes.push('Quick total: cash is your own figure for non-T5 sacrifices');
     if (q.extraT5 > 0 && !q.t5Owned.every(Boolean))
-      issues.push({ field: 'towers', severity: 'error', message: 'Extra T5s need all three required T5s first' });
+      issues.push({
+        field: 'towers',
+        severity: 'error',
+        message: 'Extra T5s need all three required T5s first',
+      });
   }
 
   const covered = coverage.filter((c) => c.covered).length;

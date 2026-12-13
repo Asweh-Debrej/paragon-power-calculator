@@ -10,7 +10,10 @@ const snapshot = JSON.parse(readFileSync('docs/handoff/data/prices-medium.json',
   paragon_upgrade: number;
   upgrade_prices: number[][];
 }[];
-const reviewed = JSON.parse(readFileSync('scripts/data/reviewed-diffs.json', 'utf8')) as Record<string, string>;
+const reviewed = JSON.parse(readFileSync('scripts/data/reviewed-diffs.json', 'utf8')) as Record<
+  string,
+  string
+>;
 
 describe('Medium prices', () => {
   it('match the handoff community snapshot except reviewed differences', () => {
@@ -21,7 +24,10 @@ describe('Medium prices', () => {
       if (f.paragonCost !== row.paragon_upgrade) diffs.push(`${row.id} paragon`);
       f.upgrades.forEach((lane, p) =>
         lane.forEach((u, t) => {
-          if (u.cost !== row.upgrade_prices[p]![t]) diffs.push(`${row.id} ${p + 1}-${t + 1} (${u.name}): snapshot ${row.upgrade_prices[p]![t]}, export ${u.cost}`);
+          if (u.cost !== row.upgrade_prices[p]![t])
+            diffs.push(
+              `${row.id} ${p + 1}-${t + 1} (${u.name}): snapshot ${row.upgrade_prices[p]![t]}, export ${u.cost}`,
+            );
         }),
       );
     }
@@ -29,7 +35,8 @@ describe('Medium prices', () => {
     expect(diffs).toEqual(['MonkeyAce 2-4 (Ground Zero): snapshot 18000, export 16000']);
   });
   it('include the v58.0 balance price changes (Bloons Wiki, official notes)', () => {
-    const cost = (id: string, lane: number, tier: number) => familyById(profile, id as never).upgrades[lane]![tier - 1]!.cost;
+    const cost = (id: string, lane: number, tier: number) =>
+      familyById(profile, id as never).upgrades[lane]![tier - 1]!.cost;
     expect(cost('MonkeyBuccaneer', 0, 2)).toBe(325); // Double Shot $425 -> $325
     expect(cost('MonkeyBuccaneer', 0, 3)).toBe(3450); // Destroyer $3350 -> $3450
     expect(cost('WizardMonkey', 2, 3)).toBe(1300); // Shimmer $1500 -> $1300
@@ -48,7 +55,9 @@ describe('difficulty pricing', () => {
     expect(priceTable(profile, dart, 'chimps').paragon).toBe(162_000);
   });
   it('rounds to the nearest $5 with residual 3 or more going up', () => {
-    expect([round5(212), round5(213), round5(215), round5(217), round5(218)]).toEqual([210, 215, 215, 215, 220]);
+    expect([round5(212), round5(213), round5(215), round5(217), round5(218)]).toEqual([
+      210, 215, 215, 215, 220,
+    ]);
   });
   it('Hard floors before rounding (both community sources agree)', () => {
     expect(difficultyPrice(35, profile.pricing.difficulties.hard)).toEqual({ lo: 35, hi: 35 }); // 37.8 -> 37 -> 35

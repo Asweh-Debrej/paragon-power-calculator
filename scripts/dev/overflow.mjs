@@ -10,7 +10,10 @@ const res = await page.evaluate(() => {
   const out = [];
   for (const el of document.querySelectorAll('body *')) {
     const r = el.getBoundingClientRect();
-    if (r.right > vw + 0.5 && r.width > 0) out.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${Math.round(r.right)} w=${Math.round(r.width)}`);
+    if (r.right > vw + 0.5 && r.width > 0)
+      out.push(
+        `${el.tagName.toLowerCase()}.${[...el.classList].join('.')} right=${Math.round(r.right)} w=${Math.round(r.width)}`,
+      );
   }
   return { vw, scroll: document.documentElement.scrollWidth, out: out.slice(0, 15) };
 });

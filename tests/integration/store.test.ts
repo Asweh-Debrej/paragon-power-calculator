@@ -54,7 +54,9 @@ describe('store and commands', () => {
     if (r2.outcome.kind !== 'routes') throw new Error();
     // No double spending: the towers already placed are not bought again.
     expect(r2.outcome.cheapest.recipe.actions.every((a) => a.kind === 'slider')).toBe(true);
-    expect(r2.outcome.cheapest.cashHi).toBeLessThanOrEqual(r1.outcome.cheapest.cashHi - (r1.outcome.cheapest.cashHi - r1.outcome.cheapest.slider - 150_000));
+    expect(r2.outcome.cheapest.cashHi).toBeLessThanOrEqual(
+      r1.outcome.cheapest.cashHi - (r1.outcome.cheapest.cashHi - r1.outcome.cheapest.slider - 150_000),
+    );
   });
 
   it('A12: families keep their own inventory; shared resources stay shared', () => {
@@ -75,7 +77,10 @@ describe('store and commands', () => {
     const store = fresh();
     store.dispatch({ type: 'ownAllT5s' });
     store.dispatch({ type: 'addTower', path: [0, 0, 0], count: 50 });
-    store.dispatch({ type: 'setSetup', patch: { accounting: 'total', total: { cash: 10_000, t5Owned: [true, true, true], extraT5: 0 } } });
+    store.dispatch({
+      type: 'setSetup',
+      patch: { accounting: 'total', total: { cash: 10_000, t5Owned: [true, true, true], extraT5: 0 } },
+    });
     expect(derive(profile, store.getState().workspace).analysis.ordinaryCash.hi).toBe(10_000);
     store.dispatch({ type: 'setSetup', patch: { accounting: 'itemized' } });
     const w = store.getState().workspace;

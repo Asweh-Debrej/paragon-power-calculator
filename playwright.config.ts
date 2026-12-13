@@ -20,10 +20,26 @@ export default defineConfig({
     timeout: 180_000,
   },
   projects: [
-    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } }, grepInvert: /@mobile-only/ },
-    { name: 'zoom-200', use: { ...devices['Desktop Chrome'], viewport: { width: 683, height: 384 } }, grep: /@layout/ },
-    { name: 'phone-chromium', use: { ...devices['Pixel 7'], viewport: { width: 375, height: 812 } }, grep: /@mobile|@layout/ },
-    { name: 'narrow-320', use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 640 }, hasTouch: true }, grep: /@layout/ },
+    {
+      name: 'desktop-chromium',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } },
+      grepInvert: /@mobile-only/,
+    },
+    {
+      name: 'zoom-200',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 683, height: 384 } },
+      grep: /@layout/,
+    },
+    {
+      name: 'phone-chromium',
+      use: { ...devices['Pixel 7'], viewport: { width: 375, height: 812 } },
+      grep: /@mobile|@layout/,
+    },
+    {
+      name: 'narrow-320',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 640 }, hasTouch: true },
+      grep: /@layout/,
+    },
     { name: 'iphone-webkit', use: { ...devices['iPhone 13'] }, grep: /@mobile/ },
   ],
 });

@@ -46,7 +46,14 @@ function Popover({ label, summary, children }: { label: string; summary: ReactNo
   const id = useId();
   return (
     <div className="anchor" ref={box}>
-      <button ref={trigger} type="button" className="btn" aria-expanded={open} aria-controls={open ? id : undefined} onClick={() => setOpen(!open)}>
+      <button
+        ref={trigger}
+        type="button"
+        className="btn"
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        onClick={() => setOpen(!open)}
+      >
         <Glyph name="settings" />
         <span className="sr-only">{label}: </span>
         <span className="settings-summary">{summary}</span>
@@ -64,8 +71,13 @@ function GameSettings() {
   const { profile, store } = useServices();
   const { workspace } = useStoreState();
   const g = workspace.game;
-  const set = (patch: Partial<typeof g>, coalesce?: string) => store.dispatch({ type: 'setGame', patch }, { coalesce });
-  const summary = [g.coop ? `Co-op ${g.players}P` : 'Solo', g.extraT5Allowance ? `+${g.extraT5Allowance} T5` : null, g.geraldo ? 'Totems' : null]
+  const set = (patch: Partial<typeof g>, coalesce?: string) =>
+    store.dispatch({ type: 'setGame', patch }, { coalesce });
+  const summary = [
+    g.coop ? `Co-op ${g.players}P` : 'Solo',
+    g.extraT5Allowance ? `+${g.extraT5Allowance} T5` : null,
+    g.geraldo ? 'Totems' : null,
+  ]
     .filter(Boolean)
     .join(' · ');
   const totemPrice = difficultyPrice(profile.totemShop.cost, profile.pricing.difficulties[g.difficulty]).hi;
@@ -73,7 +85,13 @@ function GameSettings() {
     <Popover label="Game settings" summary={summary}>
       <div className="stack">
         <label className="row">
-          <input type="checkbox" checked={g.coop} onChange={(e) => set({ coop: e.target.checked, players: e.target.checked ? Math.max(2, g.players) : 1 })} />
+          <input
+            type="checkbox"
+            checked={g.coop}
+            onChange={(e) =>
+              set({ coop: e.target.checked, players: e.target.checked ? Math.max(2, g.players) : 1 })
+            }
+          />
           Co-op game
         </label>
         {g.coop && (
@@ -81,14 +99,21 @@ function GameSettings() {
             <label className="field__label" htmlFor="players">
               Players
             </label>
-            <select id="players" className="field__input" value={g.players} onChange={(e) => set({ players: Number(e.target.value) })}>
+            <select
+              id="players"
+              className="field__input"
+              value={g.players}
+              onChange={(e) => set({ players: Number(e.target.value) })}
+            >
               {[2, 3, 4].map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>
               ))}
             </select>
-            <span className="field__hint">Budget is treated as pooled cash. Transfers between players are assumed, not checked.</span>
+            <span className="field__hint">
+              Budget is treated as pooled cash. Transfers between players are assumed, not checked.
+            </span>
           </div>
         )}
         <NumberField
@@ -107,7 +132,15 @@ function GameSettings() {
         </label>
         {g.geraldo && (
           <div className="grid-2">
-            <NumberField label="Totems placed" name="placedTotems" value={g.placedTotems} onCommit={(v) => set({ placedTotems: v ?? 0 }, 'placed')} parse={(s) => parseCount(s, 1000)} format={String} inputMode="numeric" />
+            <NumberField
+              label="Totems placed"
+              name="placedTotems"
+              value={g.placedTotems}
+              onCommit={(v) => set({ placedTotems: v ?? 0 }, 'placed')}
+              parse={(s) => parseCount(s, 1000)}
+              format={String}
+              inputMode="numeric"
+            />
             <NumberField
               label="Totems you can buy"
               name="totemStock"
@@ -129,7 +162,14 @@ function MoreMenu() {
   const { open, setOpen, box, trigger } = usePopover();
   return (
     <div className="anchor" ref={box}>
-      <button ref={trigger} type="button" className="icon-btn" aria-label="More actions" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button
+        ref={trigger}
+        type="button"
+        className="icon-btn"
+        aria-label="More actions"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         <Glyph name="more" />
       </button>
       {open && <MenuItems close={() => setOpen(false)} />}
@@ -144,13 +184,21 @@ function MenuItems({ close }: { close: () => void }) {
   const [confirm, setConfirm] = useState<'family' | 'all' | null>(null);
   const reset = (kind: 'family' | 'all') => {
     if (confirm !== kind) return setConfirm(kind);
-    store.dispatch({ type: kind === 'all' ? 'resetAll' : 'resetFamily' }, { label: kind === 'all' ? 'Everything was reset' : 'This Paragon was cleared' });
+    store.dispatch(
+      { type: kind === 'all' ? 'resetAll' : 'resetFamily' },
+      { label: kind === 'all' ? 'Everything was reset' : 'This Paragon was cleared' },
+    );
     close();
   };
   return (
     <div className="popover" role="group" aria-label="More actions" style={{ width: 260 }}>
       <div className="stack" style={{ gap: 'var(--space-2)' }}>
-        <button type="button" className="btn menu-only-narrow" disabled={!canRedo} onClick={() => store.redo()}>
+        <button
+          type="button"
+          className="btn menu-only-narrow"
+          disabled={!canRedo}
+          onClick={() => store.redo()}
+        >
           <Glyph name="redo" /> Redo
         </button>
         <button type="button" className="btn" onClick={() => reset('family')}>
@@ -184,7 +232,9 @@ export function TopBar() {
             className="field__input"
             style={{ width: 'auto' }}
             value={workspace.game.difficulty}
-            onChange={(e) => store.dispatch({ type: 'setGame', patch: { difficulty: e.target.value as Difficulty } })}
+            onChange={(e) =>
+              store.dispatch({ type: 'setGame', patch: { difficulty: e.target.value as Difficulty } })
+            }
           >
             {DIFFICULTIES.map((d) => (
               <option key={d} value={d}>
@@ -195,10 +245,24 @@ export function TopBar() {
           <GameSettings />
         </div>
         <div className="topbar__actions">
-          <button type="button" className="icon-btn" aria-label="Undo" title="Undo (Ctrl+Z)" disabled={!canUndo} onClick={store.undo}>
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Undo"
+            title="Undo (Ctrl+Z)"
+            disabled={!canUndo}
+            onClick={store.undo}
+          >
             <Glyph name="undo" />
           </button>
-          <button type="button" className="icon-btn topbar__redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled={!canRedo} onClick={store.redo}>
+          <button
+            type="button"
+            className="icon-btn topbar__redo"
+            aria-label="Redo"
+            title="Redo (Ctrl+Shift+Z)"
+            disabled={!canRedo}
+            onClick={store.redo}
+          >
             <Glyph name="redo" />
           </button>
           <MoreMenu />

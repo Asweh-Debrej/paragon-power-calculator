@@ -22,7 +22,19 @@ interface Props {
  * Draft text is kept separate from the committed number. Valid text commits as you type
  * (no reformatting, so the caret never jumps); blur or Enter formats; Escape restores.
  */
-export function NumberField({ label, value, onCommit, parse, format, placeholder, hint, action, inputMode = 'decimal', name, hideLabel }: Props) {
+export function NumberField({
+  label,
+  value,
+  onCommit,
+  parse,
+  format,
+  placeholder,
+  hint,
+  action,
+  inputMode = 'decimal',
+  name,
+  hideLabel,
+}: Props) {
   const id = useId();
   const key = name ?? label;
   const { report } = useValidity();
@@ -103,13 +115,24 @@ export function NumberField({ label, value, onCommit, parse, format, placeholder
           }}
         />
         {action && (
-          <button type="button" className="btn" onClick={() => { setDraft(null); onCommit(action.value); }}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              setDraft(null);
+              onCommit(action.value);
+            }}
+          >
             {action.label}
           </button>
         )}
       </div>
       <div id={`${id}-msg`} aria-live="polite">
-        {error && showError ? <span className="field__error">{error}</span> : hint ? <span className="field__hint">{hint}</span> : null}
+        {error && showError ? (
+          <span className="field__error">{error}</span>
+        ) : hint ? (
+          <span className="field__hint">{hint}</span>
+        ) : null}
       </div>
     </div>
   );

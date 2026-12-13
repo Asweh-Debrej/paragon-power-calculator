@@ -35,7 +35,9 @@ function NowLine({ analysis }: { analysis: SetupAnalysis }) {
   const next = low.degree < 100 ? powerForDegree(profile, low.degree + 1) - low.total : 0;
   const cap = (c: { raw: number; capped: number; cap: number | null }) =>
     c.cap === null ? formatNumber(c.capped) : `${formatNumber(c.capped)} / ${formatNumber(c.cap)}`;
-  const over = [low.damage, low.cash, low.extraT5].reduce((s, c) => s + Math.max(0, c.raw - c.capped), 0) + Math.max(0, low.sum - low.total);
+  const over =
+    [low.damage, low.cash, low.extraT5].reduce((s, c) => s + Math.max(0, c.raw - c.capped), 0) +
+    Math.max(0, low.sum - low.total);
   return (
     <div className="stack" style={{ gap: 'var(--space-2)' }}>
       <div className="now">
@@ -46,16 +48,24 @@ function NowLine({ analysis }: { analysis: SetupAnalysis }) {
             {high.degree !== low.degree && `–${high.degree}`}
           </span>{' '}
           <span className="now__power num">
-            {formatNumber(low.total)} power{next > 0 && ` · ${formatNumber(next)} to Degree ${low.degree + 1}`}
+            {formatNumber(low.total)} power
+            {next > 0 && ` · ${formatNumber(next)} to Degree ${low.degree + 1}`}
           </span>
         </div>
         <div className="row">
           {analysis.missing.length > 0 && (
             <span className="chip chip--warn">
-              {analysis.missing.length === 3 ? 'No T5s yet' : `${analysis.missing.length} T5${analysis.missing.length > 1 ? 's' : ''} missing`}: degree once placed
+              {analysis.missing.length === 3
+                ? 'No T5s yet'
+                : `${analysis.missing.length} T5${analysis.missing.length > 1 ? 's' : ''} missing`}
+              : degree once placed
             </span>
           )}
-          {range.factors.length > 0 && <span className="chip chip--warn">Estimate: {range.factors.map((f) => FACTOR_TEXT[f]).join(', ')}</span>}
+          {range.factors.length > 0 && (
+            <span className="chip chip--warn">
+              Estimate: {range.factors.map((f) => FACTOR_TEXT[f]).join(', ')}
+            </span>
+          )}
           {analysis.estimateNotes.slice(0, 1).map((n) => (
             <span key={n} className="chip chip--info">
               {n.startsWith('Quick total') ? 'Quick total' : 'Estimate'}
@@ -130,7 +140,11 @@ function RequiredT5s({ analysis, onEdit }: { analysis: SetupAnalysis; onEdit: (g
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <h3 className="field__label">Required T5s</h3>
         {analysis.missing.length > 0 && (
-          <button type="button" className="linklike" onClick={() => store.dispatch({ type: 'ownAllT5s' }, { label: 'Marked all three T5s as owned' })}>
+          <button
+            type="button"
+            className="linklike"
+            onClick={() => store.dispatch({ type: 'ownAllT5s' }, { label: 'Marked all three T5s as owned' })}
+          >
             I own all 3
           </button>
         )}
@@ -169,7 +183,17 @@ function RequiredT5s({ analysis, onEdit }: { analysis: SetupAnalysis; onEdit: (g
   );
 }
 
-function TowerRow({ g, analysis, required, onEdit }: { g: TowerGroup; analysis: SetupAnalysis; required: boolean; onEdit: () => void }) {
+function TowerRow({
+  g,
+  analysis,
+  required,
+  onEdit,
+}: {
+  g: TowerGroup;
+  analysis: SetupAnalysis;
+  required: boolean;
+  onEdit: () => void;
+}) {
   const { store } = useServices();
   const fam = analysis.family;
   const cost = groupCost(analysis.table, g);
@@ -184,7 +208,16 @@ function TowerRow({ g, analysis, required, onEdit }: { g: TowerGroup; analysis: 
           {isT5(g.path) && (required ? ` · 1 required + ${g.count - 1} extra` : ' · extra T5')}
         </div>
       </div>
-      <Stepper value={g.count} label={`${formatPath(g.path)} ${name}`} onChange={(n) => store.dispatch({ type: 'updateTower', id: g.id, patch: { count: n } }, { coalesce: `count-${g.id}` })} />
+      <Stepper
+        value={g.count}
+        label={`${formatPath(g.path)} ${name}`}
+        onChange={(n) =>
+          store.dispatch(
+            { type: 'updateTower', id: g.id, patch: { count: n } },
+            { coalesce: `count-${g.id}` },
+          )
+        }
+      />
       <div className="tower__price">
         {formatCash(cost.hi)}
         <small>{g.paid !== null ? 'paid' : 'est.'}</small>
@@ -193,7 +226,14 @@ function TowerRow({ g, analysis, required, onEdit }: { g: TowerGroup; analysis: 
         <button type="button" className="icon-btn" aria-label={`Edit ${formatPath(g.path)}`} onClick={onEdit}>
           <Glyph name="edit" />
         </button>
-        <button type="button" className="icon-btn" aria-label={`Remove ${formatPath(g.path)}`} onClick={() => store.dispatch({ type: 'removeTower', id: g.id }, { label: `Removed ${formatPath(g.path)}` })}>
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label={`Remove ${formatPath(g.path)}`}
+          onClick={() =>
+            store.dispatch({ type: 'removeTower', id: g.id }, { label: `Removed ${formatPath(g.path)}` })
+          }
+        >
           <Glyph name="close" />
         </button>
       </div>
@@ -201,7 +241,15 @@ function TowerRow({ g, analysis, required, onEdit }: { g: TowerGroup; analysis: 
   );
 }
 
-function Towers({ analysis, editing, setEditing }: { analysis: SetupAnalysis; editing: string | 'new' | null; setEditing: (v: string | 'new' | null) => void }) {
+function Towers({
+  analysis,
+  editing,
+  setEditing,
+}: {
+  analysis: SetupAnalysis;
+  editing: string | 'new' | null;
+  setEditing: (v: string | 'new' | null) => void;
+}) {
   const { store } = useServices();
   const { workspace } = useStoreState();
   const fam = familyState(workspace);
@@ -211,50 +259,79 @@ function Towers({ analysis, editing, setEditing }: { analysis: SetupAnalysis; ed
   const shown = fam.setup.towers.filter((g) => !requiredIds.has(g.id) || g.count > 1);
   const save = (g: TowerGroup | null, v: EditorValue) => {
     if (!g) {
-      store.dispatch({ type: 'addTower', path: v.path, count: v.count, paid: v.paid }, { label: `Added ${v.count} x ${formatPath(v.path)}` });
+      store.dispatch(
+        { type: 'addTower', path: v.path, count: v.count, paid: v.paid },
+        { label: `Added ${v.count} x ${formatPath(v.path)}` },
+      );
     } else {
-      store.dispatch({ type: 'updateTower', id: g.id, patch: { path: v.path, paid: v.paid } }, { label: `Edited ${formatPath(g.path)}` });
+      store.dispatch(
+        { type: 'updateTower', id: g.id, patch: { path: v.path, paid: v.paid } },
+        { label: `Edited ${formatPath(g.path)}` },
+      );
     }
     setEditing(null);
   };
-  const editingGroup = editing && editing !== 'new' ? fam.setup.towers.find((g) => g.id === editing) ?? null : null;
+  const editingGroup =
+    editing && editing !== 'new' ? (fam.setup.towers.find((g) => g.id === editing) ?? null) : null;
   return (
     <div className="stack" style={{ gap: 'var(--space-2)' }}>
-        <div className="row" style={{ justifyContent: 'space-between' }}>
-          <h3 className="field__label">Sacrifice towers</h3>
-          {editing !== 'new' && (
-            <button type="button" className="btn btn--small" onClick={() => setEditing('new')}>
-              <Glyph name="plus" /> Add towers
-            </button>
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <h3 className="field__label">Sacrifice towers</h3>
+        {editing !== 'new' && (
+          <button type="button" className="btn btn--small" onClick={() => setEditing('new')}>
+            <Glyph name="plus" /> Add towers
+          </button>
+        )}
+      </div>
+      {shown.length === 0 && editing !== 'new' && (
+        <p className="field__hint">
+          None yet. Ordinary towers add their paid cash; tiers themselves give no power since v57.
+        </p>
+      )}
+      {shown.length > 0 && (
+        <ul className="towers">
+          {shown.map((g) =>
+            editing === g.id ? null : (
+              <TowerRow
+                key={g.id}
+                g={g}
+                analysis={analysis}
+                required={requiredIds.has(g.id)}
+                onEdit={() => setEditing(g.id)}
+              />
+            ),
           )}
-        </div>
-        {shown.length === 0 && editing !== 'new' && <p className="field__hint">None yet. Ordinary towers add their paid cash; tiers themselves give no power since v57.</p>}
-        {shown.length > 0 && (
-          <ul className="towers">
-            {shown.map((g) =>
-              editing === g.id ? null : <TowerRow key={g.id} g={g} analysis={analysis} required={requiredIds.has(g.id)} onEdit={() => setEditing(g.id)} />,
-            )}
-          </ul>
-        )}
-        {editing === 'new' && (
-          <CrosspathEditor family={f} table={analysis.table} initial={{ path: [0, 0, 0], count: 1, paid: null }} mode="new" onSave={(v) => save(null, v)} onCancel={() => setEditing(null)} />
-        )}
-        {editingGroup && (
-          <CrosspathEditor
-            key={editingGroup.id}
-            family={f}
-            table={analysis.table}
-            initial={{ path: editingGroup.path, count: editingGroup.count, paid: editingGroup.paid }}
-            mode="edit"
-            title={t5Lane(editingGroup.path) !== null ? 'Edit T5' : undefined}
-            onSave={(v) => save(editingGroup, v)}
-            onCancel={() => setEditing(null)}
-            onRemove={() => {
-              store.dispatch({ type: 'removeTower', id: editingGroup.id }, { label: `Removed ${formatPath(editingGroup.path)}` });
-              setEditing(null);
-            }}
-          />
-        )}
+        </ul>
+      )}
+      {editing === 'new' && (
+        <CrosspathEditor
+          family={f}
+          table={analysis.table}
+          initial={{ path: [0, 0, 0], count: 1, paid: null }}
+          mode="new"
+          onSave={(v) => save(null, v)}
+          onCancel={() => setEditing(null)}
+        />
+      )}
+      {editingGroup && (
+        <CrosspathEditor
+          key={editingGroup.id}
+          family={f}
+          table={analysis.table}
+          initial={{ path: editingGroup.path, count: editingGroup.count, paid: editingGroup.paid }}
+          mode="edit"
+          title={t5Lane(editingGroup.path) !== null ? 'Edit T5' : undefined}
+          onSave={(v) => save(editingGroup, v)}
+          onCancel={() => setEditing(null)}
+          onRemove={() => {
+            store.dispatch(
+              { type: 'removeTower', id: editingGroup.id },
+              { label: `Removed ${formatPath(editingGroup.path)}` },
+            );
+            setEditing(null);
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -270,7 +347,9 @@ function QuickTotal() {
         label="Paid for other towers"
         name="quickCash"
         value={q.cash}
-        onCommit={(v) => store.dispatch({ type: 'setSetup', patch: { total: { ...q, cash: v } } }, { coalesce: 'quickCash' })}
+        onCommit={(v) =>
+          store.dispatch({ type: 'setSetup', patch: { total: { ...q, cash: v } } }, { coalesce: 'quickCash' })
+        }
         parse={parseCash}
         format={formatCash}
         placeholder="e.g. 250k"
@@ -281,7 +360,12 @@ function QuickTotal() {
           label="Extra T5s"
           name="quickExtra"
           value={q.extraT5}
-          onCommit={(v) => store.dispatch({ type: 'setSetup', patch: { total: { ...q, extraT5: v ?? 0 } } }, { coalesce: 'quickExtra' })}
+          onCommit={(v) =>
+            store.dispatch(
+              { type: 'setSetup', patch: { total: { ...q, extraT5: v ?? 0 } } },
+              { coalesce: 'quickExtra' },
+            )
+          }
           parse={(s) => parseCount(s, 50)}
           format={String}
           inputMode="numeric"
@@ -299,7 +383,8 @@ function Counters({ analysis }: { analysis: SetupAnalysis }) {
   const C = analysis.table.paragon;
   const S = analysis.ordinaryCash.lo;
   const usefulSlider = Math.max(0, Math.ceil((84 * C - 21 * S) / 20));
-  const set = (patch: Partial<typeof s>, key: string) => store.dispatch({ type: 'setSetup', patch }, { coalesce: key });
+  const set = (patch: Partial<typeof s>, key: string) =>
+    store.dispatch({ type: 'setSetup', patch }, { coalesce: key });
   return (
     <div className="stack" style={{ gap: 'var(--space-2)' }}>
       <NumberField
@@ -364,7 +449,10 @@ export function SetupPanel({ analysis }: { analysis: SetupAnalysis }) {
               aria-pressed={mode === m}
               onClick={() => {
                 setEditing(null);
-                store.dispatch({ type: 'setSetup', patch: { accounting: m } }, { label: m === 'total' ? 'Using a quick total' : 'Using tower list' });
+                store.dispatch(
+                  { type: 'setSetup', patch: { accounting: m } },
+                  { label: m === 'total' ? 'Using a quick total' : 'Using tower list' },
+                );
               }}
             >
               {m === 'itemized' ? 'Tower list' : 'Quick total'}
@@ -374,7 +462,11 @@ export function SetupPanel({ analysis }: { analysis: SetupAnalysis }) {
       </div>
       <NowLine analysis={analysis} />
       <RequiredT5s analysis={analysis} onEdit={(g) => setEditing(g.id)} />
-      {mode === 'itemized' ? <Towers analysis={analysis} editing={editing} setEditing={setEditing} /> : <QuickTotal />}
+      {mode === 'itemized' ? (
+        <Towers analysis={analysis} editing={editing} setEditing={setEditing} />
+      ) : (
+        <QuickTotal />
+      )}
       <Counters analysis={analysis} />
     </section>
   );

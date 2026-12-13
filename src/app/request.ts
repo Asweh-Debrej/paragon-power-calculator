@@ -22,7 +22,11 @@ export function derive(profile: Profile, w: Workspace): Derived {
     setup: { ...fam.setup, slider: null },
     game: w.game,
     target: fam.plan.target,
-    limits: { extraPops: fam.plan.extraPops, maxNewTowers: fam.plan.maxNewTowers, bans: [...fam.plan.bans].sort() },
+    limits: {
+      extraPops: fam.plan.extraPops,
+      maxNewTowers: fam.plan.maxNewTowers,
+      bans: [...fam.plan.bans].sort(),
+    },
   };
   return { analysis, request, key: `${profile.id}|${JSON.stringify(request)}` };
 }

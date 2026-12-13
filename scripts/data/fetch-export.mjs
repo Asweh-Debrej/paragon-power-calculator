@@ -101,7 +101,9 @@ async function main() {
     files,
   };
   await writeFile(join(root, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`Fetched ${Object.keys(files).length} files for ${families.length} Paragon families at ${EXPORT.commit.slice(0, 12)}.`);
+  console.log(
+    `Fetched ${Object.keys(files).length} files for ${families.length} Paragon families at ${EXPORT.commit.slice(0, 12)}.`,
+  );
 }
 
 main().catch((err) => {

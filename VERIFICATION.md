@@ -1,0 +1,89 @@
+# Verification report
+
+Date: 2026-12-14. Machine: Windows 11, Node 26.12.1, pnpm 11.28.10, Python 3.14, Playwright 1.66 (Chromium 160, WebKit 27.2). Rule profile `btd6-58.1` (export commit `ecbe17b`).
+
+Model fixtures check the arithmetic of the candidate rules. They are **not** game observations. No in-game test has been run yet.
+
+## Passed
+
+| Check                               | Command                                            | Result                                                                    |
+| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------- |
+| Handoff consistency script          | `pnpm check:handoff`                               | PASS: 200 boundaries, 18 arithmetic cases, 64 legal paths, 8 solver cases |
+| Profile schema and semantics        | `pnpm data:validate`                               | 4/4. Corrupt, negative and truncated profiles are rejected (fail closed)  |
+| Format, lint, typecheck             | `pnpm format:check && pnpm lint && pnpm typecheck` | Clean, zero warnings                                                      |
+| Unit, property, solver, integration | `pnpm test`                                        | **345 / 345** in 14 files, 0 skipped                                      |
+| Production build                    | `pnpm build`                                       | OK                                                                        |
+| Browser tests                       | `pnpm e2e`                                         | **26 / 26** across 5 projects, three consecutive full runs                |
+
+What the 345 Vitest tests cover:
+
+- **Thresholds and model**: all 200 handoff degree boundaries and all 18 model cases (low mode). The profile's threshold table is identical to the handoff's.
+- **Legality**: the rule enumeration (64 = 49 + 15) equals the config list in the game export for **all 14 families**. Illegal paths (3-3-0, 2-2-2, 5-5-5 and others) are rejected. The crosspath editor's tap rule always yields a legal path (2,000 seeded runs).
+- **Prices**: Medium prices equal the handoff snapshot except one reviewed difference: Ground Zero is $16,000 in the export and $18,000 in the snapshot, and the wiki's update history confirms $16,000. All v58.0 price changes are present. The Paragon price on each difficulty matches published values, including Impoppable $180,000 = 1.20 x price. Hard rounding agrees with two community sources. Easy is an explicit interval.
+- **Arithmetic**: integer-exact power with category caps. Raw input is kept and waste is reported. Unsafe magnitudes are rejected rather than losing precision. The range factor that splits a degree is attributed correctly.
+- **Accounting**: handoff scenarios A01 to A07. Quick total and itemized are never summed. Actual paid prices survive a difficulty change. The planned slider is never added to a plan's slider (a bug found and fixed during this work). Income is ignored in CHIMPS with a visible note.
+- **Solver**:
+  - all 8 `solver-small.json` fixtures, plus the OPTIMIZER.md example: D20 for $236,877 by slider vs $232,740 with 10 towers, exactly the $82,740 floor;
+  - a **brute-force oracle** built only from domain functions agrees on **150 random target problems** (cheapest cash, and the easiest route's towers, pops and totems) and **100 random budget problems** (highest degree). It is exact on Medium, Hard, Impoppable and CHIMPS; Easy is checked within its documented bounds;
+  - properties: more budget never lowers the best degree; more towers or pops never raise the cheapest cash; Cheapest costs no more than Easy; Easy places no more towers than Cheapest; every route reaches its target. Every returned route is replayed through the forward calculator, with **0 rejected** in every test;
+  - shortfall outcomes: cash, pops, banned T5 and nothing affordable. A target already met costs only the Paragon.
+- **Integration**: coalesced undo; atomic apply and undo of a route plus the budget (A08); no double spending after recording towers; family isolation (A12); A06; grouping of identical towers.
+- **Persistence (A10, A13)**: round trip; blank stays distinct from 0; invalid JSON and schema-invalid data are backed up; newer-schema data is never overwritten; migration runs and keeps a backup; a missing migration is recoverable; storage unavailable; a failed write is reported once.
+- **Solver client (A09)**: a late success or error from an older request is ignored; rapid edits coalesce; an invalid input clears results and invalidates work in flight; timeout and retry work. Regression found and fixed: re-requesting the same key during the debounce used to cancel the search for good.
+- **Contrast**: 20 token pairs meet WCAG 2.2 AA (4.5:1 for text, 3:1 for component boundaries and focus).
+
+What the 26 Playwright tests cover (production build):
+
+- **Projects**: desktop 1366x768, a 683x384 viewport standing in for 200% zoom, phone 375x812 (Chromium), 320x640 touch, iPhone 13 (WebKit).
+- **The three journeys**: check a setup, plan from a budget, reach a target with easy vs cheapest (the target is kept).
+- **Scenarios**: A01, A08, A10, A11 (suffixes, paste, the incomplete `1.`, Escape, `-2`, `1e309`), A12, A13 (corrupt data and newer-schema data), A14/A15 (shortfall named, target kept, closest within budget), A16 (blocked images give text fallbacks).
+- **Interaction**: a keyboard-only pass (picker, ownership, target, Ctrl+Z); the crosspath editor switches main path in one tap and announces the change.
+- **Layout and accessibility**: axe WCAG 2.2 AA scans of three states on desktop, phone, 320px and WebKit; no horizontal overflow with a long recipe and an open editor; the mobile result bar hides for a focused input or an open editor and jumps to the plan.
+
+## Measured performance
+
+| Measure                                                                                                                  | Result                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| Input to updated degree (desktop Chromium, 5 samples)                                                                    | 2.9 to 8.1 ms                                                       |
+| Input to settled plan, including the 120 ms debounce, worker search and render                                           | 250 to 405 ms                                                       |
+| Worst realistic search (Ace, Impoppable, cost-by-degree view, 10 owned towers, 3 extra T5s, totems, extra pops), in Node | 979 ms, `complete`                                                  |
+| Main-thread JS                                                                                                           | 402.7 kB (122.4 kB gzip). React DOM is the largest part, zod second |
+| Worker JS                                                                                                                | 142.4 kB                                                            |
+| CSS                                                                                                                      | 17.8 kB (4.1 kB gzip)                                               |
+
+The search runs in a Web Worker, so typing and scrolling never wait for it.
+
+## Solver completeness
+
+Exact under the model for the stated option set on Medium, Hard, Impoppable and CHIMPS. The status is `best-found` (shown in the UI) in two cases:
+
+- **Easy difficulty.** Some prices are a $5 interval, so the cheapest route can be off by a few dollars. The degree is still guaranteed.
+- **Memory guard.** More than about 32 MB of existing-tower upgrade layers trims which owned towers are considered for upgrades. No realistic setup reached it in testing.
+
+Only a `complete` search reports a target as unreachable.
+
+## Failed
+
+None at the time of writing.
+
+Friction and defects found while exercising the app, all fixed:
+
+- No plan ever appeared: the solver client's debounce bug.
+- The planned slider leaked into plan validation.
+- Mobile header wrapping onto a third row.
+- Horizontal overflow at 320px.
+- Faded fallback text failing contrast (2.1:1).
+- The sticky result bar covering the editor, then shifting layout when it appeared.
+- Duplicate accessible names for the "Target" buttons.
+
+## Outstanding
+
+| Item                                                     | Why                                                                                                                                                | What closes it                                                                                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Icons not vendored** (release blocker per the handoff) | The Bloons Wiki image host refused the script's download. File names and SHA-1s for all 239 icons are resolved. Text fallbacks are shown meanwhile | Save the images in a browser and run `pnpm assets:fetch --from <folder>` (README, Icons), then review the contact sheet |
+| **In-game probes P1 to P5**                              | No game access here                                                                                                                                | `docs/GAME-PROBES.md`; results go to `tests/fixtures/game-observed/`                                                    |
+| v58.2 price changes                                      | No v58.2 export; the patch notes could not be retrieved (Reddit blocks automation; the wiki has no 58.2 section)                                   | Read the notes, or wait for the next export                                                                             |
+| CI on GitHub                                             | No remote; the workflow is written but has never run                                                                                               | Push to GitHub                                                                                                          |
+| Observed first-use study                                 | Only scripted journeys were run; no real first-time user was observed                                                                              | Watch 2 or 3 players do the three journeys                                                                              |
+| Real devices                                             | Phones were emulated; the on-screen keyboard and safe areas were not tested on hardware                                                            | Test on one iOS and one Android phone                                                                                   |
+| Not built (P1 in the handoff)                            | Shareable URL, saved scenarios, offline reload, per-tower pops, per-player co-op cash                                                              | Future work                                                                                                             |

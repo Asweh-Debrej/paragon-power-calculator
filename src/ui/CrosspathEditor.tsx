@@ -1,7 +1,17 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { FamilyData } from '../data/profile';
 import { formatCash, parseCash, parseCount } from '../domain/money';
-import { clickTier, formatPath, isT5, LANE_NAMES, mainLane, ORDINARY_PATHS, pathKey, type Lane, type Path } from '../domain/paths';
+import {
+  clickTier,
+  formatPath,
+  isT5,
+  LANE_NAMES,
+  mainLane,
+  ORDINARY_PATHS,
+  pathKey,
+  type Lane,
+  type Path,
+} from '../domain/paths';
 import { towerCost, upgradeCost, type PriceTable } from '../domain/prices';
 import { towerIcon, upgradeIcon } from './assets';
 import { GameIcon } from './GameIcon';
@@ -55,12 +65,21 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
   const tap = (lane: Lane, tier: number) => {
     const r = clickTier(path, lane, tier);
     setPath(r.path);
-    setNote(r.adjustments.map((a) => `${LANE_NAMES[a.lane]} ${a.to === 0 ? 'cleared' : `reduced to ${a.to}`}`).join(', '));
+    setNote(
+      r.adjustments
+        .map((a) => `${LANE_NAMES[a.lane]} ${a.to === 0 ? 'cleared' : `reduced to ${a.to}`}`)
+        .join(', '),
+    );
   };
 
   const onKey = (e: React.KeyboardEvent) => {
     const [l, t] = focusAt;
-    const moves: Record<string, [number, number]> = { ArrowRight: [l, t + 1], ArrowLeft: [l, t - 1], ArrowDown: [l + 1, t], ArrowUp: [l - 1, t] };
+    const moves: Record<string, [number, number]> = {
+      ArrowRight: [l, t + 1],
+      ArrowLeft: [l, t - 1],
+      ArrowDown: [l + 1, t],
+      ArrowUp: [l - 1, t],
+    };
     const next = moves[e.key];
     if (!next) return;
     e.preventDefault();
@@ -92,13 +111,22 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
               each
             </span>
           </div>
-          {delta !== null && delta > 0 && <div className="muted num">Upgrade from {formatPath(initial.path)}: {formatCash(delta)}</div>}
+          {delta !== null && delta > 0 && (
+            <div className="muted num">
+              Upgrade from {formatPath(initial.path)}: {formatCash(delta)}
+            </div>
+          )}
         </div>
       </div>
 
       <div className="xpath__lanes" ref={grid}>
         {([0, 1, 2] as Lane[]).map((lane) => (
-          <div key={lane} style={{ display: 'contents' }} role="group" aria-label={`${LANE_NAMES[lane]} path`}>
+          <div
+            key={lane}
+            style={{ display: 'contents' }}
+            role="group"
+            aria-label={`${LANE_NAMES[lane]} path`}
+          >
             <span className="xpath__lane-label">{LANE_NAMES[lane]}</span>
             {[1, 2, 3, 4, 5].map((tier) => {
               const u = family.upgrades[lane]![tier - 1]!;
@@ -120,7 +148,12 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
                   <span className="tier__n" aria-hidden="true">
                     {tier}
                   </span>
-                  <GameIcon src={upgradeIcon(family.id, lane, tier)} alt="" size={34} fallback={u.name.split(' ')[0]} />
+                  <GameIcon
+                    src={upgradeIcon(family.id, lane, tier)}
+                    alt=""
+                    size={34}
+                    fallback={u.name.split(' ')[0]}
+                  />
                 </button>
               );
             })}
@@ -169,7 +202,11 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
         </details>
       </div>
 
-      {isT5(path) && mode === 'new' && <p className="field__hint">T5s beyond one per path count as extra T5s and need an allowance in game settings.</p>}
+      {isT5(path) && mode === 'new' && (
+        <p className="field__hint">
+          T5s beyond one per path count as extra T5s and need an allowance in game settings.
+        </p>
+      )}
 
       <div className="row">
         <button type="button" className="btn btn--primary" onClick={() => onSave({ path, count, paid })}>
@@ -179,7 +216,12 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
           Cancel
         </button>
         {onRemove && (
-          <button type="button" className="btn btn--quiet" style={{ marginLeft: 'auto', color: 'var(--error)' }} onClick={onRemove}>
+          <button
+            type="button"
+            className="btn btn--quiet"
+            style={{ marginLeft: 'auto', color: 'var(--error)' }}
+            onClick={onRemove}
+          >
             Remove
           </button>
         )}
@@ -188,7 +230,17 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
   );
 }
 
-export function Stepper({ value, onChange, labelledBy, label }: { value: number; onChange: (n: number) => void; labelledBy?: string; label?: string }) {
+export function Stepper({
+  value,
+  onChange,
+  labelledBy,
+  label,
+}: {
+  value: number;
+  onChange: (n: number) => void;
+  labelledBy?: string;
+  label?: string;
+}) {
   const [draft, setDraft] = useState<string | null>(null);
   const parsed = draft === null ? null : parseCount(draft);
   const invalid = parsed !== null && (parsed.kind !== 'ok' || parsed.value < 1);
@@ -200,7 +252,12 @@ export function Stepper({ value, onChange, labelledBy, label }: { value: number;
   }, [id, invalid, label, report]);
   return (
     <div className="stepper" role="group" aria-labelledby={labelledBy} aria-label={label}>
-      <button type="button" aria-label={`Decrease ${label ?? 'count'}`} disabled={value <= 1} onClick={() => onChange(Math.max(1, value - 1))}>
+      <button
+        type="button"
+        aria-label={`Decrease ${label ?? 'count'}`}
+        disabled={value <= 1}
+        onClick={() => onChange(Math.max(1, value - 1))}
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h14" stroke="currentColor" strokeWidth="2" />
         </svg>
@@ -221,7 +278,12 @@ export function Stepper({ value, onChange, labelledBy, label }: { value: number;
           if (e.key === 'Enter' && !invalid) setDraft(null);
         }}
       />
-      <button type="button" aria-label={`Increase ${label ?? 'count'}`} disabled={value >= 10_000} onClick={() => onChange(Math.min(10_000, value + 1))}>
+      <button
+        type="button"
+        aria-label={`Increase ${label ?? 'count'}`}
+        disabled={value >= 10_000}
+        onClick={() => onChange(Math.min(10_000, value + 1))}
+      >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="2" />
         </svg>

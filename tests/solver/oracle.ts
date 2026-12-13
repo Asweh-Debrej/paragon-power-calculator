@@ -3,7 +3,15 @@
  * evaluate), never solver internals, so it independently checks the DP and the inverse slider math.
  */
 import type { Profile } from '../../src/data';
-import { canUpgrade, ORDINARY_PATHS, parsePathKey, pathKey, tierCount, type Lane, type Path } from '../../src/domain/paths';
+import {
+  canUpgrade,
+  ORDINARY_PATHS,
+  parsePathKey,
+  pathKey,
+  tierCount,
+  type Lane,
+  type Path,
+} from '../../src/domain/paths';
 import { evaluate, LOW } from '../../src/domain/power';
 import { towerCost } from '../../src/domain/prices';
 import { applyRecipe, recipeCost, type PlanAction, type Recipe } from '../../src/domain/recipe';
@@ -38,21 +46,28 @@ function product<T>(lists: T[][]): T[][] {
 }
 
 /** Enumerates every composition (without slider/pops), then sizes slider and pops by binary search. */
-export function enumerate(profile: Profile, req: SolveRequest, mode: { target: number } | { budget: number }): Candidate[] {
+export function enumerate(
+  profile: Profile,
+  req: SolveRequest,
+  mode: { target: number } | { budget: number },
+): Candidate[] {
   const base = analyzeSetup(profile, req.familyId, req.setup, req.game);
   const table = base.table;
   const maxNew = req.limits.maxNewTowers ?? 3;
   const allowed = (req.limits.allowedPaths ?? []).map((k) => parsePathKey(k)!);
 
   // Cover choices per missing lane.
-  const towersExpanded = req.setup.towers.flatMap((g) => Array.from({ length: g.count }, (_, i) => ({ g, i })));
-  const coverLists: ({ kind: 'buy'; lane: Lane } | { kind: 'up'; lane: Lane; t: number })[][] = base.missing.map((lane) => [
-    { kind: 'buy', lane } as const,
-    ...towersExpanded
-      .map((t, idx) => ({ t, idx }))
-      .filter(({ t }) => !t.g.path.includes(5) && t.g.path.every((x, i) => i === lane || x <= 2))
-      .map(({ idx }) => ({ kind: 'up', lane, t: idx }) as const),
-  ]);
+  const towersExpanded = req.setup.towers.flatMap((g) =>
+    Array.from({ length: g.count }, (_, i) => ({ g, i })),
+  );
+  const coverLists: ({ kind: 'buy'; lane: Lane } | { kind: 'up'; lane: Lane; t: number })[][] =
+    base.missing.map((lane) => [
+      { kind: 'buy', lane } as const,
+      ...towersExpanded
+        .map((t, idx) => ({ t, idx }))
+        .filter(({ t }) => !t.g.path.includes(5) && t.g.path.every((x, i) => i === lane || x <= 2))
+        .map(({ idx }) => ({ kind: 'up', lane, t: idx }) as const),
+    ]);
   const ordinaryTowers = towersExpanded.map((t, idx) => ({ ...t, idx })).filter((t) => !t.g.path.includes(5));
 
   const out: Candidate[] = [];
@@ -62,7 +77,10 @@ export function enumerate(profile: Profile, req: SolveRequest, mode: { target: n
     const usedIdx = cover.filter((c) => c.kind === 'up').map((c) => (c as { t: number }).t);
     if (new Set(usedIdx).size !== usedIdx.length) continue;
     const free = ordinaryTowers.filter((t) => !usedIdx.includes(t.idx));
-    const upgradeLists = free.map((t) => [null, ...ORDINARY_PATHS.filter((p) => pathKey(p) !== pathKey(t.g.path) && canUpgrade(t.g.path, p))]);
+    const upgradeLists = free.map((t) => [
+      null,
+      ...ORDINARY_PATHS.filter((p) => pathKey(p) !== pathKey(t.g.path) && canUpgrade(t.g.path, p)),
+    ]);
     for (const ups of product<Path | null>(upgradeLists)) {
       for (let e = 0; e <= eMax; e++) {
         for (let tt = 0; tt <= tMax; tt++) {
@@ -71,30 +89,60 @@ export function enumerate(profile: Profile, req: SolveRequest, mode: { target: n
           for (const news of multisets(allowed, Math.max(0, maxNew - coverBuys - e))) {
             const actions: PlanAction[] = [];
             for (const c of cover) {
-              if (c.kind === 'buy') actions.push({ kind: 'buy', path: cheapestT5(c.lane), count: 1, role: 'required' });
+              if (c.kind === 'buy')
+                actions.push({ kind: 'buy', path: cheapestT5(c.lane), count: 1, role: 'required' });
               else {
                 const t = towersExpanded[c.t]!;
                 const to = [...t.g.path] as [number, number, number];
                 to[c.lane] = 5;
-                actions.push({ kind: 'upgrade', groupId: t.g.id, from: t.g.path, to, count: 1, role: 'required' });
+                actions.push({
+                  kind: 'upgrade',
+                  groupId: t.g.id,
+                  from: t.g.path,
+                  to,
+                  count: 1,
+                  role: 'required',
+                });
               }
             }
             if (e > 0) {
-              const cheapest = ([0, 1, 2] as Lane[]).map(cheapestT5).sort((a, b) => towerCost(table, a).hi - towerCost(table, b).hi)[0]!;
+              const cheapest = ([0, 1, 2] as Lane[])
+                .map(cheapestT5)
+                .sort((a, b) => towerCost(table, a).hi - towerCost(table, b).hi)[0]!;
               actions.push({ kind: 'buy', path: cheapest, count: e, role: 'extraT5' });
             }
             ups.forEach((to, k) => {
-              if (to) actions.push({ kind: 'upgrade', groupId: free[k]!.g.id, from: free[k]!.g.path, to, count: 1, role: 'sacrifice' });
+              if (to)
+                actions.push({
+                  kind: 'upgrade',
+                  groupId: free[k]!.g.id,
+                  from: free[k]!.g.path,
+                  to,
+                  count: 1,
+                  role: 'sacrifice',
+                });
             });
             for (const p of news) actions.push({ kind: 'buy', path: p, count: 1, role: 'sacrifice' });
             if (tt > 0) actions.push({ kind: 'totems', count: tt });
             const clicks = actions.reduce(
-              (s, a) => s + (a.kind === 'buy' ? tierCount(a.path) * a.count : a.kind === 'upgrade' ? (tierCount(a.to) - tierCount(a.from)) * a.count : 0),
+              (s, a) =>
+                s +
+                (a.kind === 'buy'
+                  ? tierCount(a.path) * a.count
+                  : a.kind === 'upgrade'
+                    ? (tierCount(a.to) - tierCount(a.from)) * a.count
+                    : 0),
               0,
             );
             const towers = actions.reduce((s, a) => s + (a.kind === 'buy' ? a.count : 0), 0);
             sized(profile, req, { actions }, mode, (slider, pops, degree) => {
-              const full: Recipe = { actions: [...actions, ...(pops ? [{ kind: 'pops' as const, amount: pops }] : []), ...(slider ? [{ kind: 'slider' as const, amount: slider }] : [])] };
+              const full: Recipe = {
+                actions: [
+                  ...actions,
+                  ...(pops ? [{ kind: 'pops' as const, amount: pops }] : []),
+                  ...(slider ? [{ kind: 'slider' as const, amount: slider }] : []),
+                ],
+              };
               const cash = recipeCost(table, full).total.hi;
               if ('budget' in mode && cash > mode.budget) return;
               out.push({ cash, towers, pops, totems: tt, clicks, degree });
@@ -139,7 +187,11 @@ function sized(
   const allowedPops = req.limits.extraPops;
   const deg = (slider: number, pops: number) =>
     degreeOf(profile, req, {
-      actions: [...recipe.actions, ...(pops ? [{ kind: 'pops' as const, amount: pops }] : []), ...(slider ? [{ kind: 'slider' as const, amount: slider }] : [])],
+      actions: [
+        ...recipe.actions,
+        ...(pops ? [{ kind: 'pops' as const, amount: pops }] : []),
+        ...(slider ? [{ kind: 'slider' as const, amount: slider }] : []),
+      ],
     });
   if ('target' in mode) {
     const t = mode.target;

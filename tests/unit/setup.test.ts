@@ -15,7 +15,9 @@ describe('setup analysis', () => {
 
   it('A02: owning 500 and 050 leaves 005 for $24,615; history is $70,800 and excluded', () => {
     const s = setup({ towers: [group([5, 0, 0]), group([0, 5, 0])] });
-    const recipe = { actions: [{ kind: 'buy' as const, path: [0, 0, 5] as const, count: 1, role: 'required' as const }] };
+    const recipe = {
+      actions: [{ kind: 'buy' as const, path: [0, 0, 5] as const, count: 1, role: 'required' as const }],
+    };
     const check = checkPlan(profile, DART, s, game(), recipe, { extraPops: 0, maxNewTowers: null }, 1);
     expect(check.problems).toEqual([]);
     expect(check.cost.total.hi).toBe(174_615);
@@ -25,8 +27,14 @@ describe('setup analysis', () => {
   it('A03/A04: $149,999 cannot buy the Paragon; $150,000 can', () => {
     const s = setup({ towers: threeT5s() });
     const plan = { actions: [] };
-    expect(checkPlan(profile, DART, s, game({ budget: 149_999 }), plan, { extraPops: 0, maxNewTowers: null }, 1).problems).toContain('over budget');
-    expect(checkPlan(profile, DART, s, game({ budget: 150_000 }), plan, { extraPops: 0, maxNewTowers: null }, 1).problems).toEqual([]);
+    expect(
+      checkPlan(profile, DART, s, game({ budget: 149_999 }), plan, { extraPops: 0, maxNewTowers: null }, 1)
+        .problems,
+    ).toContain('over budget');
+    expect(
+      checkPlan(profile, DART, s, game({ budget: 150_000 }), plan, { extraPops: 0, maxNewTowers: null }, 1)
+        .problems,
+    ).toEqual([]);
   });
 
   it('A05: 22.5m and 30m pops are both D81, keeping the raw input', () => {
@@ -66,7 +74,12 @@ describe('setup analysis', () => {
   });
 
   it('ignores income in CHIMPS with a visible note', () => {
-    const a = analyzeSetup(profile, DART, setup({ towers: threeT5s(), income: 90_000 }), game({ difficulty: 'chimps' }));
+    const a = analyzeSetup(
+      profile,
+      DART,
+      setup({ towers: threeT5s(), income: 90_000 }),
+      game({ difficulty: 'chimps' }),
+    );
     expect(a.powerInput.income).toBe(0);
     expect(a.issues.map((i) => i.message)).toContain('Income does not count in CHIMPS');
   });
@@ -75,9 +88,25 @@ describe('setup analysis', () => {
 describe('planned slider', () => {
   it('is replaced by a plan, never added to it', () => {
     const s = setup({ towers: threeT5s(), slider: 630_000 });
-    const plain = checkPlan(profile, DART, s, game(), { actions: [] }, { extraPops: 0, maxNewTowers: null }, null);
+    const plain = checkPlan(
+      profile,
+      DART,
+      s,
+      game(),
+      { actions: [] },
+      { extraPops: 0, maxNewTowers: null },
+      null,
+    );
     expect(plain.range.low.degree).toBe(1);
-    const withSlider = checkPlan(profile, DART, s, game(), { actions: [{ kind: 'slider', amount: 86_877 }] }, { extraPops: 0, maxNewTowers: null }, 20);
+    const withSlider = checkPlan(
+      profile,
+      DART,
+      s,
+      game(),
+      { actions: [{ kind: 'slider', amount: 86_877 }] },
+      { extraPops: 0, maxNewTowers: null },
+      20,
+    );
     expect(withSlider.range.low.degree).toBe(20);
   });
 });

@@ -5,7 +5,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'docs/handoff', 'data/cache', 'test-results', 'playwright-report', 'pre'] },
+  {
+    ignores: [
+      'dist',
+      'node_modules',
+      'docs/handoff',
+      'data/cache',
+      'test-results',
+      'playwright-report',
+      'pre',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {

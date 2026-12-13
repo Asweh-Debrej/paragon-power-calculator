@@ -23,35 +23,59 @@ const routes = (r: ReturnType<typeof solve>) => (r.outcome.kind === 'routes' ? r
 describe('solver properties', () => {
   it('more budget never lowers the best degree', () => {
     fc.assert(
-      fc.property(family, difficulty, fc.double({ min: 1, max: 4, noNaN: true }), fc.double({ min: 1, max: 1.5, noNaN: true }), (f, d, k, m) => {
-        const C = (profile.families.find((x) => x.id === f)!.paragonCost * profile.pricing.difficulties[d].percent) / 100;
-        const a = solve(profile, req(f, { game: game({ difficulty: d, budget: Math.round(C * k) }) }));
-        const b = solve(profile, req(f, { game: game({ difficulty: d, budget: Math.round(C * k * m) }) }));
-        expect(a.rejected + b.rejected).toBe(0);
-        const da = routes(a)?.degree ?? 0;
-        const db = routes(b)?.degree ?? 0;
-        expect(db).toBeGreaterThanOrEqual(da);
-      }),
+      fc.property(
+        family,
+        difficulty,
+        fc.double({ min: 1, max: 4, noNaN: true }),
+        fc.double({ min: 1, max: 1.5, noNaN: true }),
+        (f, d, k, m) => {
+          const C =
+            (profile.families.find((x) => x.id === f)!.paragonCost *
+              profile.pricing.difficulties[d].percent) /
+            100;
+          const a = solve(profile, req(f, { game: game({ difficulty: d, budget: Math.round(C * k) }) }));
+          const b = solve(profile, req(f, { game: game({ difficulty: d, budget: Math.round(C * k * m) }) }));
+          expect(a.rejected + b.rejected).toBe(0);
+          const da = routes(a)?.degree ?? 0;
+          const db = routes(b)?.degree ?? 0;
+          expect(db).toBeGreaterThanOrEqual(da);
+        },
+      ),
       { seed: 11, numRuns: 25 },
     );
   }, 120_000);
 
   it('allowing more towers or more pops never raises the cheapest cash; trade-offs are consistent', () => {
     fc.assert(
-      fc.property(family, difficulty, fc.integer({ min: 2, max: 60 }), fc.integer({ min: 0, max: 6 }), (f, d, target, n) => {
-        const base = { game: game({ difficulty: d }), target };
-        const tight = routes(solve(profile, req(f, { ...base, limits: { extraPops: 0, maxNewTowers: n, bans: [] } })));
-        const loose = routes(solve(profile, req(f, { ...base, limits: { extraPops: 0, maxNewTowers: n + 3, bans: [] } })));
-        const pops = routes(solve(profile, req(f, { ...base, limits: { extraPops: 1_000_000, maxNewTowers: n + 3, bans: [] } })));
-        expect(tight && loose && pops).toBeTruthy();
-        expect(loose!.cheapest.cashHi).toBeLessThanOrEqual(tight!.cheapest.cashHi);
-        expect(pops!.cheapest.cashHi).toBeLessThanOrEqual(loose!.cheapest.cashHi);
-        for (const o of [tight!, loose!, pops!]) {
-          expect(o.cheapest.cashHi).toBeLessThanOrEqual(o.easy.cashHi);
-          expect(o.easy.newTowers).toBeLessThanOrEqual(o.cheapest.newTowers);
-          for (const r of o.frontier) expect(r.degree).toBeGreaterThanOrEqual(target);
-        }
-      }),
+      fc.property(
+        family,
+        difficulty,
+        fc.integer({ min: 2, max: 60 }),
+        fc.integer({ min: 0, max: 6 }),
+        (f, d, target, n) => {
+          const base = { game: game({ difficulty: d }), target };
+          const tight = routes(
+            solve(profile, req(f, { ...base, limits: { extraPops: 0, maxNewTowers: n, bans: [] } })),
+          );
+          const loose = routes(
+            solve(profile, req(f, { ...base, limits: { extraPops: 0, maxNewTowers: n + 3, bans: [] } })),
+          );
+          const pops = routes(
+            solve(
+              profile,
+              req(f, { ...base, limits: { extraPops: 1_000_000, maxNewTowers: n + 3, bans: [] } }),
+            ),
+          );
+          expect(tight && loose && pops).toBeTruthy();
+          expect(loose!.cheapest.cashHi).toBeLessThanOrEqual(tight!.cheapest.cashHi);
+          expect(pops!.cheapest.cashHi).toBeLessThanOrEqual(loose!.cheapest.cashHi);
+          for (const o of [tight!, loose!, pops!]) {
+            expect(o.cheapest.cashHi).toBeLessThanOrEqual(o.easy.cashHi);
+            expect(o.easy.newTowers).toBeLessThanOrEqual(o.cheapest.newTowers);
+            for (const r of o.frontier) expect(r.degree).toBeGreaterThanOrEqual(target);
+          }
+        },
+      ),
       { seed: 12, numRuns: 25 },
     );
   }, 120_000);
@@ -109,7 +133,10 @@ describe('outcomes', () => {
   });
 
   it('uses existing towers: upgrades cost no placements', () => {
-    const r = solve(profile, req('DartMonkey', { target: 3, limits: { extraPops: 0, maxNewTowers: 0, bans: [] } }));
+    const r = solve(
+      profile,
+      req('DartMonkey', { target: 3, limits: { extraPops: 0, maxNewTowers: 0, bans: [] } }),
+    );
     const o = routes(r)!;
     expect(o.easy.newTowers).toBe(0);
   });

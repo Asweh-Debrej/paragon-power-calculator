@@ -51,7 +51,10 @@ function pct(multiplier) {
 
 async function main() {
   const manifest = await readJson('manifest.json');
-  assert(manifest.commit === EXPORT.commit, 'Cache manifest does not match the pinned commit. Run data:fetch.');
+  assert(
+    manifest.commit === EXPORT.commit,
+    'Cache manifest does not match the pinned commit. Run data:fetch.',
+  );
   const text = await readJson('textTable.json');
   const degree = await readJson('paragonDegreeData.json');
   const totemItem = await readJson('GeraldoItems/ParagonPowerTotem.json');
@@ -60,7 +63,8 @@ async function main() {
   assert(totemBonus && typeof totemBonus.bonus === 'number', 'Totem power not found in export');
 
   const mods = {};
-  for (const m of ['Easy', 'Medium', 'Hard', 'Impoppable', 'Clicks']) mods[m] = costMod(await readJson(`Mods/${m}.json`));
+  for (const m of ['Easy', 'Medium', 'Hard', 'Impoppable', 'Clicks'])
+    mods[m] = costMod(await readJson(`Mods/${m}.json`));
 
   assert(
     JSON.stringify([...manifest.families].sort()) === JSON.stringify([...ORDER].sort()),
@@ -150,8 +154,16 @@ async function main() {
         easy: { percent: pct(mods.Easy), mods: ['Easy'], interval: true },
         medium: { percent: pct(mods.Medium), mods: ['Medium'], interval: false },
         hard: { percent: pct(mods.Hard), mods: ['Hard'], interval: false },
-        impoppable: { percent: pct(1 + (mods.Hard - 1) + (mods.Impoppable - 1)), mods: ['Hard', 'Impoppable'], interval: false },
-        chimps: { percent: pct(1 + (mods.Hard - 1) + (mods.Clicks - 1)), mods: ['Hard', 'Clicks'], interval: false },
+        impoppable: {
+          percent: pct(1 + (mods.Hard - 1) + (mods.Impoppable - 1)),
+          mods: ['Hard', 'Impoppable'],
+          interval: false,
+        },
+        chimps: {
+          percent: pct(1 + (mods.Hard - 1) + (mods.Clicks - 1)),
+          mods: ['Hard', 'Clicks'],
+          interval: false,
+        },
       },
       sources: [
         'https://bloons.fandom.com/wiki/Module:PricesBTD6 (RoundToFive: floor, then nearest 5)',
@@ -178,7 +190,8 @@ async function main() {
       {
         id: 'extraT5Cash',
         summary: 'Whether cash paid for T5s beyond the three required ones counts toward cash power.',
-        approach: 'Range: low excludes it, high includes it (designating the three cheapest T5s as required).',
+        approach:
+          'Range: low excludes it, high includes it (designating the three cheapest T5s as required).',
       },
       {
         id: 'rounding',
@@ -192,7 +205,8 @@ async function main() {
       },
       {
         id: 'easyPrices',
-        summary: 'Easy prices: community sources floor or ceil cost x 0.85 before rounding to $5, so some upgrades differ by $5.',
+        summary:
+          'Easy prices: community sources floor or ceil cost x 0.85 before rounding to $5, so some upgrades differ by $5.',
         approach: 'Interval: cash needed uses the higher price, guaranteed power uses the lower one.',
       },
       {
@@ -219,7 +233,8 @@ async function main() {
     if (f.base !== row.base) diffs.push(`${row.id} base: snapshot ${row.base}, export ${f.base}`);
     if (f.paragonCost !== row.paragon_upgrade)
       diffs.push(`${row.id} paragon: snapshot ${row.paragon_upgrade}, export ${f.paragonCost}`);
-    if (f.paragon !== row.paragon) diffs.push(`${row.id} name: snapshot "${row.paragon}", export "${f.paragon}"`);
+    if (f.paragon !== row.paragon)
+      diffs.push(`${row.id} name: snapshot "${row.paragon}", export "${f.paragon}"`);
     for (let p = 0; p < 3; p++)
       for (let t = 0; t < 5; t++)
         if (f.upgrades[p][t].cost !== row.upgrade_prices[p][t])
@@ -228,7 +243,8 @@ async function main() {
           );
   }
   const unexplained = diffs.filter((d) => !reviewed[d]);
-  for (const d of diffs) console.log(`${reviewed[d] ? 'reviewed ' : 'DIFF     '} ${d}${reviewed[d] ? `: ${reviewed[d]}` : ''}`);
+  for (const d of diffs)
+    console.log(`${reviewed[d] ? 'reviewed ' : 'DIFF     '} ${d}${reviewed[d] ? `: ${reviewed[d]}` : ''}`);
 
   // Diff against the previous committed profile, if any.
   const out = profilePath();
@@ -241,11 +257,17 @@ async function main() {
       else if (JSON.stringify(p) !== JSON.stringify(f)) changes.push(`${f.id}: changed`);
     }
     if (JSON.stringify(prev.rules) !== JSON.stringify(profile.rules)) changes.push('rules: changed');
-    console.log(changes.length ? `Changes vs previous profile:\n  ${changes.join('\n  ')}` : 'No change vs previous profile.');
+    console.log(
+      changes.length
+        ? `Changes vs previous profile:\n  ${changes.join('\n  ')}`
+        : 'No change vs previous profile.',
+    );
   }
 
   if (unexplained.length) {
-    console.error(`\n${unexplained.length} unexplained difference(s) vs the handoff snapshot. Review them and record each in scripts/data/reviewed-diffs.json.`);
+    console.error(
+      `\n${unexplained.length} unexplained difference(s) vs the handoff snapshot. Review them and record each in scripts/data/reviewed-diffs.json.`,
+    );
     process.exit(1);
   }
 

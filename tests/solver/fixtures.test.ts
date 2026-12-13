@@ -27,7 +27,6 @@ const fixture = JSON.parse(readFileSync('docs/handoff/tests/solver-small.json', 
   cases: FixtureCase[];
 };
 
-
 describe('handoff solver-small.json', () => {
   it.each<[string, FixtureCase]>(fixture.cases.map((c) => [c.id, c]))('%s', (_id, c) => {
     const req: SolveRequest = {
@@ -35,7 +34,12 @@ describe('handoff solver-small.json', () => {
       setup: setup({ towers: threeT5s() }),
       game: game({ budget: c.budget ?? null }),
       target: c.target ?? null,
-      limits: { extraPops: 0, maxNewTowers: c.maxNewTowers, bans: [], allowedPaths: fixture.common.allowedNewPaths },
+      limits: {
+        extraPops: 0,
+        maxNewTowers: c.maxNewTowers,
+        bans: [],
+        allowedPaths: fixture.common.allowedNewPaths,
+      },
     };
     const res = solve(profile, req);
     expect(res.rejected).toBe(0);

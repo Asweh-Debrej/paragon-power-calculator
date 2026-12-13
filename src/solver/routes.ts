@@ -17,7 +17,6 @@ export interface Route {
   key: string;
 }
 
-
 export const easyOrder = (x: Route, y: Route) =>
   x.newTowers - y.newTowers ||
   x.extraPops - y.extraPops ||
@@ -33,4 +32,3 @@ export const cheapestOrder = (x: Route, y: Route) =>
   x.totems - y.totems ||
   x.clicks - y.clicks ||
   x.key.localeCompare(y.key);
-

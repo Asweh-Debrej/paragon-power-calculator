@@ -25,7 +25,7 @@
     "data:build": "node scripts/data/build-profile.mjs",
     "data:validate": "vitest run tests/data",
     "assets:fetch": "node scripts/assets/fetch-icons.mjs",
-    "verify": "pnpm check:handoff && pnpm data:validate && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "verify": "pnpm check:handoff && pnpm data:validate && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
     "react": "^19.3.1",

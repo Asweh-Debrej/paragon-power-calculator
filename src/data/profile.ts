@@ -119,13 +119,17 @@ export function checkProfile(raw: unknown): { ok: true; profile: Profile } | { o
   const th = r.thresholds;
   if (th[0] !== 0) errors.push('thresholds must start at 0');
   if (th[99] !== r.maxInvestment) errors.push('last threshold must equal maxInvestment');
-  for (let i = 1; i < th.length; i++) if (th[i]! <= th[i - 1]!) errors.push(`threshold ${i + 1} is not increasing`);
+  for (let i = 1; i < th.length; i++)
+    if (th[i]! <= th[i - 1]!) errors.push(`threshold ${i + 1} is not increasing`);
   if (r.maxPowerFromNonTier5Count !== 0) errors.push('v57 rules expect ordinary tier power cap 0');
-  if (r.paidContributionPenalty !== 0.05) errors.push('slider markup must be exactly 0.05 for exact arithmetic');
+  if (r.paidContributionPenalty !== 0.05)
+    errors.push('slider markup must be exactly 0.05 for exact arithmetic');
   const ids = new Set(p.families.map((f) => f.id));
-  if (ids.size !== FAMILY_IDS.length || FAMILY_IDS.some((id) => !ids.has(id))) errors.push('family ids must be the 14 Paragon families');
+  if (ids.size !== FAMILY_IDS.length || FAMILY_IDS.some((id) => !ids.has(id)))
+    errors.push('family ids must be the 14 Paragon families');
   for (const f of p.families) {
-    for (const row of f.upgrades) for (const u of row) if (u.cost % 5 !== 0) errors.push(`${f.id} ${u.name} cost is not a multiple of 5`);
+    for (const row of f.upgrades)
+      for (const u of row) if (u.cost % 5 !== 0) errors.push(`${f.id} ${u.name} cost is not a multiple of 5`);
     if (f.base % 5 !== 0) errors.push(`${f.id} base cost is not a multiple of 5`);
     for (const d of DIFFICULTIES) {
       if ((f.paragonCost * p.pricing.difficulties[d].percent) % 500 !== 0)

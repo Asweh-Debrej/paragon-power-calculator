@@ -1,8 +1,24 @@
 import type { FamilyId, Profile } from '../data/profile';
 import { canUpgrade, isLegal, pathKey, t5Lane, type Lane, type Path } from './paths';
-import { addRange, exact, scaleRange, towerCost, upgradeCost, ZERO, type PriceTable, type Range } from './prices';
+import {
+  addRange,
+  exact,
+  scaleRange,
+  towerCost,
+  upgradeCost,
+  ZERO,
+  type PriceTable,
+  type Range,
+} from './prices';
 import { evaluateRange, type DegreeRange } from './power';
-import { analyzeSetup, sliderMax, type FamilySetup, type GameContext, type SetupAnalysis, type TowerGroup } from './setup';
+import {
+  analyzeSetup,
+  sliderMax,
+  type FamilySetup,
+  type GameContext,
+  type SetupAnalysis,
+  type TowerGroup,
+} from './setup';
 
 export type Role = 'required' | 'extraT5' | 'sacrifice';
 
@@ -190,7 +206,8 @@ export function checkPlan(
     } else if (a.kind === 'pops') pops += a.amount;
     else if (a.kind === 'totems') totems += a.count;
     else if (a.kind === 'slider') {
-      if (!Number.isInteger(a.amount) || a.amount < 0 || a.amount % profile.slider.step !== 0) problems.push('bad slider');
+      if (!Number.isInteger(a.amount) || a.amount < 0 || a.amount % profile.slider.step !== 0)
+        problems.push('bad slider');
       if (a.amount > sliderMax(profile, table.paragon)) problems.push('slider above maximum');
     }
   }

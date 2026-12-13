@@ -36,7 +36,8 @@ export function ParagonPicker() {
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!panel.current?.contains(e.target as Node) && !trigger.current?.contains(e.target as Node)) close(false);
+      if (!panel.current?.contains(e.target as Node) && !trigger.current?.contains(e.target as Node))
+        close(false);
     };
     document.addEventListener('pointerdown', onDown);
     return () => document.removeEventListener('pointerdown', onDown);
@@ -88,7 +89,14 @@ export function ParagonPicker() {
       </button>
       {open && (
         <div ref={panel} className="picker__panel">
-          <div id={listId} role="listbox" aria-label="Choose a Paragon" className="picker__grid" tabIndex={-1} onKeyDown={onKey}>
+          <div
+            id={listId}
+            role="listbox"
+            aria-label="Choose a Paragon"
+            className="picker__grid"
+            tabIndex={-1}
+            onKeyDown={onKey}
+          >
             {families.map((f, i) => (
               <div
                 key={f.id}

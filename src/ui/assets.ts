@@ -3,7 +3,11 @@ import type { Path } from '../domain/paths';
 import { mainLane } from '../domain/paths';
 
 // Only files that exist are bundled; missing icons fall back to text in <GameIcon>.
-const urls = import.meta.glob('../assets/icons/**/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const urls = import.meta.glob('../assets/icons/**/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
 const at = (rel: string): string | null => urls[`../assets/icons/${rel}`] ?? null;
 
 export const paragonIcon = (f: FamilyId) => at(`${f}/paragon.webp`);

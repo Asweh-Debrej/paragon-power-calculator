@@ -11,16 +11,31 @@ describe('rule profile', () => {
   it('pins a game export commit and records provenance', () => {
     expect(raw.source.commit).toMatch(/^[0-9a-f]{40}$/);
     expect(raw.rules.status).toBe('extracted');
-    expect(raw.unresolved.map((u: { id: string }) => u.id)).toEqual(['extraT5Cash', 'rounding', 'slider', 'easyPrices', 'discounts']);
+    expect(raw.unresolved.map((u: { id: string }) => u.id)).toEqual([
+      'extraT5Cash',
+      'rounding',
+      'slider',
+      'easyPrices',
+      'discounts',
+    ]);
   });
   it('has the v57 caps and constants', () => {
     const r = raw.rules;
-    expect([r.maxPowerFromPops, r.maxPowerFromMoneySpent, r.maxPowerFromNonTier5Count, r.maxPowerFromTier5Count, r.maxInvestment]).toEqual([
-      125000, 80000, 0, 50000, 200000,
-    ]);
-    expect([r.popsOverX, r.moneySpentOverX, r.tier5TowersMultByX, r.cashEarnedContributionModifier, r.paidContributionPenalty, r.totemPower]).toEqual([
-      180, 20000, 6000, 4, 0.05, 2000,
-    ]);
+    expect([
+      r.maxPowerFromPops,
+      r.maxPowerFromMoneySpent,
+      r.maxPowerFromNonTier5Count,
+      r.maxPowerFromTier5Count,
+      r.maxInvestment,
+    ]).toEqual([125000, 80000, 0, 50000, 200000]);
+    expect([
+      r.popsOverX,
+      r.moneySpentOverX,
+      r.tier5TowersMultByX,
+      r.cashEarnedContributionModifier,
+      r.paidContributionPenalty,
+      r.totemPower,
+    ]).toEqual([180, 20000, 6000, 4, 0.05, 2000]);
   });
   it('fails closed on corrupt data', () => {
     const bad = structuredClone(raw);

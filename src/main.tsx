@@ -16,7 +16,10 @@ if (!PROFILE_RESULT.ok) {
   root.render(
     <main style={{ padding: 24, maxWidth: 640 }}>
       <h1>Game data failed validation</h1>
-      <p>Paragon Planner will not show numbers from invalid rules. Reload, or report this with the details below.</p>
+      <p>
+        Paragon Planner will not show numbers from invalid rules. Reload, or report this with the details
+        below.
+      </p>
       <pre style={{ whiteSpace: 'pre-wrap' }}>{PROFILE_RESULT.errors.join('\n')}</pre>
     </main>,
   );

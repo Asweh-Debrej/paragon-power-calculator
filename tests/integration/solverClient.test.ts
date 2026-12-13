@@ -20,7 +20,18 @@ class FakeWorker implements WorkerLike {
   }
   reply(m: WorkerRequest, ok = true) {
     const data: WorkerResponse = ok
-      ? { id: m.id, key: m.key, ok: true, result: { outcome: { kind: 'explore', rows: [] }, status: 'complete', notes: [], rejected: 0 } as SolveResult, ms: 1 }
+      ? {
+          id: m.id,
+          key: m.key,
+          ok: true,
+          result: {
+            outcome: { kind: 'explore', rows: [] },
+            status: 'complete',
+            notes: [],
+            rejected: 0,
+          } as SolveResult,
+          ms: 1,
+        }
       : { id: m.id, key: m.key, ok: false, error: 'boom' };
     this.onmessage?.({ data } as MessageEvent<WorkerResponse>);
   }

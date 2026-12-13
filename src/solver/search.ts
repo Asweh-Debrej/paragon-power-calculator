@@ -1,11 +1,35 @@
 import type { FamilyId, Profile } from '../data/profile';
-import { canUpgrade, isLegal, ORDINARY_PATHS, pathKey, tierCount, type Lane, type Path } from '../domain/paths';
+import {
+  canUpgrade,
+  isLegal,
+  ORDINARY_PATHS,
+  pathKey,
+  tierCount,
+  type Lane,
+  type Path,
+} from '../domain/paths';
 import { degreeFor, powerForDegree } from '../domain/power';
 import { towerCost, upgradeCost, type PriceTable } from '../domain/prices';
 import { checkPlan, type PlanAction, type Recipe } from '../domain/recipe';
-import { analyzeSetup, cheapestT5, sliderMax, type FamilySetup, type GameContext, type SetupAnalysis } from '../domain/setup';
+import {
+  analyzeSetup,
+  cheapestT5,
+  sliderMax,
+  type FamilySetup,
+  type GameContext,
+  type SetupAnalysis,
+} from '../domain/setup';
 import { cheapestOrder, easyOrder, type Route } from './routes';
-import { buildBase, gcd, INF, PLACEMENT_WEIGHT, reconstruct, withLayers, type CashDp, type DpItem } from './dp';
+import {
+  buildBase,
+  gcd,
+  INF,
+  PLACEMENT_WEIGHT,
+  reconstruct,
+  withLayers,
+  type CashDp,
+  type DpItem,
+} from './dp';
 
 export interface SolveLimits {
   /** Additional pops the player will earn before buying. 0 = none. */
@@ -138,7 +162,8 @@ const r = (p: Profile) => p.rules;
 
 function allowedPath(ctx: Context, p: Path, from: Path = [0, 0, 0]): boolean {
   for (let lane = 0; lane < 3; lane++)
-    for (let tier = from[lane]! + 1; tier <= p[lane]!; tier++) if (ctx.banned.has(`${lane}-${tier}`)) return false;
+    for (let tier = from[lane]! + 1; tier <= p[lane]!; tier++)
+      if (ctx.banned.has(`${lane}-${tier}`)) return false;
   return true;
 }
 
@@ -208,7 +233,16 @@ function coverOptions(ctx: Context): CoverOption[][] | null {
     const t5 = cheapestT5(lane);
     if (allowedPath(ctx, t5)) {
       const c = towerCost(table, t5);
-      list.push({ lane, kind: 'buy', path: t5, costHi: c.hi, costLo: c.lo, lossLo: 0, placements: 1, clicks: 5 });
+      list.push({
+        lane,
+        kind: 'buy',
+        path: t5,
+        costHi: c.hi,
+        costLo: c.lo,
+        lossLo: 0,
+        placements: 1,
+        clicks: 5,
+      });
     }
     if (ctx.req.setup.accounting === 'itemized') {
       const seen = new Set<string>();
@@ -299,7 +333,9 @@ interface Shared {
 function prepareShared(ctx: Context, maxDollars: number): Shared {
   const { table } = ctx;
   const allowed = ctx.req.limits.allowedPaths ? new Set(ctx.req.limits.allowedPaths) : null;
-  const rawNew = ORDINARY_PATHS.filter((p) => (!allowed || allowed.has(pathKey(p))) && allowedPath(ctx, p)).map((p) => {
+  const rawNew = ORDINARY_PATHS.filter(
+    (p) => (!allowed || allowed.has(pathKey(p))) && allowedPath(ctx, p),
+  ).map((p) => {
     const c = towerCost(table, p);
     return { path: p, costHi: c.hi, delta: c.hi - c.lo, clicks: tierCount(p) };
   });
@@ -307,7 +343,8 @@ function prepareShared(ctx: Context, maxDollars: number): Shared {
   const byCost = new Map<number, (typeof rawNew)[number]>();
   for (const x of rawNew) {
     const prev = byCost.get(x.costHi);
-    if (!prev || x.clicks < prev.clicks || (x.clicks === prev.clicks && x.delta < prev.delta)) byCost.set(x.costHi, x);
+    if (!prev || x.clicks < prev.clicks || (x.clicks === prev.clicks && x.delta < prev.delta))
+      byCost.set(x.costHi, x);
   }
   const newRaw = [...byCost.values()].sort((a, b) => a.costHi - b.costHi);
 
@@ -317,13 +354,20 @@ function prepareShared(ctx: Context, maxDollars: number): Shared {
       if (g.path.includes(5)) continue;
       const byC = new Map<number, TowerLayer['options'][number]>();
       for (const to of ORDINARY_PATHS) {
-        if (pathKey(to) === pathKey(g.path) || !canUpgrade(g.path, to) || !allowedPath(ctx, to, g.path)) continue;
+        if (pathKey(to) === pathKey(g.path) || !canUpgrade(g.path, to) || !allowedPath(ctx, to, g.path))
+          continue;
         const c = upgradeCost(table, g.path, to);
         const o = { to, costHi: c.hi, delta: c.hi - c.lo, clicks: tierCount(to) - tierCount(g.path) };
         const prev = byC.get(o.costHi);
         if (!prev || o.clicks < prev.clicks) byC.set(o.costHi, o);
       }
-      if (byC.size) towers.push({ groupId: g.id, from: g.path, count: g.count, options: [...byC.values()].sort((a, b) => a.costHi - b.costHi) });
+      if (byC.size)
+        towers.push({
+          groupId: g.id,
+          from: g.path,
+          count: g.count,
+          options: [...byC.values()].sort((a, b) => a.costHi - b.costHi),
+        });
     }
   }
 
@@ -344,7 +388,10 @@ function prepareShared(ctx: Context, maxDollars: number): Shared {
 }
 
 function prepare(ctx: Context, shared: Shared, assignment: Assignment): Prepared {
-  const sig = [...assignment.used].sort().map(([k, v]) => `${k}:${v}`).join(',');
+  const sig = [...assignment.used]
+    .sort()
+    .map(([k, v]) => `${k}:${v}`)
+    .join(',');
   const hit = shared.cache.get(sig);
   if (hit) return { ...hit, assignment };
   let layers: LayerOption[][] = [];
@@ -366,7 +413,13 @@ function prepare(ctx: Context, shared: Shared, assignment: Assignment): Prepared
     ctx.pruned = true;
     ctx.notes.add('Only some existing towers were considered for upgrades (search limit).');
   }
-  const prepared: Prepared = { assignment, newItems: shared.newItems, layers, dp: withLayers(shared.base, layers), unit: shared.unit };
+  const prepared: Prepared = {
+    assignment,
+    newItems: shared.newItems,
+    layers,
+    dp: withLayers(shared.base, layers),
+    unit: shared.unit,
+  };
   shared.cache.set(sig, prepared);
   return prepared;
 }
@@ -387,7 +440,10 @@ function combos(ctx: Context, prepared: Prepared[]): Combo[] {
   const rules = r(ctx.profile);
   const g = ctx.req.game;
   const allowance = Math.max(0, g.extraT5Allowance - ctx.E0);
-  const usefulExtras = Math.max(0, Math.ceil((rules.maxPowerFromTier5Count - rules.tier5TowersMultByX * ctx.E0) / rules.tier5TowersMultByX));
+  const usefulExtras = Math.max(
+    0,
+    Math.ceil((rules.maxPowerFromTier5Count - rules.tier5TowersMultByX * ctx.E0) / rules.tier5TowersMultByX),
+  );
   const eMax = ctx.extraPath ? Math.min(allowance, usefulExtras) : 0;
   const tMax = g.geraldo ? Math.min(g.totemStock, Math.ceil(rules.maxInvestment / rules.totemPower)) : 0;
   const out: Combo[] = [];
@@ -411,7 +467,14 @@ function combos(ctx: Context, prepared: Prepared[]): Combo[] {
 }
 
 /** Cheapest way (slider and extra pops) to reach `need` power at sum index s of a combo. */
-function costAt(ctx: Context, prep: Prepared, c: Combo, s: number, need: number, usePops: boolean): Plan | null {
+function costAt(
+  ctx: Context,
+  prep: Prepared,
+  c: Combo,
+  s: number,
+  need: number,
+  usePops: boolean,
+): Plan | null {
   const w = prep.dp.weight[s]!;
   if (w === INF) return null;
   const sumHi = s * prep.unit;
@@ -472,14 +535,24 @@ function dominates(x: Plan, y: Plan): boolean {
  * Sums past the slider-free point plus one item are never needed: dropping an item from such a
  * composition keeps the target, costs less and needs no more towers.
  */
-function frontierAt(ctx: Context, prepared: Prepared[], cs: Combo[], degree: number, budget: number | null): Plan[] {
+function frontierAt(
+  ctx: Context,
+  prepared: Prepared[],
+  cs: Combo[],
+  degree: number,
+  budget: number | null,
+): Plan[] {
   const need = powerForDegree(ctx.profile, degree);
   const best = new Map<number, Plan>();
   const popsModes = ctx.req.limits.extraPops > 0 ? [false, true] : [false];
   const d0 = damagePower(ctx, 0);
   for (const c of cs) {
     const prep = prepared[c.a]!;
-    const maxUnits = Math.max(1, ...prep.newItems.map((i) => i.units), ...prep.layers.flatMap((l) => l.map((o) => o.units)));
+    const maxUnits = Math.max(
+      1,
+      ...prep.newItems.map((i) => i.units),
+      ...prep.layers.flatMap((l) => l.map((o) => o.units)),
+    );
     const cashNeed = Math.max(0, need - d0 - c.otherPower);
     const sNeeded = Math.ceil((cashNeed * ctx.C) / r(ctx.profile).moneySpentOverX) - c.baseS;
     const sLimit = Math.min(prep.dp.size, Math.max(0, Math.ceil(sNeeded / prep.unit)) + 2 * maxUnits);
@@ -493,7 +566,8 @@ function frontierAt(ctx: Context, prepared: Prepared[], cs: Combo[], degree: num
         if (
           !prev ||
           p.cashHi < prev.cashHi ||
-          (p.cashHi === prev.cashHi && (p.pops < prev.pops || (p.pops === prev.pops && p.clicks < prev.clicks)))
+          (p.cashHi === prev.cashHi &&
+            (p.pops < prev.pops || (p.pops === prev.pops && p.clicks < prev.clicks)))
         )
           best.set(k, p);
       }
@@ -505,7 +579,10 @@ function frontierAt(ctx: Context, prepared: Prepared[], cs: Combo[], degree: num
 
 function maxDegreeWithin(ctx: Context, prepared: Prepared[], cs: Combo[], budget: number): number {
   const rules = r(ctx.profile);
-  const allowedPops = Math.min(ctx.req.limits.extraPops, Math.max(0, rules.maxPowerFromPops * rules.popsOverX - ctx.damage0));
+  const allowedPops = Math.min(
+    ctx.req.limits.extraPops,
+    Math.max(0, rules.maxPowerFromPops * rules.popsOverX - ctx.damage0),
+  );
   const dmg = damagePower(ctx, allowedPops);
   let best = 0;
   for (const c of cs) {
@@ -533,7 +610,15 @@ function toRecipe(ctx: Context, prepared: Prepared[], p: Plan): Recipe {
   const actions: PlanAction[] = [];
   for (const o of prep.assignment.options) {
     if (o.kind === 'buy') actions.push({ kind: 'buy', path: o.path, count: 1, role: 'required' });
-    else actions.push({ kind: 'upgrade', groupId: o.groupId!, from: o.from!, to: o.path, count: 1, role: 'required' });
+    else
+      actions.push({
+        kind: 'upgrade',
+        groupId: o.groupId!,
+        from: o.from!,
+        to: o.path,
+        count: 1,
+        role: 'required',
+      });
   }
   if (p.e > 0) actions.push({ kind: 'buy', path: ctx.extraPath!, count: p.e, role: 'extraT5' });
   const { layerChoices, newPicks } = reconstruct(prep.dp, p.s, prep.newItems, prep.layers);
@@ -543,7 +628,10 @@ function toRecipe(ctx: Context, prepared: Prepared[], p: Plan): Recipe {
     const o = prep.layers[u]![c]!;
     const k = `${o.groupId}|${pathKey(o.to)}`;
     const prev = ups.get(k);
-    ups.set(k, prev ? { ...prev, count: prev.count + 1 } : { groupId: o.groupId, from: o.from, to: o.to, count: 1 });
+    ups.set(
+      k,
+      prev ? { ...prev, count: prev.count + 1 } : { groupId: o.groupId, from: o.from, to: o.to, count: 1 },
+    );
   });
   for (const u of ups.values()) actions.push({ kind: 'upgrade', ...u, role: 'sacrifice' });
   const buys = new Map<string, { path: Path; count: number }>();
@@ -552,7 +640,9 @@ function toRecipe(ctx: Context, prepared: Prepared[], p: Plan): Recipe {
     const k = pathKey(it.path);
     buys.set(k, { path: it.path, count: (buys.get(k)?.count ?? 0) + 1 });
   }
-  for (const b of [...buys.values()].sort((x, y) => towerCost(ctx.table, y.path).hi - towerCost(ctx.table, x.path).hi))
+  for (const b of [...buys.values()].sort(
+    (x, y) => towerCost(ctx.table, y.path).hi - towerCost(ctx.table, x.path).hi,
+  ))
     actions.push({ kind: 'buy', path: b.path, count: b.count, role: 'sacrifice' });
   if (p.t > 0) actions.push({ kind: 'totems', count: p.t });
   if (p.pops > 0) actions.push({ kind: 'pops', amount: p.pops });
@@ -575,7 +665,13 @@ const recipeKey = (r: Recipe) =>
     )
     .join(',');
 
-function finalize(ctx: Context, prepared: Prepared[], plans: Plan[], target: number, counter: { rejected: number }): Route[] {
+function finalize(
+  ctx: Context,
+  prepared: Prepared[],
+  plans: Plan[],
+  target: number,
+  counter: { rejected: number },
+): Route[] {
   const routes: Route[] = [];
   const seen = new Set<string>();
   for (const p of plans) {
@@ -596,7 +692,8 @@ function finalize(ctx: Context, prepared: Prepared[], plans: Plan[], target: num
       counter.rejected++;
       continue;
     }
-    if (check.cost.total.lo !== check.cost.total.hi) ctx.notes.add('Easy prices: cash may be up to a few dollars lower.');
+    if (check.cost.total.lo !== check.cost.total.hi)
+      ctx.notes.add('Easy prices: cash may be up to a few dollars lower.');
     routes.push({
       recipe,
       degree: check.range.low.degree,
@@ -611,7 +708,9 @@ function finalize(ctx: Context, prepared: Prepared[], plans: Plan[], target: num
       key,
     });
   }
-  return routes.sort((x, y) => x.newTowers - y.newTowers || x.cashHi - y.cashHi || x.key.localeCompare(y.key));
+  return routes.sort(
+    (x, y) => x.newTowers - y.newTowers || x.cashHi - y.cashHi || x.key.localeCompare(y.key),
+  );
 }
 
 const pick = (routes: Route[], order: (a: Route, b: Route) => number) => [...routes].sort(order)[0]!;
@@ -630,21 +729,39 @@ export function solve(profile: Profile, req: SolveRequest): SolveResult {
   });
 
   const lanes = coverOptions(ctx);
-  if (!lanes) return finish({ kind: 'unreachable', target: req.target ?? 1, reason: { kind: 'banned' }, closest: null });
+  if (!lanes)
+    return finish({
+      kind: 'unreachable',
+      target: req.target ?? 1,
+      reason: { kind: 'banned' },
+      closest: null,
+    });
   const asg = assignments(ctx, lanes);
-  if (!asg.length) return finish({ kind: 'unreachable', target: req.target ?? 1, reason: { kind: 'impossible' }, closest: null });
+  if (!asg.length)
+    return finish({
+      kind: 'unreachable',
+      target: req.target ?? 1,
+      reason: { kind: 'impossible' },
+      closest: null,
+    });
 
   const minFixed = ctx.C + Math.min(...asg.map((a) => a.costHi));
   const capDollars = 4 * ctx.C + 2 * Math.max(...ORDINARY_PATHS.map((p) => towerCost(ctx.table, p).hi));
   const neededDollars = (degree: number) => {
     const need = powerForDegree(profile, degree);
-    return Math.ceil((need * ctx.C) / r(profile).moneySpentOverX) + 2 * Math.max(...ORDINARY_PATHS.map((p) => towerCost(ctx.table, p).hi));
+    return (
+      Math.ceil((need * ctx.C) / r(profile).moneySpentOverX) +
+      2 * Math.max(...ORDINARY_PATHS.map((p) => towerCost(ctx.table, p).hi))
+    );
   };
   let maxDollars = capDollars;
   if (budget !== null) maxDollars = Math.min(maxDollars, Math.max(0, budget - minFixed));
   if (req.target !== null) maxDollars = Math.min(maxDollars, neededDollars(req.target));
   const shared = prepareShared(ctx, maxDollars);
-  if (shared.newItems.some((i) => i.delta > 0) || shared.towers.some((t) => t.options.some((o) => o.delta > 0))) {
+  if (
+    shared.newItems.some((i) => i.delta > 0) ||
+    shared.towers.some((t) => t.options.some((o) => o.delta > 0))
+  ) {
     // One composition is kept per cash sum, so with uncertain Easy prices the cheapest can be off by a few dollars.
     ctx.pruned = true;
     ctx.notes.add('Easy prices are uncertain by $5 on some upgrades, so costs are within a few dollars.');
@@ -681,16 +798,31 @@ export function solve(profile: Profile, req: SolveRequest): SolveResult {
     const noBudget = frontierAt(ctx, fullPrepared, fullCombos, req.target, null);
     if (noBudget.length && budget !== null) {
       const cheapest = Math.min(...noBudget.map((p) => p.cashHi));
-      return finish({ kind: 'unreachable', target: req.target, reason: { kind: 'cash', needed: cheapest, short: cheapest - budget }, closest });
+      return finish({
+        kind: 'unreachable',
+        target: req.target,
+        reason: { kind: 'cash', needed: cheapest, short: cheapest - budget },
+        closest,
+      });
     }
     if (req.limits.maxNewTowers !== null) {
       const relaxed = frontierAt(unlimited, fullPrepared, fullCombos, req.target, budget);
       if (relaxed.length) {
         const needed = Math.min(...relaxed.map((p) => p.towers));
-        return finish({ kind: 'unreachable', target: req.target, reason: { kind: 'towers', needed }, closest });
+        return finish({
+          kind: 'unreachable',
+          target: req.target,
+          reason: { kind: 'towers', needed },
+          closest,
+        });
       }
     }
-    return finish({ kind: 'unreachable', target: req.target, reason: popsShortfall(ctx, req.target), closest });
+    return finish({
+      kind: 'unreachable',
+      target: req.target,
+      reason: popsShortfall(ctx, req.target),
+      closest,
+    });
   }
 
   if (budget !== null) {
@@ -703,7 +835,9 @@ export function solve(profile: Profile, req: SolveRequest): SolveResult {
 
   // Neither budget nor target: a short price list.
   const now = frontierAt(ctx, prepared, cs, 1, null);
-  const start = now.length ? Math.max(...now.filter((p) => p.cashHi === Math.min(...now.map((q) => q.cashHi))).map((p) => p.degree)) : 1;
+  const start = now.length
+    ? Math.max(...now.filter((p) => p.cashHi === Math.min(...now.map((q) => q.cashHi))).map((p) => p.degree))
+    : 1;
   const degrees = new Set<number>([start]);
   for (let d = Math.ceil((start + 1) / 10) * 10; d <= 100; d += 10) degrees.add(d);
   const rows: PriceRow[] = [];
@@ -719,7 +853,13 @@ export function solve(profile: Profile, req: SolveRequest): SolveResult {
   return finish({ kind: 'explore', rows });
 }
 
-function closestWithin(ctx: Context, prepared: Prepared[], cs: Combo[], budget: number, counter: { rejected: number }): Route | null {
+function closestWithin(
+  ctx: Context,
+  prepared: Prepared[],
+  cs: Combo[],
+  budget: number,
+  counter: { rejected: number },
+): Route | null {
   const d = maxDegreeWithin(ctx, prepared, cs, budget);
   if (d === 0) return null;
   const routes = finalize(ctx, prepared, frontierAt(ctx, prepared, cs, d, budget), d, counter);

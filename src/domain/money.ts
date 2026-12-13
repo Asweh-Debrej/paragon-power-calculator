@@ -57,7 +57,8 @@ export const parseCount = (s: string, max = MAX_COUNT) => parseAmount(s, { max, 
 const grouped = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
 export const formatNumber = (n: number): string => grouped.format(n);
-export const formatCash = (n: number): string => (n < 0 ? `-$${grouped.format(-n)}` : `$${grouped.format(n)}`);
+export const formatCash = (n: number): string =>
+  n < 0 ? `-$${grouped.format(-n)}` : `$${grouped.format(n)}`;
 
 /** Short form for tight spaces: 1.5m, 250k. Exact below 10,000. */
 export function formatShort(n: number): string {

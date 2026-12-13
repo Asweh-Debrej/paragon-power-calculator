@@ -20,9 +20,12 @@ describe('parseCash', () => {
 
   it('treats blank as unset, not zero', () => expect(parseCash('  ')).toEqual({ kind: 'empty' }));
 
-  it.each(['-2', '1.', '2.5', '1e309', '1,23', '12,3456', 'abc', '1.2345k', '1k5', '$', '--1'])('rejects %s', (s) => {
-    expect(parseCash(s).kind).toBe('error');
-  });
+  it.each(['-2', '1.', '2.5', '1e309', '1,23', '12,3456', 'abc', '1.2345k', '1k5', '$', '--1'])(
+    'rejects %s',
+    (s) => {
+      expect(parseCash(s).kind).toBe('error');
+    },
+  );
   it('rejects values beyond the safe range', () => {
     expect(parseCash('2000b').kind).toBe('error');
     expect(parsePops('9000b').kind).toBe('ok');

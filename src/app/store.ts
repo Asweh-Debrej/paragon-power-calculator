@@ -55,7 +55,11 @@ export function createStore(profile: Profile, initial: Workspace, now: () => num
       if (next === workspace) return;
       if (!NOT_UNDOABLE.has(command.type)) {
         const t = now();
-        const merge = opts.coalesce && lastCoalesce && lastCoalesce.key === opts.coalesce && t - lastCoalesce.at < COALESCE_MS;
+        const merge =
+          opts.coalesce &&
+          lastCoalesce &&
+          lastCoalesce.key === opts.coalesce &&
+          t - lastCoalesce.at < COALESCE_MS;
         if (!merge) {
           past = [...past, workspace].slice(-HISTORY_LIMIT);
         }

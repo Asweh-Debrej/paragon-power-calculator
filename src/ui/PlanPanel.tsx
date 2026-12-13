@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import type { FamilyData } from '../data/profile';
-import { formatCash, formatNumber, formatShort, parseCash, parseCount, parsePops, type Parsed } from '../domain/money';
+import {
+  formatCash,
+  formatNumber,
+  formatShort,
+  parseCash,
+  parseCount,
+  parsePops,
+  type Parsed,
+} from '../domain/money';
 import { formatPath, LANE_NAMES, t5Lane, type Lane } from '../domain/paths';
 import { actionCost, type PlanAction } from '../domain/recipe';
 import type { PriceTable } from '../domain/prices';
@@ -20,7 +28,8 @@ import { DIFFICULTY_LABEL } from './TopBar';
 const parseDegree = (s: string): Parsed => {
   const p = parseCount(s, 100);
   if (p.kind === 'ok' && p.value < 1) return { kind: 'error', message: 'Degrees run from 1 to 100' };
-  if (p.kind === 'error' && /large/.test(p.message)) return { kind: 'error', message: 'Degrees run from 1 to 100' };
+  if (p.kind === 'error' && /large/.test(p.message))
+    return { kind: 'error', message: 'Degrees run from 1 to 100' };
   return p;
 };
 
@@ -41,7 +50,12 @@ interface Line {
   amount: string;
 }
 
-export function recipeLines(family: FamilyData, table: PriceTable, route: Route, setupTowers: { id: string; path: readonly number[] }[]): Line[] {
+export function recipeLines(
+  family: FamilyData,
+  table: PriceTable,
+  route: Route,
+  setupTowers: { id: string; path: readonly number[] }[],
+): Line[] {
   const lines: Line[] = [];
   route.recipe.actions.forEach((a: PlanAction, i) => {
     const cost = actionCost(table, a);
@@ -54,7 +68,14 @@ export function recipeLines(family: FamilyData, table: PriceTable, route: Route,
         icon: towerIcon(family.id, a.path),
         fallback: formatPath(a.path),
         what: `${a.count > 1 ? `${a.count} × ` : ''}${formatPath(a.path)} ${name}`,
-        kind: a.role === 'required' ? `Required T5 (${LANE_NAMES[lane as Lane]})` : a.role === 'extraT5' ? 'Extra T5' : a.count > 1 ? `New towers, ${formatCash(cost.hi / a.count)} each` : 'New tower',
+        kind:
+          a.role === 'required'
+            ? `Required T5 (${LANE_NAMES[lane as Lane]})`
+            : a.role === 'extraT5'
+              ? 'Extra T5'
+              : a.count > 1
+                ? `New towers, ${formatCash(cost.hi / a.count)} each`
+                : 'New tower',
         amount,
       });
     } else if (a.kind === 'upgrade') {
@@ -64,22 +85,56 @@ export function recipeLines(family: FamilyData, table: PriceTable, route: Route,
         icon: towerIcon(family.id, a.to),
         fallback: formatPath(a.to),
         what: `Upgrade ${a.count > 1 ? `${a.count} × ` : ''}${formatPath(a.from)} → ${formatPath(a.to)}`,
-        kind: a.role === 'required' ? 'Required T5, from a tower you own' : exists ? 'Towers you own' : 'Towers you own',
+        kind:
+          a.role === 'required'
+            ? 'Required T5, from a tower you own'
+            : exists
+              ? 'Towers you own'
+              : 'Towers you own',
         amount,
       });
     } else if (a.kind === 'totems') {
-      lines.push({ key: `t${i}`, icon: totemIcon(), fallback: 'Totem', what: `${a.count} × Paragon Power Totem`, kind: "Geraldo's shop", amount });
+      lines.push({
+        key: `t${i}`,
+        icon: totemIcon(),
+        fallback: 'Totem',
+        what: `${a.count} × Paragon Power Totem`,
+        kind: "Geraldo's shop",
+        amount,
+      });
     } else if (a.kind === 'pops') {
-      lines.push({ key: `p${i}`, icon: null, fallback: '+', what: `Earn ${formatNumber(a.amount)} more pops`, kind: 'Before buying', amount: '' });
+      lines.push({
+        key: `p${i}`,
+        icon: null,
+        fallback: '+',
+        what: `Earn ${formatNumber(a.amount)} more pops`,
+        kind: 'Before buying',
+        amount: '',
+      });
     } else if (a.kind === 'slider') {
-      lines.push({ key: `s${i}`, icon: null, fallback: '$', what: 'Cash slider', kind: 'Set when buying the Paragon', amount: formatCash(a.amount) });
+      lines.push({
+        key: `s${i}`,
+        icon: null,
+        fallback: '$',
+        what: 'Cash slider',
+        kind: 'Set when buying the Paragon',
+        amount: formatCash(a.amount),
+      });
     }
   });
   return lines;
 }
 
-function copyText(family: FamilyData, table: PriceTable, difficulty: string, route: Route, towers: { id: string; path: readonly number[] }[]): string {
-  const lines = recipeLines(family, table, route, towers).map((l) => `- ${l.what}${l.amount ? `: ${l.amount}` : ''}`);
+function copyText(
+  family: FamilyData,
+  table: PriceTable,
+  difficulty: string,
+  route: Route,
+  towers: { id: string; path: readonly number[] }[],
+): string {
+  const lines = recipeLines(family, table, route, towers).map(
+    (l) => `- ${l.what}${l.amount ? `: ${l.amount}` : ''}`,
+  );
   return [
     `${family.paragon}, Degree ${route.degree}${route.degreeHigh !== route.degree ? `-${route.degreeHigh}` : ''} (${difficulty})`,
     `Cash needed now: ${formatCash(route.cashHi)}`,
@@ -104,7 +159,11 @@ function Recipe({ analysis, route }: { analysis: SetupAnalysis; route: Route }) 
         )}
         {lines.map((l) => (
           <li key={l.key} className="recipe__row">
-            {l.icon || l.fallback ? <GameIcon src={l.icon} alt="" size={32} fallback={l.fallback} /> : <span />}
+            {l.icon || l.fallback ? (
+              <GameIcon src={l.icon} alt="" size={32} fallback={l.fallback} />
+            ) : (
+              <span />
+            )}
             <div className="recipe__what">
               <div>{l.what}</div>
               <div className="recipe__kind">{l.kind}</div>
@@ -121,7 +180,12 @@ function Recipe({ analysis, route }: { analysis: SetupAnalysis; route: Route }) 
           <span className="recipe__amount">{formatCash(analysis.table.paragon)}</span>
         </li>
       </ul>
-      {uncertain && <p className="field__hint">* Easy prices: up to {formatCash(route.cashHi - route.cashLo)} less in total if the game rounds down.</p>}
+      {uncertain && (
+        <p className="field__hint">
+          * Easy prices: up to {formatCash(route.cashHi - route.cashLo)} less in total if the game rounds
+          down.
+        </p>
+      )}
     </>
   );
 }
@@ -174,12 +238,23 @@ function Ladder({ routes, chosen, onPick }: { routes: Route[]; chosen: Route; on
           ))}
         </tbody>
       </table>
-      {shown.length < routes.length && <p className="field__hint">Showing {shown.length} of {routes.length}. Set "Max new towers" under Limits for any other count.</p>}
+      {shown.length < routes.length && (
+        <p className="field__hint">
+          Showing {shown.length} of {routes.length}. Set "Max new towers" under Limits for any other count.
+        </p>
+      )}
     </details>
   );
 }
 
-function RouteView({ analysis, route, outcome, budget, target, stale }: {
+function RouteView({
+  analysis,
+  route,
+  outcome,
+  budget,
+  target,
+  stale,
+}: {
   analysis: SetupAnalysis;
   route: Route;
   outcome: Extract<SolveResult['outcome'], { kind: 'routes' }>;
@@ -191,9 +266,18 @@ function RouteView({ analysis, route, outcome, budget, target, stale }: {
   const { workspace } = useStoreState();
   const plan = familyState(workspace).plan;
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
-  const places = route.recipe.actions.some((a) => a.kind === 'buy' || a.kind === 'upgrade' || a.kind === 'totems');
+  const places = route.recipe.actions.some(
+    (a) => a.kind === 'buy' || a.kind === 'upgrade' || a.kind === 'totems',
+  );
   const left = budget === null ? null : budget - route.cashHi;
-  const goal = target !== null ? (route.degree > target ? `Target ${target}, reached Degree ${route.degree}` : `Target ${target} reached`) : budget !== null ? 'Highest within budget' : '';
+  const goal =
+    target !== null
+      ? route.degree > target
+        ? `Target ${target}, reached Degree ${route.degree}`
+        : `Target ${target} reached`
+      : budget !== null
+        ? 'Highest within budget'
+        : '';
   const other = route.key === outcome.easy.key ? outcome.cheapest : outcome.easy;
   const tradeoff =
     other.key === route.key
@@ -202,7 +286,13 @@ function RouteView({ analysis, route, outcome, budget, target, stale }: {
         ? `Save ${formatCash(route.cashHi - other.cashHi)} with ${other.newTowers - route.newTowers} more new tower${other.newTowers - route.newTowers === 1 ? '' : 's'}`
         : `${other.newTowers === route.newTowers ? 'Same towers' : `${route.newTowers - other.newTowers} fewer new tower${route.newTowers - other.newTowers === 1 ? '' : 's'}`} for ${formatCash(other.cashHi - route.cashHi)} more`;
   const copy = async () => {
-    const text = copyText(analysis.family, analysis.table, DIFFICULTY_LABEL[workspace.game.difficulty], route, familyState(workspace).setup.towers);
+    const text = copyText(
+      analysis.family,
+      analysis.table,
+      DIFFICULTY_LABEL[workspace.game.difficulty],
+      route,
+      familyState(workspace).setup.towers,
+    );
     try {
       await navigator.clipboard.writeText(text);
       setCopied('ok');
@@ -217,7 +307,9 @@ function RouteView({ analysis, route, outcome, budget, target, stale }: {
         <div>
           <div className="headline__degree">
             Degree {route.degree}
-            {route.degreeHigh !== route.degree && <span style={{ fontSize: 'var(--text-section)' }}>–{route.degreeHigh}</span>}
+            {route.degreeHigh !== route.degree && (
+              <span style={{ fontSize: 'var(--text-section)' }}>–{route.degreeHigh}</span>
+            )}
           </div>
           <div className="headline__sub">{goal}</div>
         </div>
@@ -233,7 +325,12 @@ function RouteView({ analysis, route, outcome, budget, target, stale }: {
           <button
             type="button"
             className="linklike"
-            onClick={() => store.dispatch({ type: 'setPlan', patch: { preference: other.key === outcome.easy.key ? 'easy' : 'cheapest', towerCap: null } })}
+            onClick={() =>
+              store.dispatch({
+                type: 'setPlan',
+                patch: { preference: other.key === outcome.easy.key ? 'easy' : 'cheapest', towerCap: null },
+              })
+            }
           >
             Show {other.key === outcome.easy.key ? 'easiest' : 'cheapest'}
           </button>
@@ -247,14 +344,18 @@ function RouteView({ analysis, route, outcome, budget, target, stale }: {
             className="btn btn--primary"
             disabled={stale}
             onClick={() => {
-              store.dispatch({ type: 'applyRoute', recipe: route.recipe }, { label: 'Added the planned towers to your setup' });
+              store.dispatch(
+                { type: 'applyRoute', recipe: route.recipe },
+                { label: 'Added the planned towers to your setup' },
+              );
             }}
           >
             <Glyph name="check" /> I placed these
           </button>
         )}
         <button type="button" className="btn" onClick={copy} disabled={stale}>
-          <Glyph name="copy" /> {copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Copy failed' : 'Copy recipe'}
+          <Glyph name="copy" />{' '}
+          {copied === 'ok' ? 'Copied' : copied === 'fail' ? 'Copy failed' : 'Copy recipe'}
         </button>
       </div>
       {outcome.frontier.length > 1 && (
@@ -262,14 +363,23 @@ function RouteView({ analysis, route, outcome, budget, target, stale }: {
           <Ladder
             routes={outcome.frontier}
             chosen={route}
-            onPick={(r) => store.dispatch({ type: 'setPlan', patch: { towerCap: r.newTowers } }, { label: `Showing a route with ${r.newTowers} new towers` })}
+            onPick={(r) =>
+              store.dispatch(
+                { type: 'setPlan', patch: { towerCap: r.newTowers } },
+                { label: `Showing a route with ${r.newTowers} new towers` },
+              )
+            }
           />
         </div>
       )}
       {plan.towerCap !== null && (
         <p className="field__hint" style={{ marginTop: 'var(--space-2)' }}>
           Showing the cheapest route with at most {plan.towerCap} new towers.{' '}
-          <button type="button" className="linklike" onClick={() => store.dispatch({ type: 'setPlan', patch: { towerCap: null } })}>
+          <button
+            type="button"
+            className="linklike"
+            onClick={() => store.dispatch({ type: 'setPlan', patch: { towerCap: null } })}
+          >
             Back to {plan.preference === 'easy' ? 'Easy' : 'Cheapest'}
           </button>
         </p>
@@ -286,13 +396,23 @@ function Outcome({ analysis, done, stale }: { analysis: SetupAnalysis; done: Don
   const budget = workspace.game.budget;
   switch (o.kind) {
     case 'routes':
-      return <RouteView analysis={analysis} route={primaryRoute(o, plan)} outcome={o} budget={budget} target={plan.target} stale={stale} />;
+      return (
+        <RouteView
+          analysis={analysis}
+          route={primaryRoute(o, plan)}
+          outcome={o}
+          budget={budget}
+          target={plan.target}
+          stale={stale}
+        />
+      );
     case 'nothing-affordable':
       return (
         <div className="result__body stack">
           <p className="callout">
             Buying the Paragon needs <strong>{formatCash(o.needed)}</strong>
-            {analysis.missing.length > 0 && ' including the missing T5s'}. You have {formatCash(budget ?? 0)}, so you are <strong>{formatCash(o.needed - (budget ?? 0))}</strong> short.
+            {analysis.missing.length > 0 && ' including the missing T5s'}. You have {formatCash(budget ?? 0)},
+            so you are <strong>{formatCash(o.needed - (budget ?? 0))}</strong> short.
           </p>
         </div>
       );
@@ -314,7 +434,20 @@ function Outcome({ analysis, done, stale }: { analysis: SetupAnalysis; done: Don
           {o.closest && (
             <>
               <h3 className="field__label">Closest within budget: Degree {o.closest.degree}</h3>
-              <RouteView analysis={analysis} route={o.closest} outcome={{ kind: 'routes', degree: o.closest.degree, frontier: [o.closest], easy: o.closest, cheapest: o.closest }} budget={budget} target={null} stale={stale} />
+              <RouteView
+                analysis={analysis}
+                route={o.closest}
+                outcome={{
+                  kind: 'routes',
+                  degree: o.closest.degree,
+                  frontier: [o.closest],
+                  easy: o.closest,
+                  cheapest: o.closest,
+                }}
+                budget={budget}
+                target={null}
+                stale={stale}
+              />
             </>
           )}
         </div>
@@ -323,7 +456,9 @@ function Outcome({ analysis, done, stale }: { analysis: SetupAnalysis; done: Don
     case 'explore':
       return (
         <div className="result__body stack">
-          <p style={{ fontSize: 'var(--text-sm)' }}>Enter your cash or a target degree for a full plan. Cost by degree from your current setup:</p>
+          <p style={{ fontSize: 'var(--text-sm)' }}>
+            Enter your cash or a target degree for a full plan. Cost by degree from your current setup:
+          </p>
           <table className="table">
             <caption className="sr-only">Cash needed now for each degree</caption>
             <thead>
@@ -348,16 +483,25 @@ function Outcome({ analysis, done, stale }: { analysis: SetupAnalysis; done: Don
                       </td>
                       <td>
                         {row.cheapest.cashHi === row.easy.cashHi ? '' : formatCash(row.cheapest.cashHi)}
-                        {row.cheapest.cashHi !== row.easy.cashHi && <span className="muted"> · {row.cheapest.newTowers} new</span>}
+                        {row.cheapest.cashHi !== row.easy.cashHi && (
+                          <span className="muted"> · {row.cheapest.newTowers} new</span>
+                        )}
                       </td>
                     </>
                   ) : (
                     <td colSpan={2} style={{ textAlign: 'left', color: 'var(--muted)' }}>
-                      {row.popsNeeded !== null ? `Needs ${formatShort(row.popsNeeded)} more pops` : 'Not reachable'}
+                      {row.popsNeeded !== null
+                        ? `Needs ${formatShort(row.popsNeeded)} more pops`
+                        : 'Not reachable'}
                     </td>
                   )}
                   <td>
-                    <button type="button" className="btn btn--small" aria-label={`Target degree ${row.degree}`} onClick={() => store.dispatch({ type: 'setPlan', patch: { target: row.degree } })}>
+                    <button
+                      type="button"
+                      className="btn btn--small"
+                      aria-label={`Set target to Degree ${row.degree}`}
+                      onClick={() => store.dispatch({ type: 'setPlan', patch: { target: row.degree } })}
+                    >
                       Target
                     </button>
                   </td>
@@ -375,8 +519,10 @@ function Limits({ analysis }: { analysis: SetupAnalysis }) {
   const { workspace } = useStoreState();
   const plan = familyState(workspace).plan;
   const f = analysis.family;
-  const set = (patch: Partial<PlanPrefs>, key?: string) => store.dispatch({ type: 'setPlan', patch }, { coalesce: key });
-  const toggleBan = (k: string) => set({ bans: plan.bans.includes(k) ? plan.bans.filter((b) => b !== k) : [...plan.bans, k].sort() });
+  const set = (patch: Partial<PlanPrefs>, key?: string) =>
+    store.dispatch({ type: 'setPlan', patch }, { coalesce: key });
+  const toggleBan = (k: string) =>
+    set({ bans: plan.bans.includes(k) ? plan.bans.filter((b) => b !== k) : [...plan.bans, k].sort() });
   return (
     <details>
       <summary>Limits</summary>
@@ -415,11 +561,25 @@ function Limits({ analysis }: { analysis: SetupAnalysis }) {
                   const banned = plan.bans.includes(k);
                   const u = f.upgrades[lane]![tier - 1]!;
                   return (
-                    <button key={k} type="button" className="tier" data-banned={banned} aria-pressed={!banned} aria-label={`${u.name}: ${banned ? 'banned' : 'allowed'}`} title={u.name} onClick={() => toggleBan(k)}>
+                    <button
+                      key={k}
+                      type="button"
+                      className="tier"
+                      data-banned={banned}
+                      aria-pressed={!banned}
+                      aria-label={`${u.name}: ${banned ? 'banned' : 'allowed'}`}
+                      title={u.name}
+                      onClick={() => toggleBan(k)}
+                    >
                       <span className="tier__n" aria-hidden="true">
                         {tier}
                       </span>
-                      <GameIcon src={upgradeIcon(f.id, lane, tier)} alt="" size={30} fallback={u.name.split(' ')[0]} />
+                      <GameIcon
+                        src={upgradeIcon(f.id, lane, tier)}
+                        alt=""
+                        size={30}
+                        fallback={u.name.split(' ')[0]}
+                      />
                     </button>
                   );
                 })}
@@ -444,14 +604,23 @@ function assumptions(plan: PlanPrefs, analysis: SetupAnalysis, coop: boolean): s
   ].filter((x): x is string => !!x);
 }
 
-export function PlanPanel({ analysis, currentKey, request }: { analysis: SetupAnalysis; currentKey: string | null; request: SolveRequest | null }) {
+export function PlanPanel({
+  analysis,
+  currentKey,
+  request,
+}: {
+  analysis: SetupAnalysis;
+  currentKey: string | null;
+  request: SolveRequest | null;
+}) {
   const { store, solver } = useServices();
   const { workspace } = useStoreState();
   const solverState = useSolverState();
   const { invalid } = useValidity();
   const plan = familyState(workspace).plan;
   const g = workspace.game;
-  const setPlan = (patch: Partial<PlanPrefs>, key?: string) => store.dispatch({ type: 'setPlan', patch }, { coalesce: key });
+  const setPlan = (patch: Partial<PlanPrefs>, key?: string) =>
+    store.dispatch({ type: 'setPlan', patch }, { coalesce: key });
   const [firstInvalid] = invalid.values();
   const blocking = analysis.issues.find((i) => i.severity === 'error');
 
@@ -472,14 +641,31 @@ export function PlanPanel({ analysis, currentKey, request }: { analysis: SetupAn
           placeholder="Not set"
           hint="Shared by every Paragon in this game"
         />
-        <NumberField label="Target degree" name="target" value={plan.target} onCommit={(v) => setPlan({ target: v }, 'target')} parse={parseDegree} format={String} inputMode="numeric" placeholder={g.budget !== null ? 'Highest you can afford' : 'Not set'} />
+        <NumberField
+          label="Target degree"
+          name="target"
+          value={plan.target}
+          onCommit={(v) => setPlan({ target: v }, 'target')}
+          parse={parseDegree}
+          format={String}
+          inputMode="numeric"
+          placeholder={g.budget !== null ? 'Highest you can afford' : 'Not set'}
+        />
       </div>
       <div className="row" style={{ justifyContent: 'space-between' }}>
         <div className="segmented" role="group" aria-label="Route preference">
-          <button type="button" aria-pressed={plan.towerCap === null && plan.preference === 'easy'} onClick={() => setPlan({ preference: 'easy', towerCap: null })}>
+          <button
+            type="button"
+            aria-pressed={plan.towerCap === null && plan.preference === 'easy'}
+            onClick={() => setPlan({ preference: 'easy', towerCap: null })}
+          >
             Easy
           </button>
-          <button type="button" aria-pressed={plan.towerCap === null && plan.preference === 'cheapest'} onClick={() => setPlan({ preference: 'cheapest', towerCap: null })}>
+          <button
+            type="button"
+            aria-pressed={plan.towerCap === null && plan.preference === 'cheapest'}
+            onClick={() => setPlan({ preference: 'cheapest', towerCap: null })}
+          >
             Cheapest
           </button>
           {plan.towerCap !== null && (
@@ -503,7 +689,11 @@ export function PlanPanel({ analysis, currentKey, request }: { analysis: SetupAn
           ) : view.kind === 'error' ? (
             <>
               <span className="chip chip--error">{view.message}</span>
-              <button type="button" className="btn btn--small" onClick={() => solver.request(currentKey, request, true)}>
+              <button
+                type="button"
+                className="btn btn--small"
+                onClick={() => solver.request(currentKey, request, true)}
+              >
                 Retry
               </button>
             </>
@@ -512,10 +702,17 @@ export function PlanPanel({ analysis, currentKey, request }: { analysis: SetupAn
               Best found: {view.done.result.notes[0] ?? 'search limited'}
             </span>
           ) : null}
-          {analysis.missing.length > 0 && !firstInvalid && <span className="chip chip--warn">Includes the missing T5s</span>}
+          {analysis.missing.length > 0 && !firstInvalid && (
+            <span className="chip chip--warn">Includes the missing T5s</span>
+          )}
         </div>
-        {firstInvalid || blocking ? null : view.kind === 'done' || (view.kind === 'pending' && view.previous) ? (
-          <Outcome analysis={analysis} done={view.kind === 'done' ? view.done : view.previous!} stale={view.kind !== 'done'} />
+        {firstInvalid || blocking ? null : view.kind === 'done' ||
+          (view.kind === 'pending' && view.previous) ? (
+          <Outcome
+            analysis={analysis}
+            done={view.kind === 'done' ? view.done : view.previous!}
+            stale={view.kind !== 'done'}
+          />
         ) : view.kind === 'pending' ? (
           <p className="muted">Working out routes…</p>
         ) : null}
@@ -524,7 +721,11 @@ export function PlanPanel({ analysis, currentKey, request }: { analysis: SetupAn
   );
 }
 
-type View = { kind: 'idle' } | { kind: 'pending'; previous: Done | null } | { kind: 'done'; done: Done } | { kind: 'error'; message: string };
+type View =
+  | { kind: 'idle' }
+  | { kind: 'pending'; previous: Done | null }
+  | { kind: 'done'; done: Done }
+  | { kind: 'error'; message: string };
 
 /** Only a result for the current snapshot counts as current; anything else is shown as pending. */
 function viewFor(s: SolverState, key: string | null): View {

@@ -23,7 +23,10 @@ test('measure input-to-degree and input-to-plan latency', async ({ page }, info)
       });
       const tDegree = performance.now() - t0;
       await new Promise<void>((r) => {
-        const check = () => (result.getAttribute('aria-busy') === 'false' && result.querySelector('.table, .headline') ? r() : setTimeout(check, 5));
+        const check = () =>
+          result.getAttribute('aria-busy') === 'false' && result.querySelector('.table, .headline')
+            ? r()
+            : setTimeout(check, 5);
         setTimeout(check, 30);
       });
       return { degree: tDegree, plan: performance.now() - t0 };

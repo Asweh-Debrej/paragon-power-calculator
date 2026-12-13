@@ -44,7 +44,12 @@ const arbRequest = fc
         placedTotems: x.placed,
       }),
       target: null,
-      limits: { extraPops: x.extraPops, maxNewTowers: x.maxNew + (3 - x.owned.length), bans: [], allowedPaths: x.allowed },
+      limits: {
+        extraPops: x.extraPops,
+        maxNewTowers: x.maxNew + (3 - x.owned.length),
+        bans: [],
+        allowedPaths: x.allowed,
+      },
     };
     return req;
   });
@@ -81,7 +86,11 @@ describe('solver vs brute-force oracle', () => {
           expect(res.outcome.cheapest.cashHi).toBe(minCash);
         }
         const easy = lexMin(cands, (c) => [c.towers, c.pops, c.totems])!;
-        expect([res.outcome.easy.newTowers, res.outcome.easy.extraPops, res.outcome.easy.totems]).toEqual([easy.towers, easy.pops, easy.totems]);
+        expect([res.outcome.easy.newTowers, res.outcome.easy.extraPops, res.outcome.easy.totems]).toEqual([
+          easy.towers,
+          easy.pops,
+          easy.totems,
+        ]);
         expect(res.outcome.cheapest.degree).toBeGreaterThanOrEqual(target);
       }),
       { seed: 42, numRuns: 150 },

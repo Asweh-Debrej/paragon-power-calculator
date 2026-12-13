@@ -11,11 +11,15 @@ import { TopBar } from './TopBar';
 import { iconCount } from './assets';
 
 const NOTICE_TEXT: Record<LoadNotice['kind'], string> = {
-  corrupt: 'Your saved setup could not be read, so a fresh one was started. The old data is kept as a backup you can download from the menu.',
-  future: 'Your saved setup comes from a newer version of this app. It was left untouched, and changes made here will not be saved.',
-  unavailable: 'This browser is not letting the app save. Everything works, but it will be gone after you close the tab.',
+  corrupt:
+    'Your saved setup could not be read, so a fresh one was started. The old data is kept as a backup you can download from the menu.',
+  future:
+    'Your saved setup comes from a newer version of this app. It was left untouched, and changes made here will not be saved.',
+  unavailable:
+    'This browser is not letting the app save. Everything works, but it will be gone after you close the tab.',
   migrated: 'Your saved setup was updated to the current format. A copy of the old version is kept.',
-  'profile-changed': 'Game data was updated. Your inputs are kept and every number is recalculated with the new data.',
+  'profile-changed':
+    'Game data was updated. Your inputs are kept and every number is recalculated with the new data.',
 };
 
 export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFailed: boolean }) {
@@ -44,7 +48,8 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
       if (o.kind === 'routes') {
         const r = primaryRoute(o, familyState(workspace).plan);
         setAnnounce(`Plan: Degree ${r.degree}, ${formatCash(r.cashHi)} needed now.`);
-      } else if (o.kind === 'unreachable') setAnnounce(`Degree ${o.target} is not reachable with these limits.`);
+      } else if (o.kind === 'unreachable')
+        setAnnounce(`Degree ${o.target} is not reachable with these limits.`);
       else if (o.kind === 'nothing-affordable') setAnnounce('Not enough cash to buy the Paragon yet.');
       else setAnnounce('Showing cost by degree.');
     }, 600);
@@ -139,7 +144,8 @@ function MobileBar({ currentKey }: { currentKey: string | null }) {
     observed.current = true;
     const io = new IntersectionObserver(([e]) => setVisible(!e!.isIntersecting), { threshold: 0.1 });
     io.observe(target);
-    const onFocus = (e: FocusEvent) => setTyping((e.target as HTMLElement).matches('input, select, textarea'));
+    const onFocus = (e: FocusEvent) =>
+      setTyping((e.target as HTMLElement).matches('input, select, textarea'));
     document.addEventListener('focusin', onFocus);
     document.addEventListener('focusout', () => setTyping(false));
     return () => {
@@ -162,7 +168,13 @@ function MobileBar({ currentKey }: { currentKey: string | null }) {
       <span className="num" style={{ fontWeight: 700 }}>
         {text}
       </span>
-      <button type="button" className="btn btn--primary" onClick={() => document.getElementById('plan-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+      <button
+        type="button"
+        className="btn btn--primary"
+        onClick={() =>
+          document.getElementById('plan-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      >
         View plan
       </button>
     </div>
@@ -175,13 +187,19 @@ function Footer() {
     <footer className="footer">
       <p>
         Rules and prices: {profile.label} (
-        <a href={`https://github.com/${profile.source.repo}/tree/${profile.source.commit}`} target="_blank" rel="noreferrer">
+        <a
+          href={`https://github.com/${profile.source.repo}/tree/${profile.source.commit}`}
+          target="_blank"
+          rel="noreferrer"
+        >
           game data {profile.source.commit.slice(0, 7)}
         </a>
-        ), checked {profile.checked}. Degrees use v57 power rules. Ranges and "Estimate" mark mechanics not yet verified in game.
+        ), checked {profile.checked}. Degrees use v57 power rules. Ranges and "Estimate" mark mechanics not
+        yet verified in game.
       </p>
       <p>
-        Unofficial fan tool, not affiliated with or endorsed by Ninja Kiwi. Bloons TD 6 artwork and names © Ninja Kiwi
+        Unofficial fan tool, not affiliated with or endorsed by Ninja Kiwi. Bloons TD 6 artwork and names ©
+        Ninja Kiwi
         {iconCount() > 0 ? ', icons via the Bloons Wiki' : ''}. Nothing you enter leaves this browser.
       </p>
     </footer>

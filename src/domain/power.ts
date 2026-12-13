@@ -74,7 +74,8 @@ export function degreeFor(profile: Profile, power: number): number {
   return lo + 1;
 }
 
-export const powerForDegree = (profile: Profile, degree: number): number => profile.rules.thresholds[degree - 1]!;
+export const powerForDegree = (profile: Profile, degree: number): number =>
+  profile.rules.thresholds[degree - 1]!;
 
 export function evaluate(profile: Profile, input: PowerInput, a: Assumptions = LOW): PowerResult {
   const r = profile.rules;
@@ -112,7 +113,9 @@ export function evaluate(profile: Profile, input: PowerInput, a: Assumptions = L
   } else {
     // Exact rational sum, floored once. Denominator 180 * 21C.
     const den = BigInt(r.popsOverX) * BigInt(MARKUP_NUM * C);
-    const dNum = damageCapped ? BigInt(r.maxPowerFromPops) * den : BigInt(damageUnits) * BigInt(MARKUP_NUM * C);
+    const dNum = damageCapped
+      ? BigInt(r.maxPowerFromPops) * den
+      : BigInt(damageUnits) * BigInt(MARKUP_NUM * C);
     const cNum = cashCapped
       ? BigInt(r.maxPowerFromMoneySpent) * den
       : BigInt(r.moneySpentOverX) * BigInt(cashUnits) * BigInt(r.popsOverX);

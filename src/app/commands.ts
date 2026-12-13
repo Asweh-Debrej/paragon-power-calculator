@@ -26,9 +26,13 @@ function withFamily(w: Workspace, f: (s: FamilySetup) => FamilySetup): Workspace
 }
 
 function mergeInto(towers: TowerGroup[], add: TowerGroup): TowerGroup[] {
-  const same = towers.find((g) => g.id !== add.id && pathKey(g.path) === pathKey(add.path) && g.paid === add.paid);
+  const same = towers.find(
+    (g) => g.id !== add.id && pathKey(g.path) === pathKey(add.path) && g.paid === add.paid,
+  );
   if (!same) return towers;
-  return towers.filter((g) => g.id !== add.id).map((g) => (g === same ? { ...g, count: g.count + add.count } : g));
+  return towers
+    .filter((g) => g.id !== add.id)
+    .map((g) => (g === same ? { ...g, count: g.count + add.count } : g));
 }
 
 export function reduce(profile: Profile, w: Workspace, c: Command): Workspace {
@@ -78,7 +82,10 @@ export function reduce(profile: Profile, w: Workspace, c: Command): Workspace {
         }
         const onLane = s.towers.filter((g) => t5Lane(g.path) === c.lane);
         if (onLane.length) return { ...s, towers: s.towers.filter((g) => t5Lane(g.path) !== c.lane) };
-        return { ...s, towers: [...s.towers, { id: `t${++seq}`, path: cheapestT5(c.lane), count: 1, paid: null }] };
+        return {
+          ...s,
+          towers: [...s.towers, { id: `t${++seq}`, path: cheapestT5(c.lane), count: 1, paid: null }],
+        };
       });
       return { ...next, seq };
     }
@@ -100,7 +107,10 @@ export function reduce(profile: Profile, w: Workspace, c: Command): Workspace {
         ...w,
         seq,
         game: applied.game,
-        families: { ...w.families, [w.active]: { ...fam, setup: applied.setup, plan: { ...fam.plan, towerCap: null } } },
+        families: {
+          ...w.families,
+          [w.active]: { ...fam, setup: applied.setup, plan: { ...fam.plan, towerCap: null } },
+        },
       };
     }
     case 'resetFamily':

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { ALL_PATHS, clickTier, isLegal, ORDINARY_PATHS, pathKey, T5_PATHS, type Lane, type Path } from '../../src/domain/paths';
+import {
+  ALL_PATHS,
+  clickTier,
+  isLegal,
+  ORDINARY_PATHS,
+  pathKey,
+  T5_PATHS,
+  type Lane,
+  type Path,
+} from '../../src/domain/paths';
 import { profile } from '../helpers';
 
 describe('legal paths', () => {
@@ -13,13 +22,9 @@ describe('legal paths', () => {
     const ours = ALL_PATHS.map(pathKey).sort();
     for (const f of profile.families) expect([...f.configs].sort(), f.id).toEqual(ours);
   });
-  it.each([
-    [[3, 3, 0]],
-    [[2, 2, 2]],
-    [[5, 5, 5]],
-    [[5, 3, 0]],
-    [[1, 1, 1]],
-  ] as [Path][])('rejects %j', (p) => expect(isLegal(p)).toBe(false));
+  it.each([[[3, 3, 0]], [[2, 2, 2]], [[5, 5, 5]], [[5, 3, 0]], [[1, 1, 1]]] as [Path][])('rejects %j', (p) =>
+    expect(isLegal(p)).toBe(false),
+  );
 });
 
 describe('clickTier', () => {

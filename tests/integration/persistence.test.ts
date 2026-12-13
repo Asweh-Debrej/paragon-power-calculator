@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { BACKUP_PREFIX, createSaver, load, serialize, STORAGE_KEY, type StorageLike } from '../../src/app/persistence';
+import {
+  BACKUP_PREFIX,
+  createSaver,
+  load,
+  serialize,
+  STORAGE_KEY,
+  type StorageLike,
+} from '../../src/app/persistence';
 import { defaultWorkspace, SCHEMA_VERSION } from '../../src/app/schema';
 import { profile } from '../helpers';
 
@@ -13,7 +20,16 @@ describe('persistence (A10, A13)', () => {
     const w = defaultWorkspace(profile.id);
     w.game.budget = 0;
     w.families.DartMonkey = {
-      setup: { ...structuredClone({ accounting: 'itemized' as const, towers: [], total: { cash: null, t5Owned: [false, false, false] as [boolean, boolean, boolean], extraT5: 0 }, pops: null, income: null, slider: null }) },
+      setup: {
+        ...structuredClone({
+          accounting: 'itemized' as const,
+          towers: [],
+          total: { cash: null, t5Owned: [false, false, false] as [boolean, boolean, boolean], extraT5: 0 },
+          pops: null,
+          income: null,
+          slider: null,
+        }),
+      },
       plan: { target: null, preference: 'easy', towerCap: null, maxNewTowers: 0, extraPops: 0, bans: [] },
     };
     const s = memory({ [STORAGE_KEY]: serialize(w) });
@@ -34,7 +50,32 @@ describe('persistence (A10, A13)', () => {
 
   it('backs up schema-invalid data (illegal path) instead of reinterpreting it', () => {
     const w = defaultWorkspace(profile.id) as unknown as Record<string, unknown>;
-    const bad = { schema: SCHEMA_VERSION, workspace: { ...w, families: { DartMonkey: { setup: { accounting: 'itemized', towers: [{ id: 'x', path: [3, 3, 0], count: 1, paid: null }], total: { cash: null, t5Owned: [false, false, false], extraT5: 0 }, pops: null, income: null, slider: null }, plan: { target: null, preference: 'easy', towerCap: null, maxNewTowers: null, extraPops: 0, bans: [] } } } } };
+    const bad = {
+      schema: SCHEMA_VERSION,
+      workspace: {
+        ...w,
+        families: {
+          DartMonkey: {
+            setup: {
+              accounting: 'itemized',
+              towers: [{ id: 'x', path: [3, 3, 0], count: 1, paid: null }],
+              total: { cash: null, t5Owned: [false, false, false], extraT5: 0 },
+              pops: null,
+              income: null,
+              slider: null,
+            },
+            plan: {
+              target: null,
+              preference: 'easy',
+              towerCap: null,
+              maxNewTowers: null,
+              extraPops: 0,
+              bans: [],
+            },
+          },
+        },
+      },
+    };
     const s = memory({ [STORAGE_KEY]: JSON.stringify(bad) });
     const r = load(s, profile.id, {}, 5);
     expect(r.notice?.kind).toBe('corrupt');
@@ -50,11 +91,17 @@ describe('persistence (A10, A13)', () => {
 
   it('runs explicit migrations and keeps the original as a backup', () => {
     const v1 = defaultWorkspace(profile.id);
-    const old = { schema: SCHEMA_VERSION - 1, workspace: { ...v1, schema: SCHEMA_VERSION - 1, legacyBudget: 777 } };
+    const old = {
+      schema: SCHEMA_VERSION - 1,
+      workspace: { ...v1, schema: SCHEMA_VERSION - 1, legacyBudget: 777 },
+    };
     const s = memory({ [STORAGE_KEY]: JSON.stringify(old) });
     const migrations = {
       [SCHEMA_VERSION - 1]: (d: Record<string, unknown>) => {
-        const { legacyBudget, ...rest } = d as Record<string, unknown> & { legacyBudget: number; game: object };
+        const { legacyBudget, ...rest } = d as Record<string, unknown> & {
+          legacyBudget: number;
+          game: object;
+        };
         return { ...rest, schema: SCHEMA_VERSION, game: { ...(rest.game as object), budget: legacyBudget } };
       },
     };

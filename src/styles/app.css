@@ -1005,7 +1005,9 @@ details[open] > summary::before {
   }
   .mobile-bar {
     display: flex;
-    position: sticky;
+    position: fixed;
+    left: 0;
+    right: 0;
     bottom: 0;
     z-index: 20;
     align-items: center;
@@ -1019,9 +1021,12 @@ details[open] > summary::before {
   body:has(.xpath) .mobile-bar {
     display: none;
   }
-  /* Focused controls scroll clear of the sticky bar (WCAG 2.4.11). */
+  /* Focused controls scroll clear of the fixed bar (WCAG 2.4.11), and the page end is never hidden under it. */
   html {
     scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
 }
 

@@ -68,12 +68,20 @@ export function load(
   try {
     data = JSON.parse(raw);
   } catch {
-    return { workspace: fresh, notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) }, canSave: true };
+    return {
+      workspace: fresh,
+      notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) },
+      canSave: true,
+    };
   }
   const envelope = data as { schema?: unknown; workspace?: unknown };
   const version = typeof envelope?.schema === 'number' ? envelope.schema : NaN;
   if (!Number.isInteger(version) || version < 0) {
-    return { workspace: fresh, notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) }, canSave: true };
+    return {
+      workspace: fresh,
+      notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) },
+      canSave: true,
+    };
   }
   if (version > SCHEMA_VERSION) {
     // Never reinterpret data from a newer build, and never overwrite it.
@@ -89,22 +97,39 @@ export function load(
       migratedFrom = version;
     }
   } catch {
-    return { workspace: fresh, notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) }, canSave: true };
+    return {
+      workspace: fresh,
+      notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) },
+      canSave: true,
+    };
   }
   const parsed = WorkspaceSchema.safeParse(body);
   if (!parsed.success) {
-    return { workspace: fresh, notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) }, canSave: true };
+    return {
+      workspace: fresh,
+      notice: { kind: 'corrupt', backupKey: backup(storage, raw, now) },
+      canSave: true,
+    };
   }
   const workspace = parsed.data as Workspace;
   if (migratedFrom !== null) backup(storage, raw, now);
   if (workspace.profileId !== profileId) {
     // Inputs stay valid across rule profiles; derived numbers are always recomputed.
-    return { workspace: { ...workspace, profileId }, notice: { kind: 'profile-changed', from: workspace.profileId }, canSave: true };
+    return {
+      workspace: { ...workspace, profileId },
+      notice: { kind: 'profile-changed', from: workspace.profileId },
+      canSave: true,
+    };
   }
-  return { workspace, notice: migratedFrom !== null ? { kind: 'migrated', from: migratedFrom } : null, canSave: true };
+  return {
+    workspace,
+    notice: migratedFrom !== null ? { kind: 'migrated', from: migratedFrom } : null,
+    canSave: true,
+  };
 }
 
-export const serialize = (w: Workspace): string => JSON.stringify({ schema: SCHEMA_VERSION, savedAt: Date.now(), workspace: w });
+export const serialize = (w: Workspace): string =>
+  JSON.stringify({ schema: SCHEMA_VERSION, savedAt: Date.now(), workspace: w });
 
 /** Debounced writer. Reports the first failure once; keeps running in memory. */
 export function createSaver(storage: StorageLike | null, onFailure: () => void, delay = 400) {

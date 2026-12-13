@@ -22,4 +22,10 @@ export default tseslint.config(
     files: ['scripts/**/*.mjs', 'e2e/**/*.ts', '*.config.{js,ts}'],
     languageOptions: { globals: { ...globals.node } },
   },
+  {
+    // Browser-evaluated callbacks in dev scripts and E2E tests.
+    files: ['scripts/dev/**/*.mjs', 'e2e/**/*.ts'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+    rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+  },
 );

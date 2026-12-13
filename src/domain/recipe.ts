@@ -82,7 +82,8 @@ export function applyRecipe(
   let towers = setup.towers;
   let total = { ...setup.total, t5Owned: [...setup.total.t5Owned] as [boolean, boolean, boolean] };
   let pops = setup.pops;
-  let slider = setup.slider;
+  // A plan's slider replaces any planned check-only slider; it is never added on top.
+  let slider = opts.future ? 0 : setup.slider;
   let placedTotems = game.placedTotems;
   let totemStock = game.totemStock;
   let spentNow = ZERO;

@@ -1,0 +1,22 @@
+{
+  "note": "Explicit wiki file names where the naming convention fails. Each entry records why.",
+  "files": {
+    "paragon:DartMonkey": { "file": "ApexPlasmaMasterUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:BoomerangMonkey": { "file": "GlaiveDominusUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:BombShooter": { "file": "BombParagonIcon.png", "why": "Paragon upgrade icon (wiki short name)" },
+    "paragon:TackShooter": { "file": "TackShooterParagonIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:IceMonkey": { "file": "IceParagonIcon.png", "why": "Paragon upgrade icon (wiki short name)" },
+    "paragon:SniperMonkey": { "file": "SniperParagonIcon.png", "why": "Paragon upgrade icon (wiki short name)" },
+    "paragon:MonkeySub": { "file": "NauticSiegeCoreUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:MonkeyBuccaneer": { "file": "NavarchOfTheSeasUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:MonkeyAce": { "file": "GoliathDoomshipUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:WizardMonkey": { "file": "MagusPerfectusUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:NinjaMonkey": { "file": "AscendedShadowUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:Druid": { "file": "DruidParagonIcon.png", "why": "Paragon upgrade icon (wiki short name)" },
+    "paragon:SpikeFactory": { "file": "SpikeFactoryParagonIcon.png", "why": "Paragon upgrade icon" },
+    "paragon:EngineerMonkey": { "file": "MasterBuilderUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "upgrade:SniperMonkey:1-4": { "file": "CashDropUpgradeIcon.png", "why": "Supply Drop: the wiki's Supply Drop (BTD6) page uses this file as its upgrade icon" },
+    "upgrade:WizardMonkey:0-1": { "file": "GuildedMagicUpgradeIcon.png", "why": "Guided Magic: wiki file name has a typo" },
+    "totem": { "file": "ParagonPowerTotem.png", "why": "Geraldo shop item" }
+  }
+}

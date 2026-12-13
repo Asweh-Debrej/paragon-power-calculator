@@ -71,3 +71,13 @@ describe('setup analysis', () => {
     expect(a.issues.map((i) => i.message)).toContain('Income does not count in CHIMPS');
   });
 });
+
+describe('planned slider', () => {
+  it('is replaced by a plan, never added to it', () => {
+    const s = setup({ towers: threeT5s(), slider: 630_000 });
+    const plain = checkPlan(profile, DART, s, game(), { actions: [] }, { extraPops: 0, maxNewTowers: null }, null);
+    expect(plain.range.low.degree).toBe(1);
+    const withSlider = checkPlan(profile, DART, s, game(), { actions: [{ kind: 'slider', amount: 86_877 }] }, { extraPops: 0, maxNewTowers: null }, 20);
+    expect(withSlider.range.low.degree).toBe(20);
+  });
+});

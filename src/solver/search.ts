@@ -4,6 +4,7 @@ import { degreeFor, powerForDegree } from '../domain/power';
 import { towerCost, upgradeCost, type PriceTable } from '../domain/prices';
 import { checkPlan, type PlanAction, type Recipe } from '../domain/recipe';
 import { analyzeSetup, cheapestT5, sliderMax, type FamilySetup, type GameContext, type SetupAnalysis } from '../domain/setup';
+import { cheapestOrder, easyOrder, type Route } from './routes';
 import { buildBase, gcd, INF, PLACEMENT_WEIGHT, reconstruct, withLayers, type CashDp, type DpItem } from './dp';
 
 export interface SolveLimits {
@@ -23,22 +24,6 @@ export interface SolveRequest {
   game: GameContext;
   target: number | null;
   limits: SolveLimits;
-}
-
-export interface Route {
-  recipe: Recipe;
-  /** Guaranteed degree (low bound). */
-  degree: number;
-  degreeHigh: number;
-  cashHi: number;
-  cashLo: number;
-  /** Tower placements (required T5s, extra T5s, sacrifices). */
-  newTowers: number;
-  clicks: number;
-  extraPops: number;
-  totems: number;
-  slider: number;
-  key: string;
 }
 
 export interface PriceRow {
@@ -629,23 +614,9 @@ function finalize(ctx: Context, prepared: Prepared[], plans: Plan[], target: num
   return routes.sort((x, y) => x.newTowers - y.newTowers || x.cashHi - y.cashHi || x.key.localeCompare(y.key));
 }
 
-export const easyOrder = (x: Route, y: Route) =>
-  x.newTowers - y.newTowers ||
-  x.extraPops - y.extraPops ||
-  x.totems - y.totems ||
-  x.clicks - y.clicks ||
-  x.cashHi - y.cashHi ||
-  x.key.localeCompare(y.key);
-
-export const cheapestOrder = (x: Route, y: Route) =>
-  x.cashHi - y.cashHi ||
-  x.newTowers - y.newTowers ||
-  x.extraPops - y.extraPops ||
-  x.totems - y.totems ||
-  x.clicks - y.clicks ||
-  x.key.localeCompare(y.key);
-
 const pick = (routes: Route[], order: (a: Route, b: Route) => number) => [...routes].sort(order)[0]!;
+
+export { cheapestOrder, easyOrder, type Route };
 
 export function solve(profile: Profile, req: SolveRequest): SolveResult {
   const ctx = prepareContext(profile, req);

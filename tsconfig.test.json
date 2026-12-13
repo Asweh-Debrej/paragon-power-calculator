@@ -5,8 +5,7 @@
     "lib": [
       "ES2023",
       "DOM",
-      "DOM.Iterable",
-      "WebWorker.ImportScripts"
+      "DOM.Iterable"
     ],
     "module": "ESNext",
     "moduleResolution": "bundler",

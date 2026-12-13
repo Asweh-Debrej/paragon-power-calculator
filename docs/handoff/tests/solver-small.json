@@ -1,0 +1,14 @@
+{
+  "status": "Bounded synthetic search problems using the supplied Medium Dart price snapshot and candidate floor model. Not game observations or global optima for unrestricted play. Integer slider increments of $1 are a fixture assumption.",
+  "common": {"family": "DartMonkey", "requiredT5sOwned": true, "eligibleDamage": 0, "eligibleIncome": 0, "eligiblePaidCash": 0, "extraTier5": 0, "totems": 0, "allowedNewPaths": ["000", "042"], "sliderStep": 1, "additionalGrinding": 0},
+  "cases": [
+    {"id":"easy-d2", "target":2,"maxNewTowers":2,"preference":"easy", "expected":{"degree":2,"cashNeededNow":165750,"newTowers":0,"slider":15750,"paths":[]}},
+    {"id":"cheapest-d2-no-slots", "target":2,"maxNewTowers":0,"preference":"cheapest", "expected":{"degree":2,"cashNeededNow":165750,"newTowers":0,"slider":15750,"paths":[]}},
+    {"id":"cheapest-d2-one-slot", "target":2,"maxNewTowers":1,"preference":"cheapest", "expected":{"degree":2,"cashNeededNow":165329,"newTowers":1,"slider":6899,"paths":["042"]}},
+    {"id":"cheapest-d2-two-slots", "target":2,"maxNewTowers":2,"preference":"cheapest", "expected":{"degree":2,"cashNeededNow":165319,"newTowers":2,"slider":6689,"paths":["000","042"]}},
+    {"id":"budget-zero", "budget":0,"maxNewTowers":2,"preference":"highest", "expected":null},
+    {"id":"budget-purchase-only", "budget":150000,"maxNewTowers":2,"preference":"highest", "expected":{"degree":1,"cashNeededNow":150000,"newTowers":0,"slider":0,"paths":[]}},
+    {"id":"target-budget-short", "target":2,"budget":165318,"maxNewTowers":2,"preference":"cheapest", "expected":null},
+    {"id":"target-budget-exact", "target":2,"budget":165319,"maxNewTowers":2,"preference":"cheapest", "expected":{"degree":2,"cashNeededNow":165319,"newTowers":2,"slider":6689,"paths":["000","042"]}}
+  ]
+}

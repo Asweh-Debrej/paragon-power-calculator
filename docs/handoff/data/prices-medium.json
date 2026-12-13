@@ -1,0 +1,442 @@
+{
+  "source": "https://wiki.biligame.com/btd6/Prices.json",
+  "source_updated": "2026-12-02",
+  "checked": "2026-12-13",
+  "status": "Community price snapshot; all 14 rows transcribed in prior prototype and cross-checked against the listed source. Not independently verified against v58.2 game files. Do not use for exact discount/rounding or restricted modes without validation.",
+  "currency": "in-game cash",
+  "difficulty": "Medium",
+  "paths_order": [
+    "top",
+    "middle",
+    "bottom"
+  ],
+  "tiers_order": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "towers": [
+    {
+      "id": "DartMonkey",
+      "tower": "Dart Monkey",
+      "paragon": "Apex Plasma Master",
+      "base": 200,
+      "paragon_upgrade": 150000,
+      "upgrade_prices": [
+        [
+          140,
+          200,
+          320,
+          1800,
+          15000
+        ],
+        [
+          100,
+          190,
+          450,
+          7200,
+          45000
+        ],
+        [
+          90,
+          200,
+          575,
+          2050,
+          21500
+        ]
+      ]
+    },
+    {
+      "id": "BoomerangMonkey",
+      "tower": "Boomerang Monkey",
+      "paragon": "Glaive Dominus",
+      "base": 315,
+      "paragon_upgrade": 375000,
+      "upgrade_prices": [
+        [
+          200,
+          280,
+          600,
+          2000,
+          32500
+        ],
+        [
+          175,
+          250,
+          1250,
+          4200,
+          35000
+        ],
+        [
+          100,
+          300,
+          1300,
+          2700,
+          50000
+        ]
+      ]
+    },
+    {
+      "id": "BombShooter",
+      "tower": "Bomb Shooter",
+      "paragon": "Ballistic Obliteration Missile Bunker",
+      "base": 375,
+      "paragon_upgrade": 650000,
+      "upgrade_prices": [
+        [
+          250,
+          650,
+          1100,
+          2800,
+          55000
+        ],
+        [
+          250,
+          400,
+          1000,
+          3450,
+          26000
+        ],
+        [
+          200,
+          300,
+          700,
+          2500,
+          30000
+        ]
+      ]
+    },
+    {
+      "id": "TackShooter",
+      "tower": "Tack Shooter",
+      "paragon": "Crucible of Steel and Flame",
+      "base": 260,
+      "paragon_upgrade": 200000,
+      "upgrade_prices": [
+        [
+          150,
+          220,
+          600,
+          3500,
+          45500
+        ],
+        [
+          100,
+          225,
+          550,
+          2700,
+          15000
+        ],
+        [
+          150,
+          150,
+          450,
+          3200,
+          20000
+        ]
+      ]
+    },
+    {
+      "id": "IceMonkey",
+      "tower": "Ice Monkey",
+      "paragon": "Herald of Everfrost",
+      "base": 400,
+      "paragon_upgrade": 300000,
+      "upgrade_prices": [
+        [
+          150,
+          350,
+          1500,
+          2300,
+          28000
+        ],
+        [
+          200,
+          300,
+          2750,
+          4750,
+          21000
+        ],
+        [
+          150,
+          200,
+          1900,
+          2750,
+          30000
+        ]
+      ]
+    },
+    {
+      "id": "SniperMonkey",
+      "tower": "Sniper Monkey",
+      "paragon": "S.P.I.D.E.R. Monkey",
+      "base": 350,
+      "paragon_upgrade": 800000,
+      "upgrade_prices": [
+        [
+          350,
+          1300,
+          2200,
+          6300,
+          32000
+        ],
+        [
+          250,
+          450,
+          2100,
+          7600,
+          12000
+        ],
+        [
+          450,
+          450,
+          2700,
+          4100,
+          14900
+        ]
+      ]
+    },
+    {
+      "id": "MonkeySub",
+      "tower": "Monkey Sub",
+      "paragon": "Nautic Siege Core",
+      "base": 325,
+      "paragon_upgrade": 400000,
+      "upgrade_prices": [
+        [
+          130,
+          500,
+          700,
+          2400,
+          28000
+        ],
+        [
+          450,
+          300,
+          1350,
+          13000,
+          29000
+        ],
+        [
+          450,
+          1000,
+          1100,
+          2500,
+          25000
+        ]
+      ]
+    },
+    {
+      "id": "MonkeyBuccaneer",
+      "tower": "Monkey Buccaneer",
+      "paragon": "Navarch of the Seas",
+      "base": 400,
+      "paragon_upgrade": 550000,
+      "upgrade_prices": [
+        [
+          275,
+          325,
+          3450,
+          8000,
+          26000
+        ],
+        [
+          550,
+          500,
+          900,
+          3900,
+          29000
+        ],
+        [
+          200,
+          350,
+          2400,
+          5500,
+          23000
+        ]
+      ]
+    },
+    {
+      "id": "MonkeyAce",
+      "tower": "Monkey Ace",
+      "paragon": "Goliath Doomship",
+      "base": 800,
+      "paragon_upgrade": 900000,
+      "upgrade_prices": [
+        [
+          450,
+          550,
+          1000,
+          3300,
+          42500
+        ],
+        [
+          200,
+          350,
+          900,
+          18000,
+          26000
+        ],
+        [
+          500,
+          550,
+          2550,
+          23400,
+          90000
+        ]
+      ]
+    },
+    {
+      "id": "WizardMonkey",
+      "tower": "Wizard Monkey",
+      "paragon": "Magus Perfectus",
+      "base": 250,
+      "paragon_upgrade": 800000,
+      "upgrade_prices": [
+        [
+          175,
+          450,
+          1450,
+          10000,
+          32000
+        ],
+        [
+          300,
+          800,
+          3300,
+          6000,
+          50000
+        ],
+        [
+          300,
+          300,
+          1300,
+          3000,
+          26500
+        ]
+      ]
+    },
+    {
+      "id": "NinjaMonkey",
+      "tower": "Ninja Monkey",
+      "paragon": "Ascended Shadow",
+      "base": 400,
+      "paragon_upgrade": 500000,
+      "upgrade_prices": [
+        [
+          350,
+          350,
+          900,
+          2750,
+          35000
+        ],
+        [
+          250,
+          400,
+          1200,
+          5200,
+          22000
+        ],
+        [
+          300,
+          450,
+          2250,
+          5000,
+          40000
+        ]
+      ]
+    },
+    {
+      "id": "Druid",
+      "tower": "Druid",
+      "paragon": "Root of all Nature",
+      "base": 400,
+      "paragon_upgrade": 475000,
+      "upgrade_prices": [
+        [
+          350,
+          850,
+          1700,
+          4500,
+          60000
+        ],
+        [
+          250,
+          350,
+          1050,
+          4900,
+          35000
+        ],
+        [
+          100,
+          300,
+          600,
+          2350,
+          45000
+        ]
+      ]
+    },
+    {
+      "id": "SpikeFactory",
+      "tower": "Spike Factory",
+      "paragon": "Mega Massive Munitions Factory",
+      "base": 1000,
+      "paragon_upgrade": 750000,
+      "upgrade_prices": [
+        [
+          800,
+          600,
+          2300,
+          9500,
+          125000
+        ],
+        [
+          600,
+          800,
+          2500,
+          8000,
+          45000
+        ],
+        [
+          150,
+          400,
+          1300,
+          3600,
+          30000
+        ]
+      ]
+    },
+    {
+      "id": "EngineerMonkey",
+      "tower": "Engineer Monkey",
+      "paragon": "Master Builder",
+      "base": 350,
+      "paragon_upgrade": 600000,
+      "upgrade_prices": [
+        [
+          500,
+          400,
+          575,
+          2500,
+          32000
+        ],
+        [
+          250,
+          350,
+          900,
+          13500,
+          72000
+        ],
+        [
+          450,
+          220,
+          450,
+          3600,
+          45000
+        ]
+      ]
+    }
+  ]
+}

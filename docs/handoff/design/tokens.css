@@ -1,0 +1,35 @@
+/* Proposed baseline, not a UI kit. Adapt deliberately, verify rendered contrast. */
+:root {
+  color-scheme: light;
+  --canvas: #f8f7f3;
+  --surface: #ffffff;
+  --text: #20262b;
+  --muted: #525b63;
+  --rule: #d6d9dc; /* non-essential separators only */
+  --control-border: #707b85;
+  --selected: #174f8a;
+  --selected-text: #ffffff;
+  --selected-subtle: #e9f0f7;
+  --focus: #145aa3;
+  --success: #21613b;
+  --warning: #805200;
+  --error: #a32727;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-section: 1.125rem;
+  --text-result: 2rem;
+  --line-base: 1.45;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 4px;
+  --radius-picker: 6px;
+  --control-height: 38px;
+  --touch-height: 44px;
+  --focus-width: 2px;
+}
+/* Actual components should use semantic labels and clear selected/error states. */

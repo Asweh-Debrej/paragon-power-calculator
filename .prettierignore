@@ -1,0 +1,9 @@
+docs/handoff
+pre
+dist
+data/cache
+pnpm-lock.yaml
+src/data/profiles
+src/data/assets.json
+test-results
+playwright-report

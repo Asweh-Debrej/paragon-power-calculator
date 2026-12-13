@@ -1,0 +1,95 @@
+{
+  "status": "URL candidates extracted from Prototype 03; image bytes not acquired or validated. Confirm identity and rights; do not ship hotlinks.",
+  "asset_sources": [
+    "https://bloons.fandom.com/wiki/Upgrade_Icons_(BTD6)",
+    "https://www.spriters-resource.com/pc_computer/bloonstd6/",
+    "https://bloons.fandom.com/wiki/Paragons"
+  ],
+  "paragons": [
+    {
+      "id": "DartMonkey",
+      "name": "Apex Plasma Master",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/c/c3/ApexPlasmaMasterUpgradeIcon.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/DartMonkey.png"
+    },
+    {
+      "id": "BoomerangMonkey",
+      "name": "Glaive Dominus",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/2/2c/ParagonGlaiveDominus.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/BoomerangMonkey.png"
+    },
+    {
+      "id": "BombShooter",
+      "name": "Ballistic Obliteration Missile Bunker",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/8/8d/Paragon-BallisticObliterationMissileBunker.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/BombShooter.png"
+    },
+    {
+      "id": "TackShooter",
+      "name": "Crucible of Steel and Flame",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/d/db/Paragon-CycloneOfFireAndMetal.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/TackShooter.png"
+    },
+    {
+      "id": "IceMonkey",
+      "name": "Herald of Everfrost",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/1/14/Herald.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/IceMonkey.png"
+    },
+    {
+      "id": "SniperMonkey",
+      "name": "S.P.I.D.E.R. Monkey",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/5/5e/S.P.I.D.E.R._MonkeyPortrait.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/SniperMonkey.png"
+    },
+    {
+      "id": "MonkeySub",
+      "name": "Nautic Siege Core",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/2/2f/Paragon-NauticSiegeCore.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/MonkeySub.png"
+    },
+    {
+      "id": "MonkeyBuccaneer",
+      "name": "Navarch of the Seas",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/7/75/Paragon-NavarchOfTheSeas.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/MonkeyBuccaneer.png"
+    },
+    {
+      "id": "MonkeyAce",
+      "name": "Goliath Doomship",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/4/4a/Paragon-GoliathDoomship.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/MonkeyAce.png"
+    },
+    {
+      "id": "WizardMonkey",
+      "name": "Magus Perfectus",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/2/25/Paragon-MagusPerfectus.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/WizardMonkey.png"
+    },
+    {
+      "id": "NinjaMonkey",
+      "name": "Ascended Shadow",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/c/c8/Paragon-AscendedShadow.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/NinjaMonkey.png"
+    },
+    {
+      "id": "Druid",
+      "name": "Root of all Nature",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/4/45/Root_of_all_Nature_Portrait.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/Druid.png"
+    },
+    {
+      "id": "SpikeFactory",
+      "name": "Mega Massive Munitions Factory",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/6/66/SpikeFactoryParagon.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/SpikeFactory.png"
+    },
+    {
+      "id": "EngineerMonkey",
+      "name": "Master Builder",
+      "candidate_url": "https://static.wikia.nocookie.net/b__/images/1/1b/Paragon-MasterBuilder.png/revision/latest/scale-to-width-down/100?path-prefix=bloons",
+      "required_local_path": "assets/paragons/EngineerMonkey.png"
+    }
+  ],
+  "upgrade_requirements": "Per family: base plus 15 path/tier icons; render main-path icon with explicit crosspath and count. Prefer matching portraits for roster, upgrade icons for recipe. Include totem icon. Verify asset type, version, file integrity and permissions."
+}

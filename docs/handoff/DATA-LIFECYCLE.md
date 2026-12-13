@@ -1,0 +1,13 @@
+# Data and persistence lifecycle
+
+## Data releases
+- Pin game version and source revision/hash for each immutable profile; preserve field-level evidence and verification status (`game-observed`, `extracted`, `official-note`, `community`, `assumption`). The included v58.2-target snapshot is provisional where SOURCES.md/MECHANICS.md identify gaps. Never mix incompatible raw/rendered data.
+- Validate schema and semantics before activation: unique family IDs, 3×5 upgrade costs, positive price basis, finite safe values, 100 strictly increasing thresholds starting at 0, expected rule caps, asset ID coverage. Distinguish structural checks from source accuracy. Compare diffs with previous profile and audit changed costs/rules; no blind overwrite. Obtain authentic local assets with verified identity and appropriate permission.
+- Update path: acquire pinned export and patch notes → normalize/diff → resolve conflicts → validate and rerun fixtures, game probes, solver and UI regressions → publish atomically with version/changelog. Keep previous supported profile for existing builds or explicitly mark it unavailable; never silently relabel an older calculation as current. Rule changes require reviewed fixture changes, not automatic regeneration of expected values from production code.
+- Runtime loads one consistent profile and matching assets. If required data is missing/invalid, fail closed for affected calculation; avoid partial mixed-version results. Use cache versioning if offline support is implemented; test old tabs and stale caches.
+
+## Saved workspaces
+- Persist explicit schema version, rule profile ID, context, inventory, user-entered values and preferences; do not persist computed degree/optimality as facts. Debounce storage writes; protect last good snapshot. Stable IDs and typed values, no credentials or unnecessary personal data.
+- Validate on load/import; migrate explicitly and test each supported migration. Preserve original serialized snapshot on failure, offer export/reset, never clear storage silently. Unknown future schema or unsupported game version: open read-only or reject with a clear message, not reinterpretation.
+- Changing difficulty/profile changes planned prices, not historical actual-paid costs. Revalidate ownership, restrictions and slider. Show material changes before applying a migrated plan. Recompute derived outputs.
+- Share/import (if implemented): versioned bounded payload, strict schema/size checks, no executable content, no automatic destructive import or resource consumption. Preview and confirm. Old link should either resolve with its matching rules or explain incompatibility.

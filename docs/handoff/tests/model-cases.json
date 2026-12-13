@@ -1,0 +1,365 @@
+{
+  "status": "Arithmetic-only fixtures for candidate floor-per-category model; not evidence of runtime rounding, legality or T5 cash eligibility. The extra T5 fixtures intentionally isolate category power. All have a hypothetical valid required T5 set and eligible resources; legality is tested separately.",
+  "cases": [
+    {
+      "name": "Required T5s only",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 0,
+        "degree": 1
+      }
+    },
+    {
+      "name": "Damage just below D2",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 359999,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 1999,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 1999,
+        "degree": 1
+      }
+    },
+    {
+      "name": "Damage at D2",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 360000,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 2000,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 2000,
+        "degree": 2
+      }
+    },
+    {
+      "name": "Income at D2",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 90000,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 2000,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 2000,
+        "degree": 2
+      }
+    },
+    {
+      "name": "Mixed damage and income",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 180000,
+        "eligibleIncome": 45000,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 2000,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 2000,
+        "degree": 2
+      }
+    },
+    {
+      "name": "D20 via slider",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 86877,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 11032,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 11032,
+        "degree": 20
+      }
+    },
+    {
+      "name": "D20 via eligible paid cash",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 82740,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 11032,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 11032,
+        "degree": 20
+      }
+    },
+    {
+      "name": "Full slider",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 630000,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 80000,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 80000,
+        "degree": 65
+      }
+    },
+    {
+      "name": "Full damage",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 22500000,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 125000,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 125000,
+        "degree": 81
+      }
+    },
+    {
+      "name": "Full income",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 5625000,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 125000,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 125000,
+        "degree": 81
+      }
+    },
+    {
+      "name": "Mixed source cap",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 22500000,
+        "eligibleIncome": 100000,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 125000,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 125000,
+        "degree": 81
+      }
+    },
+    {
+      "name": "Combined cash cap",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 300000,
+        "finalSlider": 315000,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 80000,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 80000,
+        "degree": 65
+      }
+    },
+    {
+      "name": "Solo degree 100",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 21600000,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 630000,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 120000,
+        "cashPower": 80000,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 200000,
+        "degree": 100
+      }
+    },
+    {
+      "name": "Combined overflow",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 22500000,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 630000,
+        "extraTier5": 0,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 125000,
+        "cashPower": 80000,
+        "extraT5Power": 0,
+        "totemPower": 0,
+        "effectivePower": 200000,
+        "degree": 100
+      }
+    },
+    {
+      "name": "One extra T5 power only",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 1,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 0,
+        "extraT5Power": 6000,
+        "totemPower": 0,
+        "effectivePower": 6000,
+        "degree": 11
+      }
+    },
+    {
+      "name": "Extra T5 cap",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 9,
+        "totems": 0
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 0,
+        "extraT5Power": 50000,
+        "totemPower": 0,
+        "effectivePower": 50000,
+        "degree": 51
+      }
+    },
+    {
+      "name": "One totem",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 1
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 2000,
+        "effectivePower": 2000,
+        "degree": 2
+      }
+    },
+    {
+      "name": "Totem overflow",
+      "inputs": {
+        "paragonPriceBasis": 150000,
+        "eligibleDamage": 0,
+        "eligibleIncome": 0,
+        "eligiblePaidCash": 0,
+        "finalSlider": 0,
+        "extraTier5": 0,
+        "totems": 101
+      },
+      "expected": {
+        "damagePower": 0,
+        "cashPower": 0,
+        "extraT5Power": 0,
+        "totemPower": 202000,
+        "effectivePower": 200000,
+        "degree": 100
+      }
+    }
+  ]
+}

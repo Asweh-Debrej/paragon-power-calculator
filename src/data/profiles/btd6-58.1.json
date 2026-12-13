@@ -1,0 +1,2424 @@
+{
+  "schema": 1,
+  "id": "btd6-58.1",
+  "label": "BTD6 v58.1 game export",
+  "gameVersion": "58.1",
+  "checked": "2026-12-14",
+  "source": {
+    "repo": "Btd6ModHelper/btd6-game-data",
+    "commit": "ecbe17b39eea7218afee4963bc4129abc6da0df2",
+    "committedAt": "2026-12-04",
+    "fileCount": 289,
+    "manifestSha256": "969f60b369e3d1ba6111e690a0183ece5c6cde1663f3f543e6df4e11797e002d"
+  },
+  "versionNote": "Export is v58.1 (2026-12-04); it already contains every v58.0 price change listed on the Bloons Wiki balance page (for example Double Shot $325, Shimmer $1,300, Carpet of Spikes $45,000). v58.2 (2026-12-09) has no export, and its patch notes could not be retrieved on 2026-12-14 (Reddit blocks automated access; the wiki has no 58.2 section). The handoff review found no cap changes in 58.0 to 58.2. Price changes in 58.2, if any, are unverified.",
+  "rules": {
+    "status": "extracted",
+    "thresholds": [
+      0,
+      2000,
+      2324,
+      2666,
+      3027,
+      3408,
+      3808,
+      4228,
+      4669,
+      5131,
+      5615,
+      6121,
+      6650,
+      7203,
+      7779,
+      8379,
+      9004,
+      9654,
+      10330,
+      11032,
+      11761,
+      12518,
+      13302,
+      14114,
+      14955,
+      15825,
+      16725,
+      17655,
+      18616,
+      19609,
+      20633,
+      21689,
+      22778,
+      23900,
+      25056,
+      26246,
+      27471,
+      28732,
+      30028,
+      31360,
+      32729,
+      34135,
+      35579,
+      37061,
+      38582,
+      40143,
+      41743,
+      43383,
+      45064,
+      46786,
+      48550,
+      50356,
+      52205,
+      54098,
+      56034,
+      58014,
+      60039,
+      62109,
+      64225,
+      66387,
+      68596,
+      70853,
+      73157,
+      75509,
+      77910,
+      80360,
+      82860,
+      85410,
+      88011,
+      90664,
+      93368,
+      96124,
+      98933,
+      101795,
+      104711,
+      107681,
+      110706,
+      113787,
+      116923,
+      120115,
+      123364,
+      126670,
+      130034,
+      133456,
+      136937,
+      140478,
+      144078,
+      147738,
+      151459,
+      155241,
+      159085,
+      162991,
+      166960,
+      170993,
+      175089,
+      179249,
+      183474,
+      187764,
+      192120,
+      200000
+    ],
+    "maxPowerFromPops": 125000,
+    "maxPowerFromMoneySpent": 80000,
+    "maxPowerFromNonTier5Count": 0,
+    "maxPowerFromTier5Count": 50000,
+    "maxInvestment": 200000,
+    "popsOverX": 180,
+    "moneySpentOverX": 20000,
+    "tier5TowersMultByX": 6000,
+    "cashEarnedContributionModifier": 4,
+    "paidContributionPenalty": 0.05,
+    "totemPower": 2000,
+    "scaling": {
+      "attackCooldownReductionX": 50,
+      "damagePercentPerDegree": 1,
+      "damageIncreasePerDegree": 1,
+      "damageIncreaseForDegrees": 10,
+      "piercePercentPerDegree": 1,
+      "pierceIncreasePerDegree": 0.1,
+      "bonusBossDamagePercent": 0.25,
+      "bonusBossDamagePerDegrees": 20
+    }
+  },
+  "pricing": {
+    "status": "community",
+    "note": "Cost mods are extracted. Impoppable and CHIMPS are Hard-difficulty modes and the mods stack additively (Impoppable 1 + 0.08 + 0.12 = 1.20), matching published Impoppable Paragon prices. Per purchase: floor(cost x multiplier), then nearest $5 (Bloons Wiki price module and cyberquincy agree for Hard, Impoppable and CHIMPS). For Easy the two sources disagree (floor vs ceil before rounding), so Easy prices are an interval.",
+    "costMods": {
+      "Easy": 0.85,
+      "Medium": 1,
+      "Hard": 1.08,
+      "Impoppable": 1.12,
+      "Clicks": 1
+    },
+    "difficulties": {
+      "easy": {
+        "percent": 85,
+        "mods": [
+          "Easy"
+        ],
+        "interval": true
+      },
+      "medium": {
+        "percent": 100,
+        "mods": [
+          "Medium"
+        ],
+        "interval": false
+      },
+      "hard": {
+        "percent": 108,
+        "mods": [
+          "Hard"
+        ],
+        "interval": false
+      },
+      "impoppable": {
+        "percent": 120,
+        "mods": [
+          "Hard",
+          "Impoppable"
+        ],
+        "interval": false
+      },
+      "chimps": {
+        "percent": 108,
+        "mods": [
+          "Hard",
+          "Clicks"
+        ],
+        "interval": false
+      }
+    },
+    "sources": [
+      "https://bloons.fandom.com/wiki/Module:PricesBTD6 (RoundToFive: floor, then nearest 5)",
+      "https://github.com/hemisemidemipresent/cyberquincy/blob/HEAD/helpers/bloons-general.ts (easy: cost - floor(0.15 cost); others: cost + floor(k cost); then nearest 5)",
+      "https://bloons.fandom.com/wiki/Apex_Plasma_Master (Impoppable $180,000 = 1.20 x $150,000)"
+    ]
+  },
+  "totemShop": {
+    "status": "extracted",
+    "cost": 26000,
+    "startingQuantity": 1,
+    "maxQuantity": 2,
+    "roundsToReplenish": 1,
+    "amountToReplenish": 1,
+    "levelUnlockedAt": 20
+  },
+  "slider": {
+    "status": "assumption",
+    "step": 1,
+    "maxPriceMultiple": 4.2,
+    "note": "Endpoint and step are not in the export. Recommendations never exceed the cash cap, so they hold whether the endpoint is 4.2 x price or only the remaining useful amount."
+  },
+  "unresolved": [
+    {
+      "id": "extraT5Cash",
+      "summary": "Whether cash paid for T5s beyond the three required ones counts toward cash power.",
+      "approach": "Range: low excludes it, high includes it (designating the three cheapest T5s as required)."
+    },
+    {
+      "id": "rounding",
+      "summary": "Whether each power category is floored, or only the total.",
+      "approach": "Range: low floors each category, high uses the exact sum."
+    },
+    {
+      "id": "slider",
+      "summary": "Slider endpoint and step size.",
+      "approach": "Assume $1 steps; never recommend slider cash beyond the cash cap."
+    },
+    {
+      "id": "easyPrices",
+      "summary": "Easy prices: community sources floor or ceil cost x 0.85 before rounding to $5, so some upgrades differ by $5.",
+      "approach": "Interval: cash needed uses the higher price, guaranteed power uses the lower one."
+    },
+    {
+      "id": "discounts",
+      "summary": "Discounts, MK price changes and event price rules.",
+      "approach": "Unsupported. Users can enter the actual price they paid per tower."
+    }
+  ],
+  "families": [
+    {
+      "id": "DartMonkey",
+      "tower": "Dart Monkey",
+      "paragon": "Apex Plasma Master",
+      "base": 200,
+      "paragonCost": 150000,
+      "upgrades": [
+        [
+          {
+            "id": "Sharp Shots",
+            "name": "Sharp Shots",
+            "cost": 140
+          },
+          {
+            "id": "Razor Sharp Shots",
+            "name": "Razor Sharp Shots",
+            "cost": 200
+          },
+          {
+            "id": "Spike-o-pult",
+            "name": "Spike-o-pult",
+            "cost": 320
+          },
+          {
+            "id": "Juggernaut",
+            "name": "Juggernaut",
+            "cost": 1800
+          },
+          {
+            "id": "Ultra-Juggernaut",
+            "name": "Ultra-Juggernaut",
+            "cost": 15000
+          }
+        ],
+        [
+          {
+            "id": "Quick Shots",
+            "name": "Quick Shots",
+            "cost": 100
+          },
+          {
+            "id": "Very Quick Shots",
+            "name": "Very Quick Shots",
+            "cost": 190
+          },
+          {
+            "id": "Triple Shot",
+            "name": "Triple Shot",
+            "cost": 450
+          },
+          {
+            "id": "Super Monkey Fan Club",
+            "name": "Super Monkey Fan Club",
+            "cost": 7200
+          },
+          {
+            "id": "Plasma Monkey Fan Club",
+            "name": "Plasma Monkey Fan Club",
+            "cost": 45000
+          }
+        ],
+        [
+          {
+            "id": "Long Range Darts",
+            "name": "Long Range Darts",
+            "cost": 90
+          },
+          {
+            "id": "Enhanced Eyesight",
+            "name": "Enhanced Eyesight",
+            "cost": 200
+          },
+          {
+            "id": "Crossbow",
+            "name": "Crossbow",
+            "cost": 575
+          },
+          {
+            "id": "Sharp Shooter",
+            "name": "Sharp Shooter",
+            "cost": 2050
+          },
+          {
+            "id": "Crossbow Master",
+            "name": "Crossbow Master",
+            "cost": 21500
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "BoomerangMonkey",
+      "tower": "Boomerang Monkey",
+      "paragon": "Glaive Dominus",
+      "base": 315,
+      "paragonCost": 375000,
+      "upgrades": [
+        [
+          {
+            "id": "Improved Rangs",
+            "name": "Improved Rangs",
+            "cost": 200
+          },
+          {
+            "id": "Glaives",
+            "name": "Glaives",
+            "cost": 280
+          },
+          {
+            "id": "Glaive Ricochet",
+            "name": "Glaive Ricochet",
+            "cost": 600
+          },
+          {
+            "id": "M.O.A.R Glaives",
+            "name": "M.O.A.R Glaives",
+            "cost": 2000
+          },
+          {
+            "id": "Glaive Lord",
+            "name": "Glaive Lord",
+            "cost": 32500
+          }
+        ],
+        [
+          {
+            "id": "Faster Throwing",
+            "name": "Faster Throwing",
+            "cost": 175
+          },
+          {
+            "id": "Faster Rangs",
+            "name": "Faster Rangs",
+            "cost": 250
+          },
+          {
+            "id": "Bionc Boomerang",
+            "name": "Bionic Boomerang",
+            "cost": 1250
+          },
+          {
+            "id": "Turbo Charge",
+            "name": "Turbo Charge",
+            "cost": 4200
+          },
+          {
+            "id": "Perma Charge",
+            "name": "Perma Charge",
+            "cost": 35000
+          }
+        ],
+        [
+          {
+            "id": "Long Range Rangs",
+            "name": "Long Range Rangs",
+            "cost": 100
+          },
+          {
+            "id": "Red Hot Rangs",
+            "name": "Red Hot Rangs",
+            "cost": 300
+          },
+          {
+            "id": "Kylie Boomerang",
+            "name": "Kylie Boomerang",
+            "cost": 1300
+          },
+          {
+            "id": "MOAB Press",
+            "name": "MOAB Press",
+            "cost": 2700
+          },
+          {
+            "id": "MOAB Domination",
+            "name": "MOAB Domination",
+            "cost": 50000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "BombShooter",
+      "tower": "Bomb Shooter",
+      "paragon": "Ballistic Obliteration Missile Bunker",
+      "base": 375,
+      "paragonCost": 650000,
+      "upgrades": [
+        [
+          {
+            "id": "Bigger Bombs",
+            "name": "Bigger Bombs",
+            "cost": 250
+          },
+          {
+            "id": "Heavy Bombs",
+            "name": "Heavy Bombs",
+            "cost": 650
+          },
+          {
+            "id": "Really Big Bombs",
+            "name": "Really Big Bombs",
+            "cost": 1100
+          },
+          {
+            "id": "Bloon Impact",
+            "name": "Bloon Impact",
+            "cost": 2800
+          },
+          {
+            "id": "Bloon Crush",
+            "name": "Bloon Crush",
+            "cost": 55000
+          }
+        ],
+        [
+          {
+            "id": "Faster Reload",
+            "name": "Faster Reload",
+            "cost": 250
+          },
+          {
+            "id": "Missile Launcher",
+            "name": "Missile Launcher",
+            "cost": 400
+          },
+          {
+            "id": "MOAB Mauler",
+            "name": "MOAB Mauler",
+            "cost": 1000
+          },
+          {
+            "id": "MOAB Assassin",
+            "name": "MOAB Assassin",
+            "cost": 3450
+          },
+          {
+            "id": "MOAB Eliminator",
+            "name": "MOAB Eliminator",
+            "cost": 26000
+          }
+        ],
+        [
+          {
+            "id": "Extra Range",
+            "name": "Extra Range",
+            "cost": 200
+          },
+          {
+            "id": "Frag Bombs",
+            "name": "Frag Bombs",
+            "cost": 300
+          },
+          {
+            "id": "Cluster Bombs",
+            "name": "Cluster Bombs",
+            "cost": 700
+          },
+          {
+            "id": "Recursive Cluster",
+            "name": "Recursive Cluster",
+            "cost": 2500
+          },
+          {
+            "id": "Bomb Blitz",
+            "name": "Bomb Blitz",
+            "cost": 30000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "TackShooter",
+      "tower": "Tack Shooter",
+      "paragon": "Crucible of Steel and Flame",
+      "base": 260,
+      "paragonCost": 200000,
+      "upgrades": [
+        [
+          {
+            "id": "Faster Shooting",
+            "name": "Faster Shooting",
+            "cost": 150
+          },
+          {
+            "id": "Even Faster Shooting",
+            "name": "Even Faster Shooting",
+            "cost": 220
+          },
+          {
+            "id": "Hot Shots",
+            "name": "Hot Shots",
+            "cost": 600
+          },
+          {
+            "id": "Ring of Fire",
+            "name": "Ring of Fire",
+            "cost": 3500
+          },
+          {
+            "id": "Inferno Ring",
+            "name": "Inferno Ring",
+            "cost": 45500
+          }
+        ],
+        [
+          {
+            "id": "Long Range Tacks",
+            "name": "Long Range Tacks",
+            "cost": 100
+          },
+          {
+            "id": "Super Range Tacks",
+            "name": "Super Range Tacks",
+            "cost": 225
+          },
+          {
+            "id": "Blade Shooter",
+            "name": "Blade Shooter",
+            "cost": 550
+          },
+          {
+            "id": "Blade Maelstrom",
+            "name": "Blade Maelstrom",
+            "cost": 2700
+          },
+          {
+            "id": "Super Maelstrom",
+            "name": "Super Maelstrom",
+            "cost": 15000
+          }
+        ],
+        [
+          {
+            "id": "More Tacks",
+            "name": "More Tacks",
+            "cost": 150
+          },
+          {
+            "id": "Even More Tacks",
+            "name": "Even More Tacks",
+            "cost": 150
+          },
+          {
+            "id": "Tack Sprayer",
+            "name": "Tack Sprayer",
+            "cost": 450
+          },
+          {
+            "id": "Overdrive",
+            "name": "Overdrive",
+            "cost": 3200
+          },
+          {
+            "id": "The Tack Zone",
+            "name": "The Tack Zone",
+            "cost": 20000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "IceMonkey",
+      "tower": "Ice Monkey",
+      "paragon": "Herald of Everfrost",
+      "base": 400,
+      "paragonCost": 300000,
+      "upgrades": [
+        [
+          {
+            "id": "Permafrost",
+            "name": "Permafrost",
+            "cost": 150
+          },
+          {
+            "id": "Metal Freeze",
+            "name": "Cold Snap",
+            "cost": 350
+          },
+          {
+            "id": "Ice Shards",
+            "name": "Ice Shards",
+            "cost": 1500
+          },
+          {
+            "id": "Embrittlement",
+            "name": "Embrittlement",
+            "cost": 2300
+          },
+          {
+            "id": "Super Brittle",
+            "name": "Super Brittle",
+            "cost": 28000
+          }
+        ],
+        [
+          {
+            "id": "Enhanced Freeze",
+            "name": "Enhanced Freeze",
+            "cost": 200
+          },
+          {
+            "id": "Deep Freeze",
+            "name": "Deep Freeze",
+            "cost": 300
+          },
+          {
+            "id": "Arctic Wind",
+            "name": "Arctic Wind",
+            "cost": 2750
+          },
+          {
+            "id": "Snowstorm",
+            "name": "Snowstorm",
+            "cost": 4750
+          },
+          {
+            "id": "Absolute Zero",
+            "name": "Absolute Zero",
+            "cost": 21000
+          }
+        ],
+        [
+          {
+            "id": "Larger Radius",
+            "name": "Larger Radius",
+            "cost": 150
+          },
+          {
+            "id": "Re-Freeze",
+            "name": "Re-Freeze",
+            "cost": 200
+          },
+          {
+            "id": "Cryo Cannon",
+            "name": "Cryo Cannon",
+            "cost": 1900
+          },
+          {
+            "id": "Icicles",
+            "name": "Icicles",
+            "cost": 2750
+          },
+          {
+            "id": "Icicle Impale",
+            "name": "Icicle Impale",
+            "cost": 30000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "SniperMonkey",
+      "tower": "Sniper Monkey",
+      "paragon": "S.P.I.D.E.R. Monkey",
+      "base": 350,
+      "paragonCost": 800000,
+      "upgrades": [
+        [
+          {
+            "id": "Full Metal Jacket",
+            "name": "Full Metal Jacket",
+            "cost": 350
+          },
+          {
+            "id": "Large Calibre",
+            "name": "Large Caliber",
+            "cost": 1300
+          },
+          {
+            "id": "Deadly Precision",
+            "name": "Deadly Precision",
+            "cost": 2200
+          },
+          {
+            "id": "Maim MOAB",
+            "name": "Maim MOAB",
+            "cost": 6300
+          },
+          {
+            "id": "Cripple MOAB",
+            "name": "Cripple MOAB",
+            "cost": 32000
+          }
+        ],
+        [
+          {
+            "id": "Night Vision Goggles",
+            "name": "Night Vision Goggles",
+            "cost": 250
+          },
+          {
+            "id": "Shrapnel Shot",
+            "name": "Shrapnel Shot",
+            "cost": 450
+          },
+          {
+            "id": "Bouncing Bullet",
+            "name": "Bouncing Bullet",
+            "cost": 2100
+          },
+          {
+            "id": "Supply Drop",
+            "name": "Supply Drop",
+            "cost": 7600
+          },
+          {
+            "id": "Elite Sniper",
+            "name": "Elite Sniper",
+            "cost": 12000
+          }
+        ],
+        [
+          {
+            "id": "Fast Firing",
+            "name": "Fast Firing",
+            "cost": 450
+          },
+          {
+            "id": "Even Faster Firing",
+            "name": "Even Faster Firing",
+            "cost": 450
+          },
+          {
+            "id": "Semi-Automatic",
+            "name": "Semi-Automatic",
+            "cost": 2700
+          },
+          {
+            "id": "Full Auto Rifle",
+            "name": "Full Auto Rifle",
+            "cost": 4100
+          },
+          {
+            "id": "Elite Defender",
+            "name": "Elite Defender",
+            "cost": 14900
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "MonkeySub",
+      "tower": "Monkey Sub",
+      "paragon": "Nautic Siege Core",
+      "base": 325,
+      "paragonCost": 400000,
+      "upgrades": [
+        [
+          {
+            "id": "Longer Range",
+            "name": "Longer Range",
+            "cost": 130
+          },
+          {
+            "id": "Advanced Intel",
+            "name": "Advanced Intel",
+            "cost": 500
+          },
+          {
+            "id": "Submerge and Support",
+            "name": "Submerge and Support",
+            "cost": 700
+          },
+          {
+            "id": "Bloontonium Reactor",
+            "name": "Bloontonium Reactor",
+            "cost": 2400
+          },
+          {
+            "id": "Energizer",
+            "name": "Energizer",
+            "cost": 28000
+          }
+        ],
+        [
+          {
+            "id": "Barbed Darts",
+            "name": "Barbed Darts",
+            "cost": 450
+          },
+          {
+            "id": "Heat-tipped Darts",
+            "name": "Heat-tipped Darts",
+            "cost": 300
+          },
+          {
+            "id": "Ballistic Missile",
+            "name": "Ballistic Missile",
+            "cost": 1350
+          },
+          {
+            "id": "First Strike Capability",
+            "name": "First Strike Capability",
+            "cost": 13000
+          },
+          {
+            "id": "Pre-emptive Strike",
+            "name": "Pre-emptive Strike",
+            "cost": 29000
+          }
+        ],
+        [
+          {
+            "id": "Twin Guns",
+            "name": "Twin Guns",
+            "cost": 450
+          },
+          {
+            "id": "Airburst Darts",
+            "name": "Airburst Darts",
+            "cost": 1000
+          },
+          {
+            "id": "Triple Guns",
+            "name": "Triple Guns",
+            "cost": 1100
+          },
+          {
+            "id": "Armor Piercing Darts",
+            "name": "Armor Piercing Darts",
+            "cost": 2500
+          },
+          {
+            "id": "Sub Commander",
+            "name": "Sub Commander",
+            "cost": 25000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "MonkeyBuccaneer",
+      "tower": "Monkey Buccaneer",
+      "paragon": "Navarch of the Seas",
+      "base": 400,
+      "paragonCost": 550000,
+      "upgrades": [
+        [
+          {
+            "id": "Buccaneer-Faster Shooting",
+            "name": "Faster Shooting",
+            "cost": 275
+          },
+          {
+            "id": "Buccaneer-Double Shot",
+            "name": "Double Shot",
+            "cost": 325
+          },
+          {
+            "id": "Buccaneer-Destroyer",
+            "name": "Destroyer",
+            "cost": 3450
+          },
+          {
+            "id": "Buccaneer-Aircraft Carrier",
+            "name": "Aircraft Carrier",
+            "cost": 8000
+          },
+          {
+            "id": "Buccaneer-Carrier Flagship",
+            "name": "Carrier Flagship",
+            "cost": 26000
+          }
+        ],
+        [
+          {
+            "id": "Buccaneer-Grape Shot",
+            "name": "Grape Shot",
+            "cost": 550
+          },
+          {
+            "id": "Buccaneer-Hot Shot",
+            "name": "Hot Shot",
+            "cost": 500
+          },
+          {
+            "id": "Buccaneer-Cannon Ship",
+            "name": "Cannon Ship",
+            "cost": 900
+          },
+          {
+            "id": "Buccaneer-Monkey Pirates",
+            "name": "Monkey Pirates",
+            "cost": 3900
+          },
+          {
+            "id": "Buccaneer-Pirate Lord",
+            "name": "Pirate Lord",
+            "cost": 29000
+          }
+        ],
+        [
+          {
+            "id": "Buccaneer-Long Range",
+            "name": "Long Range",
+            "cost": 200
+          },
+          {
+            "id": "Buccaneer-Crow's Nest",
+            "name": "Crow's Nest",
+            "cost": 350
+          },
+          {
+            "id": "Buccaneer-Merchantman",
+            "name": "Merchantman",
+            "cost": 2400
+          },
+          {
+            "id": "Buccaneer-Favored Trades",
+            "name": "Favored Trades",
+            "cost": 5500
+          },
+          {
+            "id": "Buccaneer-Trade Empire",
+            "name": "Trade Empire",
+            "cost": 23000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "MonkeyAce",
+      "tower": "Monkey Ace",
+      "paragon": "Goliath Doomship",
+      "base": 800,
+      "paragonCost": 900000,
+      "upgrades": [
+        [
+          {
+            "id": "Rapid Fire",
+            "name": "Rapid Fire",
+            "cost": 450
+          },
+          {
+            "id": "Lots More Darts",
+            "name": "Lots More Darts",
+            "cost": 550
+          },
+          {
+            "id": "Fighter Plane",
+            "name": "Fighter Plane",
+            "cost": 1000
+          },
+          {
+            "id": "Operation: Dart Storm",
+            "name": "Operation: Dart Storm",
+            "cost": 3300
+          },
+          {
+            "id": "Sky Shredder",
+            "name": "Sky Shredder",
+            "cost": 42500
+          }
+        ],
+        [
+          {
+            "id": "Exploding Pineapple",
+            "name": "Exploding Pineapple",
+            "cost": 200
+          },
+          {
+            "id": "Spy Plane",
+            "name": "Spy Plane",
+            "cost": 350
+          },
+          {
+            "id": "Bomber Ace",
+            "name": "Bomber Ace",
+            "cost": 900
+          },
+          {
+            "id": "Ground Zero",
+            "name": "Ground Zero",
+            "cost": 16000
+          },
+          {
+            "id": "Tsar Bomba",
+            "name": "Tsar Bomba",
+            "cost": 26000
+          }
+        ],
+        [
+          {
+            "id": "Sharper Darts",
+            "name": "Sharper Darts",
+            "cost": 500
+          },
+          {
+            "id": "Centered Path",
+            "name": "Centered Path",
+            "cost": 550
+          },
+          {
+            "id": "Neva-Miss Targeting",
+            "name": "Neva-Miss Targeting",
+            "cost": 2550
+          },
+          {
+            "id": "Spectre",
+            "name": "Spectre",
+            "cost": 23400
+          },
+          {
+            "id": "Flying Fortress",
+            "name": "Flying Fortress",
+            "cost": 90000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "WizardMonkey",
+      "tower": "Wizard Monkey",
+      "paragon": "Magus Perfectus",
+      "base": 250,
+      "paragonCost": 800000,
+      "upgrades": [
+        [
+          {
+            "id": "Guided Magic",
+            "name": "Guided Magic",
+            "cost": 175
+          },
+          {
+            "id": "Arcane Blast",
+            "name": "Arcane Blast",
+            "cost": 450
+          },
+          {
+            "id": "Arcane Mastery",
+            "name": "Arcane Mastery",
+            "cost": 1450
+          },
+          {
+            "id": "Arcane Spike",
+            "name": "Arcane Spike",
+            "cost": 10000
+          },
+          {
+            "id": "Archmage",
+            "name": "Archmage",
+            "cost": 32000
+          }
+        ],
+        [
+          {
+            "id": "Fireball",
+            "name": "Fireball",
+            "cost": 300
+          },
+          {
+            "id": "Wall of Fire",
+            "name": "Wall of Fire",
+            "cost": 800
+          },
+          {
+            "id": "Dragon's Breath",
+            "name": "Dragon's Breath",
+            "cost": 3300
+          },
+          {
+            "id": "Summon Phoenix",
+            "name": "Summon Phoenix",
+            "cost": 6000
+          },
+          {
+            "id": "Wizard Lord Phoenix",
+            "name": "Wizard Lord Phoenix",
+            "cost": 50000
+          }
+        ],
+        [
+          {
+            "id": "Intense Magic",
+            "name": "Intense Magic",
+            "cost": 300
+          },
+          {
+            "id": "Monkey Sense",
+            "name": "Monkey Sense",
+            "cost": 300
+          },
+          {
+            "id": "Shimmer",
+            "name": "Shimmer",
+            "cost": 1300
+          },
+          {
+            "id": "Necromancer: Unpopped Army",
+            "name": "Necromancer: Unpopped Army",
+            "cost": 3000
+          },
+          {
+            "id": "Soulbind",
+            "name": "Prince of Darkness",
+            "cost": 26500
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "NinjaMonkey",
+      "tower": "Ninja Monkey",
+      "paragon": "Ascended Shadow",
+      "base": 400,
+      "paragonCost": 500000,
+      "upgrades": [
+        [
+          {
+            "id": "Ninja Discipline",
+            "name": "Ninja Discipline",
+            "cost": 350
+          },
+          {
+            "id": "Sharp Shurikens",
+            "name": "Sharp Shurikens",
+            "cost": 350
+          },
+          {
+            "id": "Double Shot",
+            "name": "Double Shot",
+            "cost": 900
+          },
+          {
+            "id": "Bloonjitsu",
+            "name": "Bloonjitsu",
+            "cost": 2750
+          },
+          {
+            "id": "Grandmaster Ninja",
+            "name": "Grandmaster Ninja",
+            "cost": 35000
+          }
+        ],
+        [
+          {
+            "id": "Distraction",
+            "name": "Distraction",
+            "cost": 250
+          },
+          {
+            "id": "Counter-Espionage",
+            "name": "Counter-Espionage",
+            "cost": 400
+          },
+          {
+            "id": "Shinobi Tactics",
+            "name": "Shinobi Tactics",
+            "cost": 1200
+          },
+          {
+            "id": "Bloon Sabotage",
+            "name": "Bloon Sabotage",
+            "cost": 5200
+          },
+          {
+            "id": "Grand Saboteur",
+            "name": "Grand Saboteur",
+            "cost": 22000
+          }
+        ],
+        [
+          {
+            "id": "Seeking Shuriken",
+            "name": "Seeking Shuriken",
+            "cost": 300
+          },
+          {
+            "id": "Caltrops",
+            "name": "Caltrops",
+            "cost": 450
+          },
+          {
+            "id": "Flash Bomb",
+            "name": "Flash Bomb",
+            "cost": 2250
+          },
+          {
+            "id": "Sticky Bomb",
+            "name": "Sticky Bomb",
+            "cost": 5000
+          },
+          {
+            "id": "Master Bomber",
+            "name": "Master Bomber",
+            "cost": 40000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "Druid",
+      "tower": "Druid",
+      "paragon": "Root of all Nature",
+      "base": 400,
+      "paragonCost": 475000,
+      "upgrades": [
+        [
+          {
+            "id": "Hard Thorns",
+            "name": "Hard Thorns",
+            "cost": 350
+          },
+          {
+            "id": "Heart of Thunder",
+            "name": "Heart of Thunder",
+            "cost": 850
+          },
+          {
+            "id": "Druid of the Storm",
+            "name": "Druid of the Storm",
+            "cost": 1700
+          },
+          {
+            "id": "Ball Lightning",
+            "name": "Ball Lightning",
+            "cost": 4500
+          },
+          {
+            "id": "Superstorm",
+            "name": "Monarch of Storms",
+            "cost": 60000
+          }
+        ],
+        [
+          {
+            "id": "Thorn Swarm",
+            "name": "Thorn Swarm",
+            "cost": 250
+          },
+          {
+            "id": "Heart of Oak",
+            "name": "Heart of Oak",
+            "cost": 350
+          },
+          {
+            "id": "Druid of the Jungle",
+            "name": "Druid of the Jungle",
+            "cost": 1050
+          },
+          {
+            "id": "Jungle's Bounty",
+            "name": "Jungle's Bounty",
+            "cost": 4900
+          },
+          {
+            "id": "Spirit of the Forest",
+            "name": "Spirit of the Forest",
+            "cost": 35000
+          }
+        ],
+        [
+          {
+            "id": "Druidic Reach",
+            "name": "Druidic Reach",
+            "cost": 100
+          },
+          {
+            "id": "Heart of Vengeance",
+            "name": "Heart of Vengeance",
+            "cost": 300
+          },
+          {
+            "id": "Druid of Wrath",
+            "name": "Druid of Wrath",
+            "cost": 600
+          },
+          {
+            "id": "Poplust",
+            "name": "Poplust",
+            "cost": 2350
+          },
+          {
+            "id": "Avatar of Wrath",
+            "name": "Avatar of Wrath",
+            "cost": 45000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "SpikeFactory",
+      "tower": "Spike Factory",
+      "paragon": "Mega Massive Munitions Factory",
+      "base": 1000,
+      "paragonCost": 750000,
+      "upgrades": [
+        [
+          {
+            "id": "Bigger Stacks",
+            "name": "Bigger Stacks",
+            "cost": 800
+          },
+          {
+            "id": "White Hot Spikes",
+            "name": "White Hot Spikes",
+            "cost": 600
+          },
+          {
+            "id": "Spiked Balls",
+            "name": "Spiked Balls",
+            "cost": 2300
+          },
+          {
+            "id": "Spiked Mines",
+            "name": "Spiked Mines",
+            "cost": 9500
+          },
+          {
+            "id": "Super Mines",
+            "name": "Super Mines",
+            "cost": 125000
+          }
+        ],
+        [
+          {
+            "id": "Faster Production",
+            "name": "Faster Production",
+            "cost": 600
+          },
+          {
+            "id": "Even Faster Production",
+            "name": "Even Faster Production",
+            "cost": 800
+          },
+          {
+            "id": "MOAB SHREDR",
+            "name": "MOAB SHREDR",
+            "cost": 2500
+          },
+          {
+            "id": "Spike Storm",
+            "name": "Spike Storm",
+            "cost": 8000
+          },
+          {
+            "id": "Carpet of Spikes",
+            "name": "Carpet of Spikes",
+            "cost": 45000
+          }
+        ],
+        [
+          {
+            "id": "Long Reach",
+            "name": "Long Reach",
+            "cost": 150
+          },
+          {
+            "id": "Directed Spikes",
+            "name": "Smart Spikes",
+            "cost": 400
+          },
+          {
+            "id": "Long Life Spikes",
+            "name": "Long Life Spikes",
+            "cost": 1300
+          },
+          {
+            "id": "Deadly Spikes",
+            "name": "Deadly Spikes",
+            "cost": 3600
+          },
+          {
+            "id": "Perma-Spike",
+            "name": "Perma-Spike",
+            "cost": 30000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    },
+    {
+      "id": "EngineerMonkey",
+      "tower": "Engineer Monkey",
+      "paragon": "Master Builder",
+      "base": 350,
+      "paragonCost": 600000,
+      "upgrades": [
+        [
+          {
+            "id": "Sentry Gun",
+            "name": "Sentry Gun",
+            "cost": 500
+          },
+          {
+            "id": "Faster Engineering",
+            "name": "Faster Engineering",
+            "cost": 400
+          },
+          {
+            "id": "Sprockets",
+            "name": "Sprockets",
+            "cost": 575
+          },
+          {
+            "id": "Sentry Expert",
+            "name": "Sentry Expert",
+            "cost": 2500
+          },
+          {
+            "id": "Sentry Paragon",
+            "name": "Sentry Champion",
+            "cost": 32000
+          }
+        ],
+        [
+          {
+            "id": "Larger Service Area",
+            "name": "Larger Service Area",
+            "cost": 250
+          },
+          {
+            "id": "Deconstruction",
+            "name": "Deconstruction",
+            "cost": 350
+          },
+          {
+            "id": "Cleansing Foam",
+            "name": "Cleansing Foam",
+            "cost": 900
+          },
+          {
+            "id": "Overclock",
+            "name": "Overclock",
+            "cost": 13500
+          },
+          {
+            "id": "Ultraboost",
+            "name": "Ultraboost",
+            "cost": 72000
+          }
+        ],
+        [
+          {
+            "id": "Oversize Nails",
+            "name": "Oversize Nails",
+            "cost": 450
+          },
+          {
+            "id": "Pin",
+            "name": "Pin",
+            "cost": 220
+          },
+          {
+            "id": "Double Gun",
+            "name": "Double Gun",
+            "cost": 450
+          },
+          {
+            "id": "Bloon Trap",
+            "name": "Bloon Trap",
+            "cost": 3600
+          },
+          {
+            "id": "XXXL Trap",
+            "name": "XXXL Trap",
+            "cost": 45000
+          }
+        ]
+      ],
+      "configs": [
+        "000",
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "010",
+        "011",
+        "012",
+        "013",
+        "014",
+        "015",
+        "020",
+        "021",
+        "022",
+        "023",
+        "024",
+        "025",
+        "030",
+        "031",
+        "032",
+        "040",
+        "041",
+        "042",
+        "050",
+        "051",
+        "052",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "110",
+        "120",
+        "130",
+        "140",
+        "150",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "210",
+        "220",
+        "230",
+        "240",
+        "250",
+        "300",
+        "301",
+        "302",
+        "310",
+        "320",
+        "400",
+        "401",
+        "402",
+        "410",
+        "420",
+        "500",
+        "501",
+        "502",
+        "510",
+        "520"
+      ]
+    }
+  ]
+}

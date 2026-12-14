@@ -18,9 +18,48 @@
     "paragon:Druid": { "file": "DruidParagonIcon.png", "why": "Paragon upgrade icon (wiki short name)" },
     "paragon:SpikeFactory": { "file": "SpikeFactoryParagonIcon.png", "why": "Paragon upgrade icon" },
     "paragon:EngineerMonkey": { "file": "MasterBuilderUpgradeIcon.png", "why": "Paragon upgrade icon" },
+    "paragon-portrait:DartMonkey": { "file": "Paragon-ApexPlasmaMaster.png", "why": "Paragon portrait" },
+    "paragon-portrait:BoomerangMonkey": { "file": "ParagonGlaiveDominus.png", "why": "Paragon portrait" },
+    "paragon-portrait:BombShooter": {
+      "file": "Paragon-BallisticObliterationMissileBunker.png",
+      "why": "Paragon portrait"
+    },
+    "paragon-portrait:TackShooter": {
+      "file": "Paragon-CycloneOfFireAndMetal.png",
+      "why": "Paragon portrait (file keeps the Paragon's pre-release name)"
+    },
+    "paragon-portrait:IceMonkey": { "file": "Herald.png", "why": "Paragon portrait (wiki short name)" },
+    "paragon-portrait:SniperMonkey": { "file": "S.P.I.D.E.R. MonkeyPortrait.png", "why": "Paragon portrait" },
+    "paragon-portrait:MonkeySub": { "file": "Paragon-NauticSiegeCore.png", "why": "Paragon portrait" },
+    "paragon-portrait:MonkeyBuccaneer": { "file": "Paragon-NavarchOfTheSeas.png", "why": "Paragon portrait" },
+    "paragon-portrait:MonkeyAce": { "file": "Paragon-GoliathDoomship.png", "why": "Paragon portrait" },
+    "paragon-portrait:WizardMonkey": {
+      "file": "Paragon-WizardMagusPerfectus.png",
+      "why": "Paragon portrait"
+    },
+    "paragon-portrait:NinjaMonkey": { "file": "Paragon-AscendedShadow.png", "why": "Paragon portrait" },
+    "paragon-portrait:Druid": { "file": "Root of all Nature Portrait.png", "why": "Paragon portrait" },
+    "paragon-portrait:SpikeFactory": { "file": "SpikeFactoryParagon.png", "why": "Paragon portrait" },
+    "paragon-portrait:EngineerMonkey": { "file": "Paragon-MasterBuilder.png", "why": "Paragon portrait" },
     "upgrade:SniperMonkey:1-4": {
       "file": "CashDropUpgradeIcon.png",
       "why": "Supply Drop: the wiki's Supply Drop (BTD6) page uses this file as its upgrade icon"
+    },
+    "upgrade:TackShooter:0-1": {
+      "file": "FasterShootingUpgradeIcon (Tack).png",
+      "why": "Faster Shooting: the generic file name is a redirect, so pin the Tack Shooter's own file"
+    },
+    "upgrade:MonkeyBuccaneer:0-1": {
+      "file": "FasterShootingUpgradeIcon (Buccaneer).png",
+      "why": "Faster Shooting: the generic file name redirects to the Tack Shooter icon"
+    },
+    "upgrade:MonkeyBuccaneer:0-2": {
+      "file": "DoubleShotUpgradeIcon (Buccaneer).png",
+      "why": "Double Shot: the generic file name redirects to the Ninja Monkey icon"
+    },
+    "upgrade:NinjaMonkey:0-3": {
+      "file": "DoubleShotUpgradeIcon (Ninja).png",
+      "why": "Double Shot: the generic file name is a redirect, so pin the Ninja Monkey's own file"
     },
     "upgrade:WizardMonkey:0-1": {
       "file": "GuildedMagicUpgradeIcon.png",

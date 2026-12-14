@@ -2,7 +2,7 @@
 // Output: src/assets/icons/**.webp, src/data/assets.json (provenance), docs/verification/asset-contact-sheet.html
 // Game artwork (c) Ninja Kiwi. Used in an unofficial, non-commercial fan tool with attribution.
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { ROOT, profilePath } from '../data/source.mjs';
@@ -10,9 +10,27 @@ import { ROOT, profilePath } from '../data/source.mjs';
 const API = 'https://bloons.fandom.com/api.php';
 const UA = { 'User-Agent': 'paragon-planner-asset-script' };
 const FETCHED = new Date().toISOString().slice(0, 10);
-const SIZES = { paragon: 96, base: 80, upgrade: 80, totem: 64 };
+// paragon and upgrade are the round upgrade icons; paragon-portrait, base and portrait show the
+// tower itself, which changes look with every tier on a single path.
+const SIZES = { paragon: 96, 'paragon-portrait': 96, base: 80, portrait: 80, upgrade: 80, totem: 64 };
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const sha1 = (buf) => createHash('sha1').update(buf).digest('hex');
+const decode = (s) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+// File name without extension, as wiki titles, CDN URLs and browser downloads all spell it.
+const stem = (name) =>
+  decode(name)
+    .replace(/\.[a-z0-9]+$/i, '')
+    .replace(/ /g, '_')
+    .toLowerCase();
+// The CDN URL names the file a redirect resolves to, and browsers save under that name.
+const urlStem = (url) => stem(url.match(/\/([^/]+)\/revision\//)?.[1] ?? '');
 
 async function api(params) {
   const url = `${API}?${new URLSearchParams({ format: 'json', ...params })}`;
@@ -42,7 +60,8 @@ async function imageInfo(files) {
     const norms = Object.fromEntries((j.query.normalized ?? []).map((n) => [n.to, n.from]));
     for (const p of Object.values(j.query.pages)) {
       const name = (norms[p.title] ?? p.title).replace(/^File:/, '');
-      out[name] = p.missing !== undefined ? null : p.imageinfo[0];
+      // A file can exist without its description page (`missing` and `known`); imageinfo decides.
+      out[name] = p.imageinfo?.[0] ?? null;
     }
   }
   return out;
@@ -64,9 +83,24 @@ async function main() {
   const wanted = [];
   for (const f of profile.families) {
     wanted.push({ key: `paragon:${f.id}`, kind: 'paragon', label: f.paragon, candidates: [] });
+    wanted.push({
+      key: `paragon-portrait:${f.id}`,
+      kind: 'paragon-portrait',
+      label: f.paragon,
+      candidates: [],
+    });
     wanted.push({ key: `base:${f.id}`, kind: 'base', label: f.tower, candidates: [`000-${f.id}.png`] });
     f.upgrades.forEach((lane, li) =>
       lane.forEach((u, ti) => {
+        // The wiki has portraits for single-path towers only (500-DartMonkey.png), none for crosspaths.
+        const digits = [0, 0, 0];
+        digits[li] = ti + 1;
+        wanted.push({
+          key: `portrait:${f.id}:${li}-${ti + 1}`,
+          kind: 'portrait',
+          label: u.name,
+          candidates: [`${digits.join('')}-${f.id}.png`],
+        });
         const names = [u.name, u.id, u.id.replace(/^[A-Za-z]+-/, '')];
         const cands = [
           ...names.map((n) => lookup.get(norm(`${n}UpgradeIcon.png`))).filter(Boolean),
@@ -106,6 +140,22 @@ async function main() {
     process.exit(1);
   }
 
+  // A generic file name can redirect to another tower's icon (Faster Shooting → Tack), so two
+  // upgrades resolving to one file is almost always a wrong mapping.
+  const owner = new Map();
+  const shared = [];
+  for (const w of wanted) {
+    const url = info[w.file].url;
+    if (owner.has(url)) shared.push(`${owner.get(url)} and ${w.key}: ${w.file}`);
+    else owner.set(url, w.key);
+  }
+  if (shared.length) {
+    console.error(
+      `Several icons resolve to one wiki file:\n  ${shared.join('\n  ')}\nPin the right file in scripts/assets/icon-overrides.json.`,
+    );
+    process.exit(1);
+  }
+
   // Record exactly what is expected, so files saved by hand can be matched by SHA-1.
   const expected = wanted.map((w) => ({
     key: w.key,
@@ -120,12 +170,17 @@ async function main() {
   await mkdir(join(ROOT, 'data/cache/icons'), { recursive: true });
   await writeFile(join(ROOT, 'data/cache/icons/expected.json'), JSON.stringify(expected, null, 2));
 
-  const fromDir = process.argv[2] === '--from' ? process.argv[3] : null;
+  // --from may repeat, so icons saved from several download pages can be combined in one run.
+  const fromDirs = process.argv.filter((_, i, all) => all[i - 1] === '--from');
+  const fromDir = fromDirs.length > 0;
   const byHash = new Map();
-  if (fromDir) {
-    for (const name of await readdir(fromDir)) {
-      const buf = await readFile(join(fromDir, name)).catch(() => null);
-      if (buf) byHash.set(createHash('sha1').update(buf).digest('hex'), buf);
+  const byName = new Map();
+  for (const dir of fromDirs) {
+    for (const name of await readdir(dir)) {
+      const buf = await readFile(join(dir, name)).catch(() => null);
+      if (!buf) continue;
+      byHash.set(sha1(buf), buf);
+      byName.set(stem(name), buf);
     }
   }
 
@@ -133,11 +188,27 @@ async function main() {
   const failed = [];
   for (const w of expected) {
     let buf = byHash.get(w.sha1) ?? null;
+    let match = 'sha1';
     if (!buf && !fromDir) {
       const res = await fetch(w.url, { headers: UA }).catch(() => null);
-      if (res?.ok) buf = Buffer.from(await res.arrayBuffer());
+      const got = res?.ok ? Buffer.from(await res.arrayBuffer()) : null;
+      if (got && sha1(got) === w.sha1) buf = got;
     }
-    if (!buf || createHash('sha1').update(buf).digest('hex') !== w.sha1) {
+    if (!buf && fromDir) {
+      // Browsers are served a WebP transcode rather than the original, so the SHA-1 cannot match.
+      // Accept the file saved under the CDN's file name if its pixel size equals the original's.
+      const saved = byName.get(urlStem(w.url));
+      const meta = saved
+        ? await sharp(saved)
+            .metadata()
+            .catch(() => null)
+        : null;
+      if (meta?.width === w.original[0] && meta?.height === w.original[1]) {
+        buf = saved;
+        match = 'name+size';
+      }
+    }
+    if (!buf) {
       failed.push(w);
       continue;
     }
@@ -147,7 +218,9 @@ async function main() {
         ? 'totem.webp'
         : kind === 'upgrade'
           ? `${family}/${tier}.webp`
-          : `${family}/${kind}.webp`;
+          : kind === 'portrait'
+            ? `${family}/portrait-${tier}.webp`
+            : `${family}/${kind}.webp`;
     const out = join(ROOT, 'src/assets/icons', rel);
     await mkdir(dirname(out), { recursive: true });
     const size = SIZES[w.kind];
@@ -163,24 +236,27 @@ async function main() {
       source: `https://bloons.fandom.com/wiki/File:${encodeURIComponent(w.file.replace(/ /g, '_'))}`,
       sourceFile: w.file,
       sha1: w.sha1,
+      match,
       original: w.original,
       bytes: webp.length,
       ...(w.mapping ? { mapping: w.mapping } : {}),
     };
   }
 
+  const downloadPage = join(ROOT, 'docs/verification/icon-download.html');
+  if (!failed.length) await rm(downloadPage, { force: true });
   if (failed.length) {
-    // The wiki's image host refuses automated downloads. Offer a page the user can open in a browser
-    // and save; `pnpm assets:fetch --from <folder>` then matches the saved files by SHA-1.
+    // The wiki's image host serves a Cloudflare challenge to scripts and headless browsers. Offer a
+    // page the user can open in a browser and save; `pnpm assets:fetch --from <folder>` matches it.
     const list = failed
       .map(
         (w) =>
           `<figure><img src="${w.url}" alt="" referrerpolicy="no-referrer"><figcaption>${w.label}<br><code>${w.file}</code></figcaption></figure>`,
       )
       .join('');
-    const page = `<!doctype html><meta charset="utf-8"><title>Paragon Planner icons</title><style>body{font:14px system-ui;margin:16px}figure{display:inline-block;width:120px;margin:4px;text-align:center;vertical-align:top}img{width:64px;height:64px;object-fit:contain}figcaption{font-size:10px}code{font-size:9px;word-break:break-all}</style><h1>${failed.length} icons to save</h1><p>Open this page in a browser, then use <b>Save page as, Web page complete</b> into an empty folder. Run <code>pnpm assets:fetch --from &lt;that folder&gt;_files</code>. Files are matched by SHA-1, so names do not matter.</p>${list}`;
+    const page = `<!doctype html><meta charset="utf-8"><title>Paragon Planner icons</title><style>body{font:14px system-ui;margin:16px}figure{display:inline-block;width:120px;margin:4px;text-align:center;vertical-align:top}img{width:64px;height:64px;object-fit:contain}figcaption{font-size:10px}code{font-size:9px;word-break:break-all}</style><h1>${failed.length} icons to save</h1><p>Open this page in a browser, then use <b>Save page as, Web page complete</b> into an empty folder. Run <code>pnpm assets:fetch --from &lt;that folder&gt;_files</code>, repeating <code>--from</code> for folders saved earlier. Keep the file names the browser gives: it receives WebP copies, which are matched by name and pixel size.</p>${list}`;
     await mkdir(join(ROOT, 'docs/verification'), { recursive: true });
-    await writeFile(join(ROOT, 'docs/verification/icon-download.html'), page);
+    await writeFile(downloadPage, page);
     console.error(
       `${failed.length} of ${expected.length} icons could not be downloaded or matched. See docs/verification/icon-download.html.`,
     );
@@ -192,6 +268,8 @@ async function main() {
     source: 'Bloons Wiki (bloons.fandom.com)',
     copyright: 'Game artwork (c) Ninja Kiwi. Unofficial fan tool; not endorsed by Ninja Kiwi.',
     fetched: FETCHED,
+    matching:
+      'sha1 is the wiki original. match "sha1": the vendored file was made from those exact bytes. match "name+size": from the WebP copy the wiki CDN serves browsers, saved under the CDN file name and with the original pixel size.',
     count: Object.keys(items).length,
     expected: expected.length,
     items,
@@ -205,7 +283,7 @@ async function main() {
   const rows = profile.families
     .map(
       (f) =>
-        `<section><h2>${f.tower}</h2><div class="row">${cell(`paragon:${f.id}`)}${cell(`base:${f.id}`)}</div>${[0, 1, 2].map((l) => `<div class="row">${[1, 2, 3, 4, 5].map((t) => cell(`upgrade:${f.id}:${l}-${t}`)).join('')}</div>`).join('')}</section>`,
+        `<section><h2>${f.tower}</h2><div class="row">${cell(`paragon:${f.id}`)}${cell(`paragon-portrait:${f.id}`)}${cell(`base:${f.id}`)}</div>${[0, 1, 2].map((l) => ['upgrade', 'portrait'].map((k) => `<div class="row">${[1, 2, 3, 4, 5].map((t) => cell(`${k}:${f.id}:${l}-${t}`)).join('')}</div>`).join('')).join('')}</section>`,
     )
     .join('');
   const sheet = `<!doctype html><meta charset="utf-8"><title>Asset contact sheet</title><style>body{font:13px system-ui;margin:16px;background:#f8f7f3}.row{display:flex;gap:6px;margin-bottom:4px}figure{margin:0;width:96px;text-align:center}img{width:48px;height:48px;object-fit:contain}figcaption{font-size:10px}.missing{color:#a32727}</style><h1>Icons fetched ${FETCHED}</h1><div class="row">${cell('totem')}</div>${rows}`;

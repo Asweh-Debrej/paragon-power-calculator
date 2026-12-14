@@ -5,5 +5,7 @@ data/cache
 pnpm-lock.yaml
 src/data/profiles
 src/data/assets.json
+docs/verification/icon-download.html
+docs/verification/asset-contact-sheet.html
 test-results
 playwright-report

@@ -3,22 +3,31 @@ import type { Path } from '../domain/paths';
 import { mainLane } from '../domain/paths';
 
 // Only files that exist are bundled; missing icons fall back to text in <GameIcon>.
+// no-inline: below Vite's 4 KiB limit half the icons would otherwise be base64 in the main chunk.
 const urls = import.meta.glob('../assets/icons/**/*.webp', {
   eager: true,
-  query: '?url',
+  query: '?no-inline',
   import: 'default',
 }) as Record<string, string>;
 const at = (rel: string): string | null => urls[`../assets/icons/${rel}`] ?? null;
 
-export const paragonIcon = (f: FamilyId) => at(`${f}/paragon.webp`);
+/** The Paragon tower itself; its round upgrade icon until the portrait is vendored. */
+export const paragonIcon = (f: FamilyId) => at(`${f}/paragon-portrait.webp`) ?? at(`${f}/paragon.webp`);
 export const baseIcon = (f: FamilyId) => at(`${f}/base.webp`);
+/** The round icon of one upgrade, for upgrade choices and build steps. */
 export const upgradeIcon = (f: FamilyId, lane: number, tier: number) => at(`${f}/${lane}-${tier}.webp`);
 export const totemIcon = () => at('totem.webp');
 
-/** The icon players recognise for a tower: its highest upgrade on the main path, or the base tower. */
+/**
+ * The tower as players see it, whose look changes with every tier: the portrait for its main
+ * path's tier (the wiki has no crosspath portraits), or that upgrade's icon until portraits are
+ * vendored. The base tower for 0-0-0.
+ */
 export function towerIcon(f: FamilyId, p: Path): string | null {
   const lane = mainLane(p);
-  return lane === null ? baseIcon(f) : upgradeIcon(f, lane, p[lane]!);
+  if (lane === null) return baseIcon(f);
+  const tier = p[lane]!;
+  return at(`${f}/portrait-${lane}-${tier}.webp`) ?? upgradeIcon(f, lane, tier);
 }
 
 export const iconCount = () => Object.keys(urls).length;

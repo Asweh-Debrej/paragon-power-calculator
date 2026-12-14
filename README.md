@@ -51,11 +51,15 @@ The probes are in `docs/GAME-PROBES.md`. Results go into `tests/fixtures/game-ob
 
 ## Icons
 
-All 239 icons (14 Paragons, 14 base towers, 210 upgrades, the totem) are resolved to exact Bloons Wiki files with SHA-1 hashes. The wiki's image host refused automated downloads, so the icons are **not vendored yet**, and the app currently shows text fallbacks. To add them:
+463 icons are resolved to exact Bloons Wiki files: per Paragon its upgrade icon and its portrait, per tower the base portrait, 15 upgrade icons and 15 tier portraits (the wiki has no crosspath portraits), and the totem. Towers are drawn with the portrait of their main path's tier, because the tower changes look with every upgrade; upgrade choices use the upgrade icons. Anything not vendored falls back to the next icon, then to text.
 
-1. Run `pnpm assets:fetch`. If the download is refused, it writes `docs/verification/icon-download.html`.
+The wiki's image host serves a Cloudflare challenge to scripts and headless browsers, so the icons come from a browser:
+
+1. Run `pnpm assets:fetch`. For whatever it cannot download it writes `docs/verification/icon-download.html`.
 2. Open that page in a browser and use **Save page as, Web page complete** into an empty folder.
-3. Run `pnpm assets:fetch --from "<folder>_files"`. Files are matched by SHA-1, so their names do not matter. Then review `docs/verification/asset-contact-sheet.html` once.
+3. Run `pnpm assets:fetch --from "<folder>_files"`, with one `--from` per folder saved so far. Then review `docs/verification/asset-contact-sheet.html` once.
+
+Browsers receive WebP copies rather than the original PNGs, so the SHA-1 cannot match. Those files are matched by the CDN file name and the original's pixel size instead, and `src/data/assets.json` records which check each icon passed. Keep the names the browser gives.
 
 ## Deviations from the handoff
 
@@ -64,6 +68,7 @@ All 239 icons (14 Paragons, 14 base towers, 210 upgrades, the totem) are resolve
 - **Prices from the game export**, not the community snapshot, which is kept as a cross-check. One difference was found: Ground Zero is $16,000, not $18,000. The export and the wiki's update history agree.
 - **Totem power, price and stock are extracted** (`ParagonSacrificeBonusModel.bonus = 2000`, $26,000, stock 1 to 2, +1 per round), not community figures.
 - **Extra T5s are only suggested as new purchases**, within the allowance you enter. Upgrading an owned tower can cover a _missing_ required T5.
+- **Tower portraits in recipe steps.** The handoff asks for base and upgrade icons for build actions. Steps show the tower's portrait for its tier instead, since that is what players recognise on the map; upgrade choices keep the upgrade icons.
 - **Not implemented** (P1 in the handoff): shareable URLs, saved scenarios, offline reload, per-tower pop counters, per-player co-op cash.
 
 ## Layout

@@ -62,8 +62,8 @@ Tokens for both themes are in `src/styles/tokens.css`. `src/app/theme.ts` resolv
 
 Surface treatment says what an element does, before its label is read:
 
-- **Raised, for actions.** Buttons (`Btn`) and the empty-list add button: a face over a base of the same material one step darker (`--secondary-base`, `--action-base`, `--danger-base`), 3 to 4px, and only the face travels on press. The base is never an accent colour.
-- **Inset, for entry.** Number fields, the difficulty select, list steppers, checkboxes and segment tracks: a recessed well with a top shade and a 3:1 bottom edge. The number fields are the reference.
+- **Raised, for actions.** Buttons (`Btn`) and the empty-list add button: a face over a base of the same material one step darker (`--secondary-base`, `--action-base`, `--danger-base`), 3 to 4px. The base is the face's own lower shadow, so on press the face moves down and the base collapses with it: the lower edge disappears and nothing shows above the face. The base is never an accent colour.
+- **Inset, for entry.** Number fields, the difficulty select and list steppers share `--well`, lit from above in both themes: shade along the top, a lighter lower lip. The 3:1 boundary (`--field-edge`) is the top edge in light and the lower lip in dark, wherever its value is physically right. A dark lower edge is never used on an input, since that is how a button draws its base. Checkboxes and segment tracks are recessed too.
 - **Seated, for selections and items.** T5 tiles, bought tiers, the chosen route, selected segments, suggestion cards and the Paragon picker: a 2px base (`--tile-base`) at most, so they never read as primary actions. Not chosen is flat or recessed. State is a small cue: a check badge, full-colour art against greyscale, the seat itself.
 - **Grounded, for content.** Panels, the headline, callouts and lists: a tone and a hairline (`--surface-edge`), never a drop shadow. Lists of content (towers, recipe, routes, tables) are one surface with `--divider` lines between rows, not a card per row.
 - **Floating.** Popovers, the toast and the mobile bar are the only layers with a shadow (`--shadow-pop`).

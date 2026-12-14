@@ -27,7 +27,15 @@
   --field: #e1ebf4;
   --field-focus: #ffffff;
   --field-edge: #5f7d97;
-  --field-shade: rgb(32 60 85 / 0.12);
+  --field-shade: rgb(32 60 85 / 0.1);
+  /*
+   * The recessed well for entry, lit from above in both themes: shade along the top, a lighter
+   * lower lip. --field-edge is the 3:1 boundary and goes where its value belongs: dark, so at the
+   * top in light; light, so on the lower lip in dark. Never a dark lower edge: that is a button's base.
+   */
+  --well:
+    inset 0 1px 0 var(--field-edge), inset 0 3px 4px var(--field-shade),
+    inset 0 -1px 0 rgb(255 255 255 / 0.85);
   --text: #203c55;
   --muted: #496477;
   --action: #286ca9;
@@ -77,7 +85,8 @@
   --field: #192630;
   --field-focus: #14202a;
   --field-edge: #6f8799;
-  --field-shade: rgb(0 0 0 / 0.35);
+  --field-shade: rgb(0 0 0 / 0.3);
+  --well: inset 0 3px 4px var(--field-shade), inset 0 -1px 0 var(--field-edge);
   --text: #f1ebe1;
   --muted: #b0c2d0;
   --action: #f4c478;

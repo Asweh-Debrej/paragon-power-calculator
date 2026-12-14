@@ -19,8 +19,9 @@ const releasePress = (e: { currentTarget: HTMLButtonElement }) => {
 };
 
 /**
- * The pressable signature: a solid face above a darker base. The button box (and so the hit area)
- * never moves; only the face travels toward the base on press, so adjacent layout stays still.
+ * The pressable signature: a solid face above a darker base (the face's own lower shadow). The
+ * button box (and so the hit area) never moves; on press the face travels down and the base
+ * collapses with it, so only the lower edge disappears and adjacent layout stays still.
  * Space shows the press through :active; Enter, which activates on keydown, gets the same cue.
  */
 export function Btn({

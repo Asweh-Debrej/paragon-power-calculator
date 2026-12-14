@@ -58,6 +58,24 @@ A proposed recipe can be edited before it is recorded. Edits live in component s
 
 Tokens for both themes are in `src/styles/tokens.css`. `src/app/theme.ts` resolves the choice (system, light or dark), persists it under its own key and applies `data-theme` on `<html>`. The inline script in `index.html` does the same before the first paint, so there is no flash and the workspace is never touched.
 
+## Visual system (v1.2)
+
+Surface treatment says what an element does, before its label is read:
+
+- **Raised, for actions.** Buttons (`Btn`) and the empty-list add button: a face over a base of the same material one step darker (`--secondary-base`, `--action-base`, `--danger-base`), 3 to 4px, and only the face travels on press. The base is never an accent colour.
+- **Inset, for entry.** Number fields, the difficulty select, list steppers, checkboxes and segment tracks: a recessed well with a top shade and a 3:1 bottom edge. The number fields are the reference.
+- **Seated, for selections and items.** T5 tiles, bought tiers, the chosen route, selected segments, suggestion cards and the Paragon picker: a 2px base (`--tile-base`) at most, so they never read as primary actions. Not chosen is flat or recessed. State is a small cue: a check badge, full-colour art against greyscale, the seat itself.
+- **Grounded, for content.** Panels, the headline, callouts and lists: a tone and a hairline (`--surface-edge`), never a drop shadow. Lists of content (towers, recipe, routes, tables) are one surface with `--divider` lines between rows, not a card per row.
+- **Floating.** Popovers, the toast and the mobile bar are the only layers with a shadow (`--shadow-pop`).
+
+Status colour follows the same restraint. Body text stays in the main ink and the icon and tint carry the severity: a note (`--info`) is information, caution (`--warning`) asks for a decision, error blocks something. A missing prerequisite is neutral, not a warning. Font weights come from four tokens (`--weight-body` to `--weight-strong`).
+
+The mark (`BrandMark` in `src/ui/glyphs.tsx`, and `public/favicon.svg`) is a degree badge with three rising chevrons: the three paths a Paragon merges, climbing like its degrees.
+
+## Defaults
+
+A Paragon nobody has touched starts with its three T5s built (`defaultSetup` in `src/app/schema.ts`, the cheapest T5 on each path), because every player who plans a Paragon already knows it needs them. Marking one as not built is the exception, for planning before the T5s exist: the plan then buys it. Saved families keep whatever they had. T5 tiers are not offered as bans, since a banned T5 only means there is no Paragon; a T5 ban in older saved data still gets the "lift those bans" recovery.
+
 ## Deviations from the handoff
 
 See `README.md`.

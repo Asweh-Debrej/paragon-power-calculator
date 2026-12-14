@@ -4,6 +4,37 @@ Date: 2026-12-14. Machine: Windows 11, Node 26.12.1, pnpm 11.28.10, Python 3.14,
 
 Model fixtures check the arithmetic of the candidate rules. They are **not** game observations. No in-game test has been run yet.
 
+## v1.2 refinement review
+
+v1.2 refines the v1.1 interface from a review of the rendered app in both themes, at 1366, 1440, 390, 375 and 320px and at 200% zoom, across the first-use, populated, recipe, preview, shortfall, unreachable, invalid-input, editor, storage-notice and ladder states. Rules, data and the optimizer are unchanged. Captures are in `docs/verification/v1.2/`.
+
+| Area              | Result                                                                                                                                                                                                                                                                                                                              |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Depth             | Surface says what an element does: raised for actions, inset for entry (fields, the difficulty select, list steppers), seated (2px) for selections and items, grounded for content, shadows only on floating layers. Panel shadows, the plan accent strip and the dotted canvas are gone; lists are one surface with dividers.      |
+| Colour            | Every base is its face's material one step darker; no component sits on an accent strip. Information, caution and error each have one treatment with body text in the main ink. The dark warning no longer equals the dark action colour. 86 contrast checks (43 pairs per theme), including the new inset and hero surfaces.       |
+| Copy              | Removed: field hints that restated labels, "Same route as Easy" (the choice now disappears), the recipe tip, the assumption chips, the cost split, the always-on "Includes the missing T5s". Kept: limitations (map space, unverified slider maximum, Easy rounding, co-op transfers) and anything that prevents a mistake.         |
+| Defaults          | A new Paragon starts with its three T5s built; T5 tiers are no longer offered as bans. Saved families are untouched (no schema change). Unit test: a new Paragon has all three, one can be marked not built and is then bought by the plan. E2E A01: Degree 1 is $150,000 with T5s built, $245,415 with all three marked not built. |
+| Accessibility     | axe WCAG 2.2 AA clean in both themes on desktop, 200% zoom, phone, 320px and iPhone WebKit.                                                                                                                                                                                                                                         |
+| Engineering gates | `pnpm verify` passes (handoff check, data validation, format, lint, typecheck, 427 unit and integration tests, build). E2E 42/42.                                                                                                                                                                                                   |
+| Bundle            | Main-thread JS 444.4 kB (133.6 kB gzip), v1.1 446.0 kB (134.1 kB gzip). CSS 44.6 kB (9.3 kB gzip), v1.1 44.4 kB (9.6 kB gzip).                                                                                                                                                                                                      |
+
+### Effort, v1.1 and v1.2
+
+| Task                                 | v1.1                                     | v1.2                                          |
+| ------------------------------------ | ---------------------------------------- | --------------------------------------------- |
+| Plan with the T5s already built      | Tap "I own all 3" first                  | Nothing to tap                                |
+| Plan before the T5s are built        | Nothing to tap                           | One tap per T5 not built, with undo           |
+| Leave a route picked from the ladder | Find "Back to Cheapest" under the ladder | The × on the chosen card                      |
+| Add the first sacrifice towers       | "Add towers" in the section header       | Same, plus the whole empty list is the button |
+
+### Defects found and fixed during the v1.2 review
+
+- Dark theme: `--surface-tint` was almost identical to `--surface-raised`, so quiet buttons (row tools, list steppers) had no visible hover inside lists. The tint is lighter and editors sit on their own inset tone.
+- Dark theme: `--warning` equalled `--action` (#f4c478), so cautions looked like buttons. Caution is now orange on a warm grey.
+- The invalid-input chip read "Fix Your cash to see a plan"; it is now "Your cash needs fixing".
+- UI copy mixed straight and typographic apostrophes; all UI strings use the typographic one.
+- With some T5s built and some not, the tiles had different heights and their path links did not line up.
+
 ## v1.1 release review
 
 v1.1 is a visual and interaction revision (`docs/handoff-v1.1/`). It does not change the rule profile, prices, power rules or the optimizer, and it does not revalidate BTD6 behaviour. Every engineering gate below was rerun on the v1.1 code.

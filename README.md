@@ -8,7 +8,7 @@ A planning tool for Bloons TD 6 Paragons. Pick a Paragon, then in one workspace:
 
 Every number comes from a pinned game-data export. Mechanics that are not yet verified in game show up as a range, never as a guess.
 
-Application release **v1.1**: a visual and interaction revision of v1 (see below). The rules, data and optimizer are unchanged.
+Application release **v1.2**: a refinement of the v1.1 interface (see below). The rules, data and optimizer are unchanged.
 
 ## Quick start
 
@@ -32,6 +32,20 @@ pnpm dev            # http://localhost:5173
 | `pnpm data:fetch && pnpm data:build`                                          | Regenerate the profile from the pinned export (see `docs/DATA-UPDATE.md`)                                                                                                                        |
 | `pnpm assets:fetch`                                                           | Fetch and vendor icons (see below)                                                                                                                                                               |
 | `node scripts/dev/review.mjs <url> <dir> <tag> [light\|dark] [pages\|states]` | Design review captures in both themes at desktop, phone, 320px and 200% zoom, plus open menus, editor, shortfall and error states                                                                |
+
+## What v1.2 changed
+
+A refinement pass on v1.1, from a review of the rendered interface in both themes.
+
+- **T5s are a given.** A new Paragon starts with its three T5s built, so the common case needs no setup tap. A T5 can still be marked as not built when planning before it exists; the plan then buys it. T5 tiers are no longer offered as bans (a banned T5 only means there is no Paragon).
+- **Grounded surfaces.** Panels separate from the canvas by tone and a hairline instead of large soft shadows, and the decorative strip above the plan and the dotted canvas are gone. Tower lists, the recipe and the route ladder are single lists with dividers rather than a raised card per row, so a raised base again means "this can be pressed".
+- **Harmonious depth.** A button or tile sits on a base of its own material, one step darker. Owned T5s, bought tiers and the chosen route no longer sit on green or gold strips; a check badge, full-colour art or a seated face carries the state.
+- **One focal point.** The current degree is a compact line in the setup panel; the plan's headline is the one large number. The route choice (Easy against Cheapest) sits under the headline and disappears when both are the same route.
+- **Recipes as steps.** The recipe is grouped the way you play it: upgrade towers you own, place new towers, buy the Paragon. Lines say only what the group does not ("$23,400 each", "Required T5"). The repeated cost split is gone; the lines are the breakdown.
+- **Less text.** Hints that described the obvious (what a field is for, that the slider adjusts, that targets are kept) and the always-on assumption chips are gone. Placeholders teach the shorthand ("e.g. 500k", "e.g. 1.5m"). What remains is a limitation or prevents a mistake.
+- **Status colour with a meaning.** Information, caution and error each have one treatment; body text stays in the main ink. The muddy brown and yellow chips are gone, and a missing prerequisite is neutral.
+- **Quieter controls.** Theme, undo, redo and the menu are quiet icon buttons; list steppers are one recessed well with quiet minus and plus, while primary counts keep the tactile form.
+- **Identity.** A new mark: a degree badge with three rising chevrons, also the favicon.
 
 ## What v1.1 changed
 

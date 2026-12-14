@@ -412,7 +412,6 @@ function Limits({ analysis }: { analysis: SetupAnalysis }) {
               </div>
             ))}
           </div>
-          <span className="field__hint">Tap to ban or allow.</span>
         </fieldset>
       </div>
     </details>

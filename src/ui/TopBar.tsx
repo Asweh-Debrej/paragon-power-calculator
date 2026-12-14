@@ -123,7 +123,7 @@ function GameSettings() {
                 </button>
               ))}
             </div>
-            <span className="field__hint">Cash is pooled. Transfers between players aren’t checked.</span>
+            <span className="field__hint">Cash is pooled; transfers aren’t checked.</span>
           </div>
         )}
         <NumberField
@@ -252,7 +252,6 @@ function MenuItems({ close }: { close: () => void }) {
         <Btn variant="quiet" icon="copy" onClick={() => exportRaw(safeStorage())}>
           Download saved data
         </Btn>
-        <span className="field__hint menu__note">Clearing can be undone.</span>
       </div>
     </div>
   );

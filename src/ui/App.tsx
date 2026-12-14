@@ -12,16 +12,14 @@ import { iconCount } from './assets';
 import { Btn } from './Btn';
 import { Glyph } from './glyphs';
 
-const NOTICE_TEXT: Record<LoadNotice['kind'], string> = {
+/** Null: nothing the player needs to know (a migration keeps its backup silently). */
+const NOTICE_TEXT: Record<LoadNotice['kind'], string | null> = {
   corrupt:
-    'Your saved setup could not be read, so a fresh one was started. The old data is kept as a backup you can download from the menu.',
-  future:
-    'Your saved setup comes from a newer version of this app. It was left untouched, and changes made here will not be saved.',
-  unavailable:
-    'This browser is not letting the app save. Everything works, but it will be gone after you close the tab.',
-  migrated: 'Your saved setup was updated to the current format. A copy of the old version is kept.',
-  'profile-changed':
-    'Game data was updated. Your inputs are kept and every number is recalculated with the new data.',
+    'Your saved setup couldn’t be read, so a fresh one was started. A backup is under Download saved data in the menu.',
+  future: 'Your saved setup is from a newer version. It’s left as is, and changes here won’t be saved.',
+  unavailable: 'This browser blocks saving. Changes last until you close the tab.',
+  migrated: null,
+  'profile-changed': 'Game data was updated, so numbers may differ from your last visit.',
 };
 
 export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFailed: boolean }) {
@@ -33,6 +31,7 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
   const blocked = invalid.size > 0;
   const key = blocked ? null : derived.key;
   const [dismissed, setDismissed] = useState(false);
+  const noticeText = notice && !dismissed ? NOTICE_TEXT[notice.kind] : null;
   const [hiddenSeq, setHiddenSeq] = useState(0);
   const toast = lastLabel && labelSeq !== hiddenSeq ? lastLabel : null;
   const [announce, setAnnounce] = useState('');
@@ -89,12 +88,12 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
         Skip to plan
       </a>
       <TopBar />
-      {((notice && !dismissed) || saveFailed) && (
+      {(noticeText || saveFailed) && (
         <div className="notices">
-          {notice && !dismissed && (
+          {noticeText && (
             <div className="notice" role="status">
               <Glyph name="info" />
-              <span>{NOTICE_TEXT[notice.kind]}</span>
+              <span>{noticeText}</span>
               <Btn size="sm" onClick={() => setDismissed(true)}>
                 OK
               </Btn>
@@ -103,7 +102,7 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
           {saveFailed && (
             <div className="notice notice--caution" role="status">
               <Glyph name="alert" />
-              <span>Saving failed (storage full or blocked). Your changes stay in this tab only.</span>
+              <span>Saving failed. Changes stay in this tab only.</span>
             </div>
           )}
         </div>

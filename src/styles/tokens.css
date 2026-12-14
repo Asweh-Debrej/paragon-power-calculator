@@ -58,7 +58,6 @@
   --shadow-pop: 0 12px 32px -12px rgb(20 44 66 / 0.28), 0 1px 3px rgb(20 44 66 / 0.1);
   --face-highlight: rgb(255 255 255 / 0.32);
   --hover-lift: 1.05;
-  --sunburst: rgb(243 196 104 / 0.55);
   --toast-bg: #203c55;
   --toast-ink: #ffffff;
   --scrim: rgb(20 40 60 / 0.28);
@@ -109,7 +108,6 @@
   --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 1px 3px rgb(0 0 0 / 0.3);
   --face-highlight: rgb(255 255 255 / 0.16);
   --hover-lift: 1.08;
-  --sunburst: rgb(244 196 120 / 0.35);
   --toast-bg: #f1ebe1;
   --toast-ink: #202c38;
   --scrim: rgb(0 0 0 / 0.45);

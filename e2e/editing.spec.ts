@@ -97,7 +97,7 @@ test('A13 corrupt storage: app opens and offers recovery', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.setItem('paragon-planner/v1', '{"schema":1,"workspace":{broken'));
   await page.reload();
-  await expect(page.getByText('could not be read', { exact: false })).toBeVisible();
+  await expect(page.getByText('couldn’t be read', { exact: false })).toBeVisible();
   const backups = await page.evaluate(() =>
     Object.keys(localStorage).filter((k) => k.startsWith('paragon-planner/backup/')),
   );

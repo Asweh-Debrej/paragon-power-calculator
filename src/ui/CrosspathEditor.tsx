@@ -228,7 +228,6 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
             parse={parseCash}
             format={formatCash}
             placeholder={`${formatCash(each)} standard`}
-            hint="After discounts"
           />
         </details>
       </div>

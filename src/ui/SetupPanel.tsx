@@ -524,7 +524,7 @@ function Counters({ analysis }: { analysis: SetupAnalysis }) {
               parse={parseCash}
               format={formatCash}
               placeholder="$0"
-              hint="Qualifying income from these towers, worth 4× pops"
+              hint="Qualifying income from these towers"
             />
           )}
           <NumberField
@@ -536,7 +536,7 @@ function Counters({ analysis }: { analysis: SetupAnalysis }) {
             format={formatCash}
             placeholder="$0"
             action={{ label: 'Max', value: usefulSlider }}
-            hint={`Useful up to ${formatCash(usefulSlider)}. The game allows about ${formatCash(sliderMax(profile, C))} (unverified).`}
+            hint={`Useful up to ${formatCash(usefulSlider)}. Game max about ${formatCash(sliderMax(profile, C))} (unverified).`}
           />
         </div>
       </details>

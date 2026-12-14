@@ -615,30 +615,11 @@ strong {
   overflow-wrap: anywhere;
   padding: 2px;
 }
-/* The Paragon portrait on a soft gold sunburst */
+/* The Paragon portrait: the game art alone, no halo behind it */
 .portrait {
-  position: relative;
   flex: none;
   display: grid;
   place-items: center;
-  isolation: isolate;
-}
-.portrait::before {
-  content: '';
-  position: absolute;
-  inset: -6%;
-  z-index: -1;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 4deg, var(--sunburst) 0 9deg, transparent 9deg 22.5deg);
-  mask: radial-gradient(circle, #000 28%, transparent 70%);
-}
-.portrait::after {
-  content: '';
-  position: absolute;
-  inset: 18%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 45%, transparent), transparent 72%);
 }
 
 /* ---------- Top bar ---------- */
@@ -751,9 +732,6 @@ strong {
 }
 .menu .btn__face {
   justify-content: flex-start;
-}
-.menu__note {
-  padding: var(--space-2) var(--space-3) var(--space-1);
 }
 
 /* Paragon picker */
@@ -1592,7 +1570,8 @@ strong {
 }
 /*
  * While a newer plan is computed the previous one stays readable (no fading text, which would
- * break contrast); it is desaturated, a sweep runs along the edge, and its actions are disabled.
+ * break contrast); it is desaturated, a solid segment sweeps along the edge, and its actions are
+ * disabled.
  */
 .result[aria-busy='true'] .result__body {
   filter: saturate(0.3);
@@ -1604,7 +1583,8 @@ strong {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--action), transparent) 0 0 / 35% 100% no-repeat;
+  /* A solid, hard-edged segment: no soft shimmer. */
+  background: linear-gradient(var(--action), var(--action)) 0 0 / 35% 100% no-repeat;
   animation: busy-sweep 0.9s linear infinite;
 }
 .prefs[data-dim] .pref__meta {
@@ -1645,21 +1625,10 @@ strong {
   box-shadow: inset 0 0 0 2px var(--info);
 }
 .headline__emblem {
-  position: relative;
   display: grid;
   place-items: center;
   width: 76px;
   height: 76px;
-  isolation: isolate;
-}
-.headline__emblem::before {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  z-index: -1;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 4deg, var(--sunburst) 0 9deg, transparent 9deg 22.5deg);
-  mask: radial-gradient(circle, #000 30%, transparent 70%);
 }
 .headline__main {
   display: flex;

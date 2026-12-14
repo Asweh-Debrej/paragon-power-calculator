@@ -26,6 +26,12 @@ v1.2 refines the v1.1 interface from a review of the rendered app in both themes
 - No runtime request leaves the origin: the only external URLs in the bundle are text (attributions, schema ids, React error links) and the footer link.
 - Not verified from here: the first build on Cloudflare itself, including the Node 26 install from `.nvmrc` (the image preinstalls 22 and 24). `docs/DEPLOY.md` gives the fallback.
 
+### Search and discoverability
+
+- Live audit before the change (2026-12-14): the page served an empty `#root` to anything that does not run JavaScript, the title was only "Paragon Planner", there was no canonical URL, social metadata, favicon or sitemap, and `robots.txt` was only Cloudflare's managed preamble with no rules.
+- Now: descriptive title, one description, canonical URL, Open Graph and Twitter tags, `WebSite` and `WebApplication` JSON-LD, favicons from the game's Paragon icon, a real-app social image, `robots.txt` with the sitemap, and `sitemap.xml`. `workers.dev` is turned off and any `*.workers.dev` host is `noindex`.
+- The first view is prerendered (24 KiB markup and a 5 KiB plan; 7 KiB gzipped page in total) and hydrated. `e2e/prerender.spec.ts`: the content is present with JavaScript off; a new visitor hydrates with no console error in light and dark, on Chromium and iPhone WebKit; a returning visitor's saved setup appears without the default ever showing.
+
 ### Effort, v1.1 and v1.2
 
 | Task                                 | v1.1                                     | v1.2                                          |

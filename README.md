@@ -123,7 +123,7 @@ docs          architecture, data updates, deployment, probes, the original and v
 
 `pnpm build` writes a self-contained static site to `dist/`, with relative asset paths, so it works from any folder on any static host. There is no server code and no environment configuration.
 
-It deploys to Cloudflare (Workers static assets, free plan) from Git: every push to `master` runs the tests, builds and deploys. Setup, the generated caching and security headers, and caveats are in `docs/DEPLOY.md`.
+It deploys to Cloudflare (Workers static assets, free plan) from Git, at `https://paragon-planner.asweh.com/`: every push to `master` runs the tests, builds and deploys. The first view is prerendered at build time for crawlers and a faster first paint, then hydrated. Setup, the generated headers, search metadata and Google Search Console steps are in `docs/DEPLOY.md`.
 
 ## Verification
 

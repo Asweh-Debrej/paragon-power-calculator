@@ -20,6 +20,7 @@ const SIZES = {
   upgrade: 80,
   totem: 64,
   cash: 64,
+  emblem: 192,
 };
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -128,6 +129,8 @@ async function main() {
   }
   wanted.push({ key: 'totem', kind: 'totem', label: 'Paragon Power Totem', candidates: [] });
   wanted.push({ key: 'cash', kind: 'cash', label: 'Cash', candidates: [] });
+  // The game's own Paragon icon, source of the favicon and app icons (scripts/assets/site-icons.mjs).
+  wanted.push({ key: 'emblem', kind: 'emblem', label: 'Paragon', candidates: [] });
 
   const probe = await imageInfo([
     ...new Set(wanted.flatMap((w) => [overrides[w.key]?.file, ...w.candidates].filter(Boolean))),
@@ -175,6 +178,7 @@ async function main() {
     sha1: info[w.file].sha1,
     original: [info[w.file].width, info[w.file].height],
     mapping: overrides[w.key]?.why,
+    thumbnail: overrides[w.key]?.thumbnail === true,
   }));
   await mkdir(join(ROOT, 'data/cache/icons'), { recursive: true });
   await writeFile(join(ROOT, 'data/cache/icons/expected.json'), JSON.stringify(expected, null, 2));
@@ -225,6 +229,18 @@ async function main() {
       if (meta?.width === w.original[0] && meta?.height === w.original[1]) {
         buf = saved;
         match = 'name+size';
+      } else if (
+        w.thumbnail &&
+        meta?.width &&
+        meta.height &&
+        Math.abs(meta.width / meta.height - w.original[0] / w.original[1]) < 0.01 &&
+        Math.min(meta.width, meta.height) >= SIZES[w.kind]
+      ) {
+        // Opt-in per icon (`"thumbnail": true` in icon-overrides.json): a page may show only a
+        // thumbnail of the original. Same name and shape, and at least the vendored size, is as good
+        // as the original for that icon's use; recorded as its own match type.
+        buf = saved;
+        match = 'name+thumbnail';
       }
     }
     if (!buf) {
@@ -237,11 +253,13 @@ async function main() {
     const rel =
       kind === 'totem' || kind === 'cash'
         ? `${kind}.webp`
-        : kind === 'upgrade'
-          ? `${family}/${tier}.webp`
-          : kind === 'portrait'
-            ? `${family}/portrait-${tier}.webp`
-            : `${family}/${kind}.webp`;
+        : kind === 'emblem'
+          ? 'site/emblem.webp'
+          : kind === 'upgrade'
+            ? `${family}/${tier}.webp`
+            : kind === 'portrait'
+              ? `${family}/portrait-${tier}.webp`
+              : `${family}/${kind}.webp`;
     const out = join(ROOT, 'src/assets/icons', rel);
     await mkdir(dirname(out), { recursive: true });
     const size = SIZES[w.kind];
@@ -307,7 +325,7 @@ async function main() {
         `<section><h2>${f.tower}</h2><div class="row">${cell(`paragon:${f.id}`)}${cell(`paragon-portrait:${f.id}`)}${cell(`base:${f.id}`)}</div>${[0, 1, 2].map((l) => ['upgrade', 'portrait'].map((k) => `<div class="row">${[1, 2, 3, 4, 5].map((t) => cell(`${k}:${f.id}:${l}-${t}`)).join('')}</div>`).join('')).join('')}</section>`,
     )
     .join('');
-  const sheet = `<!doctype html><meta charset="utf-8"><title>Asset contact sheet</title><style>body{font:13px system-ui;margin:16px;background:#f8f7f3}.row{display:flex;gap:6px;margin-bottom:4px}figure{margin:0;width:96px;text-align:center}img{width:48px;height:48px;object-fit:contain}figcaption{font-size:10px}.missing{color:#a32727}</style><h1>Icons fetched ${FETCHED}</h1><div class="row">${cell('totem')}${cell('cash')}</div>${rows}`;
+  const sheet = `<!doctype html><meta charset="utf-8"><title>Asset contact sheet</title><style>body{font:13px system-ui;margin:16px;background:#f8f7f3}.row{display:flex;gap:6px;margin-bottom:4px}figure{margin:0;width:96px;text-align:center}img{width:48px;height:48px;object-fit:contain}figcaption{font-size:10px}.missing{color:#a32727}</style><h1>Icons fetched ${FETCHED}</h1><div class="row">${cell('totem')}${cell('cash')}${cell('emblem')}</div>${rows}`;
   await writeFile(join(ROOT, 'docs/verification/asset-contact-sheet.html'), sheet);
   const total = Object.values(items).reduce((s, i) => s + i.bytes, 0);
   console.log(`Wrote ${manifest.count} of ${expected.length} icons (${(total / 1024).toFixed(0)} KiB).`);

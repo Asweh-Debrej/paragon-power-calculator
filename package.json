@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/deploy/headers.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr && node scripts/deploy/prerender.mjs && node scripts/deploy/headers.mjs",
     "build:cloudflare": "vitest run && pnpm build",
     "preview": "vite preview --port 4173 --strictPort",
     "lint": "eslint . --max-warnings=0",

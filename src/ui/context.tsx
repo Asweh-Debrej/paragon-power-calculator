@@ -10,7 +10,7 @@ import {
 import type { Profile } from '../data/profile';
 import type { Store } from '../app/store';
 import type { SolverClient } from '../app/solverClient';
-import type { ThemeController } from '../app/theme';
+import { PRERENDER_THEME, type ThemeController } from '../app/theme';
 
 interface AppServices {
   profile: Profile;
@@ -64,7 +64,7 @@ export function useSolverState() {
 
 export function useTheme() {
   const { theme } = useServices();
-  return useSyncExternalStore(theme.subscribe, theme.getState, theme.getState);
+  return useSyncExternalStore(theme.subscribe, theme.getState, () => PRERENDER_THEME);
 }
 
 export function useValidity(): Validity {

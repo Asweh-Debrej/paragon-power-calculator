@@ -15,6 +15,13 @@ export interface ThemeState {
   theme: Theme;
 }
 
+/**
+ * The theme the build-time prerender uses. Hydration starts from it (useSyncExternalStore's
+ * server snapshot) and React then moves to the visitor's actual theme, so the theme-dependent
+ * controls never mismatch the prerendered markup.
+ */
+export const PRERENDER_THEME: ThemeState = { choice: 'system', theme: 'light' };
+
 interface MediaLike {
   matches: boolean;
   addEventListener(type: 'change', l: () => void): void;

@@ -26,6 +26,8 @@ export interface SolverClientOptions {
   debounceMs?: number;
   timeoutMs?: number;
   delayMs?: number;
+  /** A result already known for a key (the prerendered first view); requesting that key reuses it. */
+  initial?: { key: string; result: SolveResult };
 }
 
 /**
@@ -42,9 +44,11 @@ export function createSolverClient(opts: SolverClientOptions) {
   let currentId = 0;
   let debounce: ReturnType<typeof setTimeout> | null = null;
   let timeout: ReturnType<typeof setTimeout> | null = null;
-  let state: SolverState = { status: 'idle' };
-  let lastDone: Done | null = null;
-  let lastKey: string | null = null;
+  let lastDone: Done | null = opts.initial
+    ? { status: 'done', key: opts.initial.key, result: opts.initial.result, ms: 0 }
+    : null;
+  let state: SolverState = lastDone ?? { status: 'idle' };
+  let lastKey: string | null = opts.initial?.key ?? null;
   const listeners = new Set<() => void>();
 
   const set = (s: SolverState) => {

@@ -36,6 +36,9 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
   const toast = lastLabel && labelSeq !== hiddenSeq ? lastLabel : null;
   const [announce, setAnnounce] = useState('');
 
+  // The pre-paint script hides the prerendered default for a returning visitor; their setup is now on screen.
+  useEffect(() => document.documentElement.removeAttribute('data-restoring'), []);
+
   // Search whenever the snapshot changes; invalid drafts clear results instead of showing stale ones.
   useEffect(() => {
     solver.request(key, blocked ? null : derived.request);

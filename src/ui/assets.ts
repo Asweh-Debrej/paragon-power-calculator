@@ -4,7 +4,8 @@ import { mainLane } from '../domain/paths';
 
 // Only files that exist are bundled; missing icons fall back to text in <GameIcon>.
 // no-inline: below Vite's 4 KiB limit half the icons would otherwise be base64 in the main chunk.
-const urls = import.meta.glob('../assets/icons/**/*.webp', {
+// site/ holds the source of the favicon and app icons, which the app itself never shows.
+const urls = import.meta.glob(['../assets/icons/**/*.webp', '!../assets/icons/site/**'], {
   eager: true,
   query: '?no-inline',
   import: 'default',

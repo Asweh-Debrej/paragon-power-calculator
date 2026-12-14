@@ -6,6 +6,10 @@
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "paragon-planner",
   "compatibility_date": "2026-12-14",
+  // The site is served only on its custom domain, the canonical URL. Turning the workers.dev
+  // route off keeps search engines from indexing a duplicate; preview URLs are noindex (_headers).
+  "routes": [{ "pattern": "paragon-planner.asweh.com", "custom_domain": true }],
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     // Unknown paths get a plain 404. The app has a single URL, and serving index.html at a nested

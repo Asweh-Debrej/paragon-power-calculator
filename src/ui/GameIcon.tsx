@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 /**
  * Authentic game artwork with an accessible text fallback when the file is missing or fails to load.
@@ -17,6 +17,12 @@ export function GameIcon({
   fallback: ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
+  const img = useRef<HTMLImageElement>(null);
+  // A prerendered image can fail before hydration attaches onError; catch that on mount.
+  useEffect(() => {
+    const el = img.current;
+    if (el?.complete && el.naturalWidth === 0) setFailed(true);
+  }, [src]);
   if (!src || failed) {
     return (
       <span
@@ -32,6 +38,7 @@ export function GameIcon({
   }
   return (
     <img
+      ref={img}
       className="gicon"
       src={src}
       alt={alt}

@@ -1,6 +1,10 @@
 @import './tokens.css';
 
 /* ---------- Base ---------- */
+/* A returning visitor's saved setup replaces the prerendered default; keep that default unseen. */
+html[data-restoring] #root {
+  visibility: hidden;
+}
 *,
 *::before,
 *::after {

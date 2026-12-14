@@ -3,8 +3,8 @@
   "copyright": "Game artwork (c) Ninja Kiwi. Unofficial fan tool; not endorsed by Ninja Kiwi.",
   "fetched": "2026-12-14",
   "matching": "sha1 is the wiki original. match \"sha1\": the vendored file was made from those exact bytes. match \"name+size\": from the WebP copy the wiki CDN serves browsers, saved under the CDN file name and with the original pixel size.",
-  "count": 238,
-  "expected": 464,
+  "count": 239,
+  "expected": 465,
   "items": {
     "paragon:DartMonkey": {
       "file": "DartMonkey/paragon.webp",
@@ -3119,6 +3119,20 @@
       ],
       "bytes": 2548,
       "mapping": "BTD6 cash icon, shown on the wiki's Money article"
+    },
+    "emblem": {
+      "file": "site/emblem.webp",
+      "label": "Paragon",
+      "source": "https://bloons.fandom.com/wiki/File:ParagonIcon.png",
+      "sourceFile": "ParagonIcon.png",
+      "sha1": "cde5009e0934243c0f9ca00ad90503a8a76c3c3e",
+      "match": "name+thumbnail",
+      "original": [
+        454,
+        453
+      ],
+      "bytes": 15016,
+      "mapping": "The game's Paragon icon, for the favicon and app icons. The Paragon page shows a 315px thumbnail, enough for icons up to 192px"
     }
   }
 }

@@ -66,6 +66,11 @@
       "why": "Guided Magic: wiki file name has a typo"
     },
     "totem": { "file": "ParagonPowerTotem.png", "why": "Geraldo shop item" },
-    "cash": { "file": "Money icon.png", "why": "BTD6 cash icon, shown on the wiki's Money article" }
+    "cash": { "file": "Money icon.png", "why": "BTD6 cash icon, shown on the wiki's Money article" },
+    "emblem": {
+      "file": "ParagonIcon.png",
+      "why": "The game's Paragon icon, for the favicon and app icons. The Paragon page shows a 315px thumbnail, enough for icons up to 192px",
+      "thumbnail": true
+    }
   }
 }

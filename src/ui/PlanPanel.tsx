@@ -42,19 +42,22 @@ export function primaryRoute(o: Routes, plan: PlanPrefs): Route {
   return plan.preference === 'easy' ? o.easy : o.cheapest;
 }
 
-const towersText = (n: number) => `${n} new tower${n === 1 ? '' : 's'}`;
+const towersText = (n: number) => (n === 0 ? 'No new towers' : `${n} new tower${n === 1 ? '' : 's'}`);
 
-/** Easy and Cheapest as cards that show what each choice costs, so the trade-off is visible before choosing. */
-function Prefs({ outcome, dim }: { outcome: Routes | null; dim: boolean }) {
+/**
+ * Easy against Cheapest, each with what it costs, so the trade-off is visible before choosing.
+ * When both are the same route there is nothing to choose, so nothing is shown.
+ */
+function RouteChoice({ outcome, stale }: { outcome: Routes; stale: boolean }) {
   const { store } = useServices();
   const { workspace } = useStoreState();
   const plan = familyState(workspace).plan;
   const set = (patch: Partial<PlanPrefs>) => store.dispatch({ type: 'setPlan', patch });
-  const same = outcome && outcome.easy.key === outcome.cheapest.key;
-  const save = outcome ? outcome.easy.cashHi - outcome.cheapest.cashHi : 0;
-  const capped = plan.towerCap !== null && outcome ? primaryRoute(outcome, plan) : null;
+  const capped = plan.towerCap !== null ? primaryRoute(outcome, plan) : null;
+  if (outcome.easy.key === outcome.cheapest.key && !capped) return null;
+  const save = outcome.easy.cashHi - outcome.cheapest.cashHi;
   return (
-    <div className="prefs" role="group" aria-label="Route preference" data-dim={dim || undefined}>
+    <div className="prefs" role="group" aria-label="Route preference" data-dim={stale || undefined}>
       <button
         type="button"
         className="pref"
@@ -63,9 +66,7 @@ function Prefs({ outcome, dim }: { outcome: Routes | null; dim: boolean }) {
       >
         <span className="pref__title">Easy</span>
         <span className="pref__meta num">
-          {outcome
-            ? `${towersText(outcome.easy.newTowers)} · ${formatCash(outcome.easy.cashHi)}`
-            : 'Fewest new towers'}
+          {towersText(outcome.easy.newTowers)} · {formatCash(outcome.easy.cashHi)}
         </span>
       </button>
       <button
@@ -76,20 +77,27 @@ function Prefs({ outcome, dim }: { outcome: Routes | null; dim: boolean }) {
       >
         <span className="pref__title">
           Cheapest
-          {outcome && !same && save > 0 && <span className="pref__save num">−{formatShort(save)}</span>}
+          {save > 0 && <span className="pref__save num">−{formatShort(save)}</span>}
         </span>
         <span className="pref__meta num">
-          {!outcome
-            ? 'Least cash'
-            : same
-              ? 'Same route as Easy'
-              : `${towersText(outcome.cheapest.newTowers)} · ${formatCash(outcome.cheapest.cashHi)}`}
+          {towersText(outcome.cheapest.newTowers)} · {formatCash(outcome.cheapest.cashHi)}
         </span>
       </button>
-      {plan.towerCap !== null && (
-        <div className="pref pref--static" data-selected="true">
+      {capped && (
+        <div className="pref pref--static">
           <span className="pref__title">At most {plan.towerCap} new</span>
-          <span className="pref__meta num">{capped ? formatCash(capped.cashHi) : 'From the comparison'}</span>
+          <span className="pref__meta num">
+            {towersText(capped.newTowers)} · {formatCash(capped.cashHi)}
+          </span>
+          <Btn
+            variant="quiet"
+            size="sm"
+            iconOnly
+            icon="close"
+            className="pref__clear"
+            aria-label={`Back to ${plan.preference === 'easy' ? 'Easy' : 'Cheapest'}`}
+            onClick={() => set({ towerCap: null })}
+          />
         </div>
       )}
     </div>
@@ -102,22 +110,13 @@ const SUGGESTION_TITLE: Record<Suggestion['kind'], string> = {
   'cash-max': 'Most from cash',
 };
 
-function Explore({
-  rows,
-  analysis,
-}: {
-  rows: Extract<SolveOutcome, { kind: 'explore' }>['rows'];
-  analysis: SetupAnalysis;
-}) {
+function Explore({ rows }: { rows: Extract<SolveOutcome, { kind: 'explore' }>['rows'] }) {
   const { store } = useServices();
   const picks = useMemo(() => suggestions(rows), [rows]);
   const target = (degree: number) => store.dispatch({ type: 'setPlan', patch: { target: degree } });
   return (
     <div className="result__body">
-      <p className="explore__lead">
-        <strong>Where to start.</strong> Pick a degree to see the full recipe, or enter your cash.
-        {analysis.missing.length > 0 && ' Costs include the missing T5s.'}
-      </p>
+      <h3 className="block__title">Where to start</h3>
       {picks.length > 0 ? (
         <div className="suggest">
           {picks.map((s) => (
@@ -125,7 +124,6 @@ function Explore({
               key={s.kind}
               type="button"
               className="suggest__card"
-              data-kind={s.kind}
               aria-label={`Plan Degree ${s.degree}: ${formatCash(s.easy.cashHi)}, ${towersText(s.easy.newTowers)}`}
               onClick={() => target(s.degree)}
             >
@@ -150,16 +148,19 @@ function Explore({
           ))}
         </div>
       ) : (
-        <p className="callout">No degree is reachable with these limits.</p>
+        <p className="callout callout--caution">
+          <Glyph name="alert" />
+          <span>No degree is reachable with these limits.</span>
+        </p>
       )}
       <details className="disclosure">
         <summary>All degrees</summary>
         <table className="table table--degrees">
-          <caption className="sr-only">Cash needed now for each degree</caption>
+          <caption className="sr-only">Cash needed for each degree</caption>
           <thead>
             <tr>
               <th scope="col">Degree</th>
-              <th scope="col">Easiest</th>
+              <th scope="col">Easy</th>
               <th scope="col">Cheapest</th>
               <th scope="col">
                 <span className="sr-only">Set target</span>
@@ -196,11 +197,12 @@ function Explore({
                 )}
                 <td>
                   <Btn
+                    variant="quiet"
                     size="sm"
                     aria-label={`Set target to Degree ${row.degree}`}
                     onClick={() => target(row.degree)}
                   >
-                    Target
+                    Plan
                   </Btn>
                 </td>
               </tr>
@@ -242,19 +244,18 @@ function Outcome({
           target={plan.target}
           stale={stale}
           request={request}
+          choices={<RouteChoice outcome={o} stale={stale} />}
         />
       );
     }
     case 'nothing-affordable':
       return (
-        <div className="result__body stack">
-          <p className="callout">
+        <div className="result__body">
+          <p className="callout callout--caution">
             <Glyph name="wallet" />
             <span>
-              Buying the Paragon needs <strong>{formatCash(o.needed)}</strong>
-              {analysis.missing.length > 0 && ' including the missing T5s'}. You have{' '}
-              {formatCash(budget ?? 0)}, so you are <strong>{formatCash(o.needed - (budget ?? 0))}</strong>{' '}
-              short.
+              Buying the Paragon takes <strong>{formatCash(o.needed)}</strong>. You’re{' '}
+              <strong>{formatCash(o.needed - (budget ?? 0))}</strong> short.
             </span>
           </p>
         </div>
@@ -263,17 +264,17 @@ function Outcome({
       const r = o.reason;
       const why =
         r.kind === 'cash'
-          ? `Degree ${o.target} needs ${formatCash(r.needed)}. You are ${formatCash(r.short)} short.`
+          ? `Degree ${o.target} needs ${formatCash(r.needed)}. You’re ${formatCash(r.short)} short.`
           : r.kind === 'pops'
             ? `Degree ${o.target} needs ${formatNumber(r.needed)} more pops, even with the cash slider maxed${workspace.game.extraT5Allowance ? ' and extra T5s' : ''}.`
             : r.kind === 'towers'
               ? `Degree ${o.target} needs at least ${r.needed} new towers within this budget.`
               : r.kind === 'banned'
-                ? 'A required T5 is banned, so this Paragon cannot be created.'
-                : 'No legal way to create this Paragon with the current setup.';
+                ? 'A required T5 is banned, so this Paragon can’t be built.'
+                : 'This Paragon can’t be built from the current setup.';
       return (
-        <div className="result__body stack">
-          <div className="callout">
+        <div className="result__body">
+          <div className="callout callout--caution">
             <Glyph name="alert" />
             <div className="stack stack--tight">
               <span>{why}</span>
@@ -329,7 +330,7 @@ function Outcome({
       );
     }
     case 'explore':
-      return <Explore rows={o.rows} analysis={analysis} />;
+      return <Explore rows={o.rows} />;
   }
 }
 
@@ -345,7 +346,10 @@ function Limits({ analysis }: { analysis: SetupAnalysis }) {
   const active = (plan.maxNewTowers !== null ? 1 : 0) + (plan.extraPops ? 1 : 0) + (plan.bans.length ? 1 : 0);
   return (
     <details className="disclosure">
-      <summary>Limits{active > 0 && <span className="disclosure__count num">{active}</span>}</summary>
+      <summary>
+        Limits
+        {active > 0 && <span className="disclosure__count num">{active}</span>}
+      </summary>
       <div className="stack">
         <div className="grid-2">
           <NumberField
@@ -357,10 +361,10 @@ function Limits({ analysis }: { analysis: SetupAnalysis }) {
             format={String}
             inputMode="numeric"
             placeholder="No limit"
-            hint="Placement space is never checked"
+            hint="Map space isn’t checked"
           />
           <NumberField
-            label="Extra pops you will earn first"
+            label="Pops you’ll earn before buying"
             name="extraPops"
             value={plan.extraPops || null}
             onCommit={(v) => set({ extraPops: v ?? 0 }, 'extraPops')}
@@ -368,18 +372,17 @@ function Limits({ analysis }: { analysis: SetupAnalysis }) {
             format={formatNumber}
             placeholder="0"
             unit="pops"
-            hint="Only if you will wait before buying"
           />
         </div>
         <fieldset className="bans">
-          <legend className="field__label">Banned upgrades (events)</legend>
+          <legend className="field__label">Banned upgrades</legend>
           <div className="lanes lanes--bans">
             {([0, 1, 2] as Lane[]).map((lane) => (
               <div key={lane} className="lanes__lane">
                 <span className="lanes__label" aria-hidden="true">
                   {LANE_NAMES[lane]}
                 </span>
-                {[1, 2, 3, 4, 5].map((tier) => {
+                {[1, 2, 3, 4].map((tier) => {
                   const k = `${lane}-${tier}`;
                   const banned = plan.bans.includes(k);
                   const u = f.upgrades[lane]![tier - 1]!;
@@ -409,22 +412,11 @@ function Limits({ analysis }: { analysis: SetupAnalysis }) {
               </div>
             ))}
           </div>
-          <span className="field__hint">Tap to ban. Plans never buy a banned upgrade.</span>
+          <span className="field__hint">Tap to ban or allow.</span>
         </fieldset>
       </div>
     </details>
   );
-}
-
-function assumptions(plan: PlanPrefs, analysis: SetupAnalysis, coop: boolean): string[] {
-  return [
-    plan.extraPops ? `${formatShort(plan.extraPops)} extra pops allowed` : 'No extra pops',
-    plan.maxNewTowers === null ? 'Any number of new towers' : `At most ${plan.maxNewTowers} new towers`,
-    plan.bans.length ? `${plan.bans.length} banned upgrade${plan.bans.length > 1 ? 's' : ''}` : null,
-    coop ? 'Pooled co-op cash' : null,
-    analysis.extraT5 > 0 || analysis.estimateNotes.length ? 'Some values are estimates' : null,
-    'Placement space not checked',
-  ].filter((x): x is string => !!x);
 }
 
 export function PlanPanel({
@@ -453,7 +445,6 @@ export function PlanPanel({
 
   const view = viewFor(solverState, currentKey);
   const shown = view.kind === 'done' ? view.done : view.kind === 'pending' ? view.previous : null;
-  const routes = shown?.result.outcome.kind === 'routes' ? shown.result.outcome : null;
   return (
     <section className="panel plan" id="plan" aria-labelledby="plan-title">
       <header className="panel__head">
@@ -463,14 +454,13 @@ export function PlanPanel({
       </header>
       <div className="grid-2 plan__inputs">
         <NumberField
-          label="Cash available now"
+          label="Your cash"
           name="budget"
           value={g.budget}
           onCommit={(v) => store.dispatch({ type: 'setGame', patch: { budget: v } }, { coalesce: 'budget' })}
           parse={parseCash}
           format={formatCash}
-          placeholder="Not set"
-          hint="Shared by every Paragon in this game"
+          placeholder="e.g. 500k"
         />
         <NumberField
           label="Target degree"
@@ -482,16 +472,7 @@ export function PlanPanel({
           inputMode="numeric"
           placeholder={g.budget !== null ? 'Best you can afford' : 'Not set'}
           stepper={{ min: 1, max: 100, start: () => Math.min(100, nowDegree + 1) }}
-          hint={plan.target === null ? 'Optional: blank plans to your cash' : 'Plans always keep this degree'}
         />
-      </div>
-      <Prefs outcome={routes} dim={view.kind !== 'done'} />
-      <div className="assumptions">
-        {assumptions(plan, analysis, g.coop).map((a) => (
-          <span key={a} className="assumption">
-            {a}
-          </span>
-        ))}
       </div>
       <Limits analysis={analysis} />
 
@@ -499,7 +480,7 @@ export function PlanPanel({
         <div className="result__status">
           {firstInvalid ? (
             <span className="chip chip--error">
-              <Glyph name="alert" /> Fix {firstInvalid} to see a plan
+              <Glyph name="alert" /> {firstInvalid} needs fixing
             </span>
           ) : blocking ? (
             <span className="chip chip--error">
@@ -516,12 +497,9 @@ export function PlanPanel({
             </>
           ) : view.kind === 'done' && view.done.result.status === 'best-found' ? (
             <span className="chip chip--warn" title={view.done.result.notes.join(' ')}>
-              Best found: {view.done.result.notes[0] ?? 'search limited'}
+              <Glyph name="alert" /> Best found: {view.done.result.notes[0] ?? 'search limited'}
             </span>
           ) : null}
-          {analysis.missing.length > 0 && !firstInvalid && (
-            <span className="chip chip--warn">Includes the missing T5s</span>
-          )}
         </div>
         {firstInvalid || blocking ? null : shown ? (
           <Outcome analysis={analysis} done={shown} stale={view.kind !== 'done'} request={request} />

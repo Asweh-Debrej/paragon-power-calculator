@@ -74,7 +74,7 @@ for (const s of theme ? [theme] : ['light', 'dark']) {
       900,
       '/?scenario=no-afford',
       async (p) => {
-        const b = p.getByRole('textbox', { name: 'Cash available now' });
+        const b = p.getByRole('textbox', { name: 'Your cash' });
         await b.fill('300k');
         await b.press('Tab');
         await target(p, '40');
@@ -91,7 +91,7 @@ for (const s of theme ? [theme] : ['light', 'dark']) {
       async (p) => {
         await target(p, '20');
         await p.waitForTimeout(1200);
-        const b = p.getByRole('textbox', { name: 'Cash available now' });
+        const b = p.getByRole('textbox', { name: 'Your cash' });
         await b.fill('12x');
         await p.waitForTimeout(1100);
         await p.keyboard.press('Shift+Tab');

@@ -101,7 +101,7 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
             </div>
           )}
           {saveFailed && (
-            <div className="notice" role="status">
+            <div className="notice notice--caution" role="status">
               <Glyph name="alert" />
               <span>Saving failed (storage full or blocked). Your changes stay in this tab only.</span>
             </div>
@@ -191,7 +191,7 @@ function Footer() {
   const { profile } = useServices();
   return (
     <footer className="footer">
-      <p className="footer__brand">Paragon Planner v1.1</p>
+      <p className="footer__brand">Paragon Planner v1.2</p>
       <p>
         Rules and prices: {profile.label} (
         <a
@@ -201,8 +201,8 @@ function Footer() {
         >
           game data {profile.source.commit.slice(0, 7)}
         </a>
-        ), checked {profile.checked}. Degrees use v57 power rules. Ranges and "Estimate" mark mechanics not
-        yet verified in game.
+        ), checked {profile.checked}. Degrees use v57 power rules. A range marks mechanics not yet verified in
+        game.
       </p>
       <p>
         Unofficial fan tool, not affiliated with or endorsed by Ninja Kiwi. Bloons TD 6 artwork and names ©

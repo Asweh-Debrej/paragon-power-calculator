@@ -4,8 +4,10 @@ import { Btn } from './Btn';
 import { useValidity } from './context';
 
 /**
- * Quantity control: tactile minus/plus around a direct-entry well. Valid text applies as typed;
- * an invalid draft stays local and, when `track` is on, blocks the plan until fixed.
+ * Quantity control with direct entry. `md` is the tactile form (raised minus/plus around a well) for
+ * a primary count; `sm` is one recessed well with quiet minus/plus, for rows in a list, so a long
+ * list does not turn into a wall of raised buttons. Valid text applies as typed; an invalid draft
+ * stays local and, when `track` is on, blocks the plan until fixed.
  */
 export function Stepper({
   value,
@@ -47,6 +49,7 @@ export function Stepper({
     >
       <Btn
         iconOnly
+        variant={size === 'sm' ? 'quiet' : 'secondary'}
         size={size === 'sm' ? 'sm' : 'md'}
         icon="minus"
         aria-label={`Decrease ${what}`}
@@ -81,6 +84,7 @@ export function Stepper({
       />
       <Btn
         iconOnly
+        variant={size === 'sm' ? 'quiet' : 'secondary'}
         size={size === 'sm' ? 'sm' : 'md'}
         icon="plus"
         aria-label={`Increase ${what}`}

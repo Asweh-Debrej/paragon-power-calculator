@@ -30,6 +30,39 @@ const paths = {
 
 export type GlyphName = keyof typeof paths;
 
+/**
+ * The app's mark: a degree badge with three rising chevrons, one per upgrade path that a Paragon
+ * merges, climbing like its degrees. Colours come from --brand and --brand-ink. Decorative.
+ * public/favicon.svg draws the same shape; keep the two in step.
+ */
+export function BrandMark({ size = 32 }: { size?: number }) {
+  return (
+    <svg
+      className="brand-mark"
+      viewBox="0 0 32 32"
+      width={size}
+      height={size}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        className="brand-mark__badge"
+        d="M16 2.5 27.7 9.25v13.5L16 29.5 4.3 22.75V9.25z"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path
+        className="brand-mark__chevrons"
+        d="M10.5 13 16 8.6l5.5 4.4M10.5 18 16 13.6l5.5 4.4M10.5 23 16 18.6l5.5 4.4"
+        fill="none"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Glyph({ name, size }: { name: GlyphName; size?: number }) {
   return (
     <svg

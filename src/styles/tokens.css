@@ -1,85 +1,88 @@
 /*
- * v1.1 design tokens. Two approved themes on <html data-theme>:
+ * Design tokens. Two approved themes on <html data-theme>:
  *   light = Playful Workshop (sky surfaces, deep blue ink, sunny accent)
  *   dark  = Game Companion (slate layers, warm gold actions, soft teal support)
  * Contrast of every text and component pair is checked per theme by tests/unit/contrast.test.ts.
  * Hex values only for colours the test reads; translucent shades use rgb().
+ *
+ * Elevation has three levels, and each means one thing:
+ *   grounded  panels and content: tone plus a hairline, never a drop shadow
+ *   pressable buttons and tiles: a face over a darker base (the lower edge is the cue). The base is
+ *             the same material one step darker, never an accent: owned, selected and bought
+ *             states are signalled by small cues (a badge, colour in the art), not by the base.
+ *   floating  popovers, the toast and the mobile bar: the only layers with a shadow
  */
 :root,
 [data-theme='light'] {
   color-scheme: light;
   --canvas: #edf3f8;
-  --canvas-glow: #ffffff;
-  --surface: #f8fbfe;
+  --surface: #f9fbfd;
   --surface-raised: #ffffff;
-  --surface-tint: #d3e4f2;
-  --surface-edge: #c3d6e7;
+  --surface-tint: #dfeaf4;
+  --surface-edge: #d3e0eb;
+  --divider: #e6edf4;
+  --hero: #e5eff8;
+  --inset: #e7eff6;
+  --tile-base: #bfcfde;
   --field: #e1ebf4;
   --field-focus: #ffffff;
   --field-edge: #5f7d97;
   --field-shade: rgb(32 60 85 / 0.12);
   --text: #203c55;
   --muted: #496477;
-  --decor-muted: #61788a;
   --action: #286ca9;
   --action-ink: #ffffff;
   --action-base: #174c7c;
   --secondary: #d3e4f2;
   --secondary-ink: #203c55;
-  --secondary-base: #7393b0;
+  --secondary-base: #8aa6bf;
   --disabled: #e4ebf1;
   --disabled-ink: #4d6377;
   --disabled-base: #c6d3de;
   --accent: #f3c468;
   --accent-ink: #203c55;
   --accent-base: #c9933a;
+  --brand: #f3c468;
+  --brand-ink: #203c55;
+  --progress: #286ca9;
   --focus: #185e99;
-  --rule: #bdcedd;
   --success: #21613b;
   --success-subtle: #ddf0e3;
-  --warning: #805200;
-  --warning-subtle: #fbefd3;
+  --warning: #a35a00;
+  --warning-subtle: #fcf0db;
   --error: #a32727;
   --error-subtle: #fbe3e1;
+  --danger-base: #e2b1ac;
   --info: #1d5a8f;
   --info-subtle: #dcebf7;
   --pip-on: #24844d;
   --pip-off: #c3d3e2;
-  --badge-from: #2f74b2;
-  --badge-to: #1f5b93;
-  --badge-ink: #ffffff;
-  --badge-rim: #f3c468;
-  --shadow-panel:
-    0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(32 60 85 / 0.06),
-    0 10px 28px -12px rgb(32 60 85 / 0.22);
-  --shadow-raised: 0 1px 2px rgb(32 60 85 / 0.1), 0 6px 16px -8px rgb(32 60 85 / 0.24);
-  --shadow-pop: 0 18px 48px -12px rgb(20 44 66 / 0.35), 0 2px 6px rgb(20 44 66 / 0.12);
+  --shadow-pop: 0 12px 32px -12px rgb(20 44 66 / 0.28), 0 1px 3px rgb(20 44 66 / 0.1);
   --face-highlight: rgb(255 255 255 / 0.32);
   --hover-lift: 1.05;
   --sunburst: rgb(243 196 104 / 0.55);
   --toast-bg: #203c55;
   --toast-ink: #ffffff;
-  --hero-from: #d6e8f7;
-  --hero-to: #f8fbfe;
-  --canvas-dots: rgb(32 60 85 / 0.07);
   --scrim: rgb(20 40 60 / 0.28);
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
   --canvas: #202c38;
-  --canvas-glow: #2e4052;
   --surface: #293846;
   --surface-raised: #354656;
-  --surface-tint: #33475a;
-  --surface-edge: #415569;
+  --surface-tint: #3a4e62;
+  --surface-edge: #394d60;
+  --divider: #2b3a49;
+  --hero: #314356;
+  --inset: #2f3f4f;
+  --tile-base: #1d2935;
   --field: #192630;
   --field-focus: #14202a;
   --field-edge: #6f8799;
   --field-shade: rgb(0 0 0 / 0.35);
   --text: #f1ebe1;
   --muted: #b0c2d0;
-  --decor-muted: #a8bbcb;
   --action: #f4c478;
   --action-ink: #293139;
   --action-base: #b9873d;
@@ -92,34 +95,27 @@
   --accent: #85b9ae;
   --accent-ink: #182630;
   --accent-base: #4f8378;
+  --brand: #f4c478;
+  --brand-ink: #293139;
+  --progress: #85b9ae;
   --focus: #f4c478;
-  --rule: #435869;
   --success: #a1d9b1;
   --success-subtle: #243f35;
-  --warning: #f4c478;
-  --warning-subtle: #45391f;
+  --warning: #f5a86a;
+  --warning-subtle: #423b35;
   --error: #ffb4b0;
   --error-subtle: #4a2a2d;
+  --danger-base: #2c1719;
   --info: #a9d2f2;
   --info-subtle: #26405a;
   --pip-on: #7fd69b;
   --pip-off: #3f5366;
-  --badge-from: #f7d394;
-  --badge-to: #d79f4d;
-  --badge-ink: #2a2416;
-  --badge-rim: #85b9ae;
-  --shadow-panel:
-    0 1px 0 rgb(255 255 255 / 0.05) inset, 0 1px 2px rgb(0 0 0 / 0.25), 0 14px 32px -14px rgb(0 0 0 / 0.6);
-  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 18px -10px rgb(0 0 0 / 0.6);
-  --shadow-pop: 0 22px 54px -14px rgb(0 0 0 / 0.7), 0 2px 8px rgb(0 0 0 / 0.35);
+  --shadow-pop: 0 16px 40px -12px rgb(0 0 0 / 0.6), 0 1px 3px rgb(0 0 0 / 0.3);
   --face-highlight: rgb(255 255 255 / 0.16);
   --hover-lift: 1.08;
   --sunburst: rgb(244 196 120 / 0.35);
   --toast-bg: #f1ebe1;
   --toast-ink: #202c38;
-  --hero-from: #3b5064;
-  --hero-to: #2b3a49;
-  --canvas-dots: rgb(255 255 255 / 0.035);
   --scrim: rgb(0 0 0 / 0.45);
 }
 
@@ -134,6 +130,12 @@
   --text-key: 1.75rem;
   --text-result: 2.75rem;
   --line-base: 1.45;
+
+  /* Weights: body, labels, emphasis, strong figures. Nothing heavier. */
+  --weight-body: 450;
+  --weight-label: 600;
+  --weight-emphasis: 650;
+  --weight-strong: 700;
 
   --space-1: 4px;
   --space-2: 8px;

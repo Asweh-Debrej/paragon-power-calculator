@@ -17,11 +17,13 @@ test('@layout no horizontal overflow with a long recipe and an open editor', asy
   await ownAllT5s(page);
   await page.getByRole('button', { name: 'Add towers' }).click();
   await page.getByRole('button', { name: /^Add 1 tower/ }).click();
-  await fill(page, 'Cash available now', '3m');
-  await page
+  await fill(page, 'Your cash', '3m');
+  await settled(page);
+  // The cheapest route has the most lines; the choice only exists when it differs from Easy.
+  const cheapest = page
     .getByRole('group', { name: 'Route preference' })
-    .getByRole('button', { name: 'Cheapest' })
-    .click();
+    .getByRole('button', { name: 'Cheapest' });
+  if (await cheapest.isVisible()) await cheapest.click();
   await settled(page);
   await noOverflow(page);
   await page.getByRole('button', { name: 'Add towers' }).click();

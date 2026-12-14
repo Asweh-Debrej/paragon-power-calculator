@@ -1,12 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import type { FamilyData } from '../data/profile';
 import { formatCash, formatNumber, formatShort } from '../domain/money';
-import { clickTier, formatPath, LANE_NAMES, pathKey, t5Lane, type Lane, type Path } from '../domain/paths';
+import { clickTier, formatPath, pathKey, type Path } from '../domain/paths';
 import { towerCost, type PriceTable } from '../domain/prices';
 import {
   actionCost,
   compensateSlider,
-  recipeCost,
   type Compensation,
   type PlanAction,
   type Recipe,
@@ -14,7 +13,7 @@ import {
 import type { SetupAnalysis, TowerGroup } from '../domain/setup';
 import type { SolveOutcome, SolveRequest } from '../solver/search';
 import type { Route } from '../solver/routes';
-import { editRecipe, lineLimits, placementsOf, sameLines, sliderOf, type LineEdit } from '../app/draft';
+import { editRecipe, lineLimits, sameLines, sliderOf, type LineEdit } from '../app/draft';
 import { familyState } from '../app/schema';
 import { paragonIcon, totemIcon, towerIcon } from './assets';
 import { Btn } from './Btn';
@@ -45,18 +44,17 @@ function describe(
   const amount = cost.lo === cost.hi ? formatCash(cost.hi) : `${formatCash(cost.hi)}*`;
   switch (a.kind) {
     case 'buy': {
-      const lane = t5Lane(a.path);
       return {
         title: `${formatPath(a.path)} ${upgradeName(family, a.path)}`,
         parts: ['', formatPath(a.path), ` ${upgradeName(family, a.path)}`],
         kind:
           a.role === 'required'
-            ? `Required T5 (${LANE_NAMES[lane as Lane]})`
+            ? 'Required T5'
             : a.role === 'extraT5'
               ? 'Extra T5'
               : a.count > 1
-                ? `New towers, ${formatCash(cost.hi / a.count)} each`
-                : 'New tower',
+                ? `${formatCash(cost.hi / a.count)} each`
+                : '',
         icon: towerIcon(family.id, a.path),
         amount,
         path: a.path,
@@ -67,11 +65,7 @@ function describe(
         title: `Upgrade ${formatPath(a.from)} → ${formatPath(a.to)}`,
         parts: ['Upgrade ', `${formatPath(a.from)} → ${formatPath(a.to)}`, ''],
         kind:
-          a.role === 'required'
-            ? 'Required T5, from a tower you own'
-            : a.count > 1
-              ? `Towers you own, ${formatCash(cost.hi / a.count)} each`
-              : 'A tower you own',
+          a.role === 'required' ? 'Required T5' : a.count > 1 ? `${formatCash(cost.hi / a.count)} each` : '',
         icon: towerIcon(family.id, a.to),
         amount,
         path: a.to,
@@ -80,7 +74,7 @@ function describe(
       return {
         title: 'Paragon Power Totem',
         parts: ['Paragon Power Totem', '', ''],
-        kind: "Geraldo's shop",
+        kind: a.count > 1 ? `Geraldo’s shop, ${formatCash(cost.hi / a.count)} each` : 'Geraldo’s shop',
         icon: totemIcon(),
         amount,
       };
@@ -88,7 +82,7 @@ function describe(
       return {
         title: `Earn ${formatNumber(a.amount)} more pops`,
         parts: [`Earn ${formatNumber(a.amount)} more pops`, '', ''],
-        kind: 'Before buying',
+        kind: 'Before you buy',
         icon: null,
         amount: '',
       };
@@ -96,7 +90,7 @@ function describe(
       return {
         title: 'Cash slider',
         parts: ['Cash slider', '', ''],
-        kind: 'Set when buying the Paragon',
+        kind: '',
         icon: null,
         amount: formatCash(a.amount),
       };
@@ -216,7 +210,6 @@ function Ladder({ routes, chosen, onPick }: { routes: Route[]; chosen: Route; on
   return (
     <details className="disclosure">
       <summary>Compare routes ({routes.length})</summary>
-      <p className="field__hint">Same degree. Each extra tower you place saves cash over the slider.</p>
       <ul className="ladder" aria-label="Routes to the same degree: fewer new towers cost more cash">
         {shown.map((r) => {
           const save = easy.cashHi - r.cashHi;
@@ -233,11 +226,11 @@ function Ladder({ routes, chosen, onPick }: { routes: Route[]; chosen: Route; on
                 <span className="ladder__bar" aria-hidden="true">
                   <span style={{ width: `${(save / maxSave) * 100}%` }} />
                 </span>
-                {save > 0 ? `−${formatCash(save)}` : 'Fewest towers'}
+                {save > 0 ? `−${formatCash(save)}` : <span className="muted">Fewest towers</span>}
               </span>
               {current ? (
-                <span className="chip chip--info">
-                  <Glyph name="check" /> Shown
+                <span className="ladder__current">
+                  <Glyph name="check" /> Current
                 </span>
               ) : (
                 <Btn
@@ -253,13 +246,23 @@ function Ladder({ routes, chosen, onPick }: { routes: Route[]; chosen: Route; on
         })}
       </ul>
       {shown.length < routes.length && (
-        <p className="field__hint">
-          Showing {shown.length} of {routes.length}. Set "Max new towers" under Limits for any other count.
+        <p className="field__hint ladder__more">
+          Showing {shown.length} of {routes.length}. For another count, set Max new towers under Limits.
         </p>
       )}
     </details>
   );
 }
+
+/** Recipe phases, in the order a player does them. */
+type Phase = 'upgrade' | 'place' | 'paragon';
+const PHASES: { id: Phase; title: string }[] = [
+  { id: 'upgrade', title: 'Upgrade towers you own' },
+  { id: 'place', title: 'Place new towers' },
+  { id: 'paragon', title: 'Buy the Paragon' },
+];
+const phaseOf = (a: PlanAction): Phase =>
+  a.kind === 'upgrade' ? 'upgrade' : a.kind === 'buy' || a.kind === 'totems' ? 'place' : 'paragon';
 
 export function RouteView({
   analysis,
@@ -269,6 +272,7 @@ export function RouteView({
   target,
   stale,
   request,
+  choices,
 }: {
   analysis: SetupAnalysis;
   route: Route;
@@ -277,6 +281,8 @@ export function RouteView({
   target: number | null;
   stale: boolean;
   request: SolveRequest | null;
+  /** The route choice, shown under the headline while the plan is not being edited. */
+  choices?: ReactNode;
 }) {
   const { profile, store } = useServices();
   const { workspace } = useStoreState();
@@ -321,7 +327,6 @@ export function RouteView({
   const cash = comp ? comp.check.cost.total.hi : route.cashHi;
   const cashLo = comp ? comp.check.cost.total.lo : route.cashLo;
   const problems = comp ? problemsOf(comp, goal, budget) : [];
-  const cost = recipeCost(table, recipe);
   const left = budget === null ? null : budget - cash;
   const canEdit = !stale && request !== null;
   const edit = (e: LineEdit) => {
@@ -333,16 +338,17 @@ export function RouteView({
   };
   const places = recipe.actions.some((a) => a.kind === 'buy' || a.kind === 'upgrade' || a.kind === 'totems');
 
+  // Only say what the big number does not: why this degree, or that it misses or passes the target.
   const goalText =
     target !== null
-      ? degree >= target
-        ? degree > target
-          ? `Target ${target}, reaches Degree ${degree}`
-          : `Target ${target} reached`
-        : `Target ${target} not reached`
+      ? degree > target
+        ? `Above target ${target}`
+        : degree < target
+          ? `Target ${target} not reached`
+          : null
       : budget !== null
-        ? 'Highest within budget'
-        : '';
+        ? 'Best you can afford'
+        : null;
 
   const copy = async () => {
     const text = copyText(
@@ -371,8 +377,93 @@ export function RouteView({
   });
   const sliderBefore = sliderOf(route.recipe);
   const sliderNow = sliderOf(recipe);
-  const towerDelta = placementsOf(recipe) - placementsOf(route.recipe);
   const cashDelta = cash - route.cashHi;
+
+  const step = ({ a, i }: (typeof rows)[number]) => {
+    const d = describe(family, table, a);
+    const limits = a.kind === 'slider' ? null : lineLimits(a, setupTowers, workspace.game.totemStock);
+    const n = countOf(a);
+    const editable = canEdit && limits !== null;
+    const kind = a.kind === 'slider' ? (edited && sliderNow !== sliderBefore ? 'Adjusted' : '') : d.kind;
+    const pips = d.path && a.kind === 'buy';
+    return (
+      <li key={`${a.kind}${i}`} className="step" data-kind={a.kind}>
+        <span className="step__art">
+          {d.icon ? (
+            <GameIcon src={d.icon} alt="" size={40} fallback={family.tower} />
+          ) : (
+            <span className="step__glyph" aria-hidden="true">
+              <Glyph name={a.kind === 'slider' ? 'wallet' : 'spark'} />
+            </span>
+          )}
+        </span>
+        <div className="step__what">
+          <div className="step__title">
+            {!editable && n > 1 && <span className="step__times num">{n} × </span>}
+            {a.kind === 'upgrade' ? '' : d.parts[0]}
+            {d.parts[1] && <span className="nowrap num">{d.parts[1]}</span>}
+            {d.parts[2]}
+          </div>
+          {(pips || kind) && (
+            <div className="step__kind">
+              {pips && <Pips path={d.path!} />}
+              {kind}
+            </div>
+          )}
+        </div>
+        {editable && limits && (a.kind === 'buy' || a.kind === 'upgrade' || a.kind === 'totems') ? (
+          <div className="step__qty">
+            <Stepper
+              size="sm"
+              track={false}
+              value={n}
+              min={limits.min}
+              max={limits.max ?? 10_000}
+              label={d.title}
+              onChange={(count) => edit({ kind: 'count', index: i, count })}
+            />
+          </div>
+        ) : (
+          <span className="step__qty" />
+        )}
+        <span className="step__amount num">{d.amount}</span>
+        <span className="step__tools">
+          {editable && limits?.path && (
+            <Btn
+              variant="quiet"
+              size="sm"
+              iconOnly
+              icon="edit"
+              aria-label={`Change path of ${d.title}`}
+              aria-expanded={pathAt === i}
+              onClick={() => setPathAt(pathAt === i ? null : i)}
+            />
+          )}
+          {editable && limits?.removable && (
+            <Btn
+              variant="quiet"
+              size="sm"
+              iconOnly
+              icon="close"
+              aria-label={`Drop ${d.title} from the plan`}
+              onClick={() => edit({ kind: 'remove', index: i })}
+            />
+          )}
+        </span>
+        {pathAt === i && d.path && (
+          <PathEdit
+            key={pathKey(d.path)}
+            family={family}
+            table={table}
+            initial={d.path}
+            bans={bans}
+            onApply={(path) => edit({ kind: 'path', index: i, path })}
+            onCancel={() => setPathAt(null)}
+          />
+        )}
+      </li>
+    );
+  };
 
   return (
     <div className="result__body">
@@ -381,16 +472,18 @@ export function RouteView({
           <GameIcon src={paragonIcon(family.id)} alt="" size={58} fallback="" />
         </span>
         <div className="headline__main">
-          <div className="headline__eyebrow">
-            {edited && <span className="chip chip--info">Preview</span>} {goalText}
-          </div>
+          {(edited || goalText) && (
+            <div className="headline__eyebrow" data-miss={(target !== null && degree < target) || undefined}>
+              {edited && <span className="chip chip--info">Preview</span>} {goalText}
+            </div>
+          )}
           <div className="headline__degree">
             Degree {degree}
             {degreeHigh !== degree && <span className="headline__range">–{degreeHigh}</span>}
           </div>
         </div>
         <div className="headline__cash">
-          <div className="headline__eyebrow">Cash needed now</div>
+          <div className="headline__eyebrow">Cash needed</div>
           <div className="headline__cash-value num">{formatCash(cash)}</div>
           {left !== null && (
             <div className="headline__sub num" data-short={left < 0 || undefined}>
@@ -399,17 +492,8 @@ export function RouteView({
           )}
         </div>
       </div>
-      <p className="split num">
-        <span>
-          {formatCash(cost.towers.hi + cost.totems.hi)} <span className="muted">towers</span>
-        </span>
-        <span>
-          {formatCash(cost.slider)} <span className="muted">slider</span>
-        </span>
-        <span>
-          {formatCash(cost.paragon)} <span className="muted">Paragon</span>
-        </span>
-      </p>
+
+      {!edited && choices}
 
       {edited && (
         <div className={`draft${problems.length ? ' draft--bad' : ''}`} role="status">
@@ -419,18 +503,13 @@ export function RouteView({
               problems.map((p) => <p key={p}>{p}</p>)
             ) : (
               <p>
-                {degree > goal ? `Reaches Degree ${degree}, above ${goal}` : `Degree ${goal} kept`}
+                {degree > goal ? `Reaches Degree ${degree}` : `Degree ${goal} kept`}
                 {sliderNow !== sliderBefore &&
                   `, slider ${formatCash(sliderBefore)} → ${formatCash(sliderNow)}`}
                 .{' '}
                 {cashDelta === 0
-                  ? 'Same cash'
-                  : cashDelta > 0
-                    ? `${formatCash(cashDelta)} more`
-                    : `${formatCash(-cashDelta)} less`}
-                {towerDelta !== 0 &&
-                  `, ${Math.abs(towerDelta)} ${towerDelta > 0 ? 'more' : 'fewer'} new tower${Math.abs(towerDelta) === 1 ? '' : 's'}`}{' '}
-                than the recommendation.
+                  ? 'Same cost as the plan.'
+                  : `${formatCash(Math.abs(cashDelta))} ${cashDelta > 0 ? 'more' : 'less'} than the plan.`}
               </p>
             )}
             {comp?.check.problems.includes('target not reached') && (
@@ -456,116 +535,35 @@ export function RouteView({
       )}
 
       <ol className="recipe" aria-label="What to do">
-        {rows.length === 0 && (
-          <li className="step">
-            <span className="step__art" />
-            <div className="step__what">
-              <div className="step__title">Nothing to add</div>
-            </div>
-          </li>
-        )}
-        {rows.map(({ a, i }) => {
-          const d = describe(family, table, a);
-          const limits = a.kind === 'slider' ? null : lineLimits(a, setupTowers, workspace.game.totemStock);
-          const n = countOf(a);
-          const editable = canEdit && limits !== null;
+        {PHASES.map((phase) => {
+          const lines = rows.filter((r) => phaseOf(r.a) === phase.id);
+          if (phase.id !== 'paragon' && lines.length === 0) return null;
           return (
-            <li key={`${a.kind}${i}`} className="step" data-kind={a.kind}>
-              <span className="step__art">
-                {d.icon ? (
-                  <GameIcon src={d.icon} alt="" size={40} fallback={family.tower} />
-                ) : (
-                  <span className="step__glyph" aria-hidden="true">
-                    <Glyph name={a.kind === 'slider' ? 'wallet' : 'spark'} />
-                  </span>
+            <li key={phase.id} className="recipe__phase">
+              <h3 className="recipe__label">{phase.title}</h3>
+              <ol className="recipe__steps">
+                {lines.map(step)}
+                {phase.id === 'paragon' && (
+                  <li className="step step--paragon">
+                    <span className="step__art">
+                      <GameIcon src={paragonIcon(family.id)} alt="" size={40} fallback="" />
+                    </span>
+                    <div className="step__what">
+                      <div className="step__title">{family.paragon}</div>
+                    </div>
+                    <span className="step__qty" />
+                    <span className="step__amount num">{formatCash(table.paragon)}</span>
+                    <span className="step__tools" />
+                  </li>
                 )}
-              </span>
-              <div className="step__what">
-                <div className="step__title">
-                  {!editable && n > 1 && <span className="step__times num">{n} × </span>}
-                  {d.parts[0]}
-                  {d.parts[1] && <span className="nowrap num">{d.parts[1]}</span>}
-                  {d.parts[2]}
-                </div>
-                <div className="step__kind">
-                  {d.path && a.kind === 'buy' && <Pips path={d.path} />}
-                  {a.kind === 'slider' && edited ? 'Adjusted to keep the degree' : d.kind}
-                </div>
-              </div>
-              {editable && limits && (a.kind === 'buy' || a.kind === 'upgrade' || a.kind === 'totems') ? (
-                <div className="step__qty">
-                  <Stepper
-                    size="sm"
-                    track={false}
-                    value={n}
-                    min={limits.min}
-                    max={limits.max ?? 10_000}
-                    label={d.title}
-                    onChange={(count) => edit({ kind: 'count', index: i, count })}
-                  />
-                </div>
-              ) : (
-                <span className="step__qty" />
-              )}
-              <span className="step__amount num">{d.amount}</span>
-              <span className="step__tools">
-                {editable && limits?.path && (
-                  <Btn
-                    variant="quiet"
-                    size="sm"
-                    iconOnly
-                    icon="edit"
-                    aria-label={`Change path of ${d.title}`}
-                    aria-expanded={pathAt === i}
-                    onClick={() => setPathAt(pathAt === i ? null : i)}
-                  />
-                )}
-                {editable && limits?.removable && (
-                  <Btn
-                    variant="quiet"
-                    size="sm"
-                    iconOnly
-                    icon="close"
-                    aria-label={`Drop ${d.title} from the plan`}
-                    onClick={() => edit({ kind: 'remove', index: i })}
-                  />
-                )}
-              </span>
-              {pathAt === i && d.path && (
-                <PathEdit
-                  key={pathKey(d.path)}
-                  family={family}
-                  table={table}
-                  initial={d.path}
-                  bans={bans}
-                  onApply={(path) => edit({ kind: 'path', index: i, path })}
-                  onCancel={() => setPathAt(null)}
-                />
-              )}
+              </ol>
             </li>
           );
         })}
-        <li className="step step--paragon">
-          <span className="step__art">
-            <GameIcon src={paragonIcon(family.id)} alt="" size={40} fallback="" />
-          </span>
-          <div className="step__what">
-            <div className="step__title">{family.paragon}</div>
-            <div className="step__kind">Paragon upgrade</div>
-          </div>
-          <span className="step__qty" />
-          <span className="step__amount num">{formatCash(table.paragon)}</span>
-          <span className="step__tools" />
-        </li>
       </ol>
       {cashLo !== cash && (
         <p className="field__hint">
           * Easy prices: up to {formatCash(cash - cashLo)} less in total if the game rounds down.
-        </p>
-      )}
-      {canEdit && !edited && places && (
-        <p className="field__hint recipe__tip">
-          Change a quantity or path to preview a variation. The slider adjusts to keep Degree {goal}.
         </p>
       )}
 
@@ -602,18 +600,6 @@ export function RouteView({
             )
           }
         />
-      )}
-      {plan.towerCap !== null && (
-        <p className="field__hint">
-          Showing the cheapest route with at most {plan.towerCap} new towers.{' '}
-          <button
-            type="button"
-            className="linklike"
-            onClick={() => store.dispatch({ type: 'setPlan', patch: { towerCap: null } })}
-          >
-            Back to {plan.preference === 'easy' ? 'Easy' : 'Cheapest'}
-          </button>
-        </p>
       )}
     </div>
   );

@@ -19,7 +19,7 @@ test('crosspath editor: switch main path in one tap and add towers', async ({ pa
 
 test('A11 number entry: suffixes, paste, incomplete drafts and Escape', async ({ page }) => {
   await fresh(page);
-  const budget = page.getByLabel('Cash available now', { exact: true });
+  const budget = page.getByLabel('Your cash', { exact: true });
   await budget.fill('1.5m');
   await budget.press('Tab');
   await expect(budget).toHaveValue('$1,500,000');
@@ -27,7 +27,7 @@ test('A11 number entry: suffixes, paste, incomplete drafts and Escape', async ({
   await budget.press('Enter');
   await expect(budget).toHaveValue('$250,000');
   await budget.fill('1.');
-  await expect(result(page).getByText('Fix Cash available now')).toBeVisible();
+  await expect(result(page).getByText('Your cash needs fixing')).toBeVisible();
   await expect(result(page).locator('.headline')).toHaveCount(0);
   await budget.press('Escape');
   await expect(budget).toHaveValue('$250,000');
@@ -42,15 +42,15 @@ test('A11 number entry: suffixes, paste, incomplete drafts and Escape', async ({
 test('A10 blank and zero stay distinct after reload', async ({ page }) => {
   await fresh(page);
   await ownAllT5s(page);
-  await fill(page, 'Cash available now', '0');
+  await fill(page, 'Your cash', '0');
   await settled(page);
   await expect(result(page).getByText('short', { exact: false })).toBeVisible();
   await page.waitForTimeout(600);
   await page.reload();
-  await expect(page.getByLabel('Cash available now', { exact: true })).toHaveValue('$0');
+  await expect(page.getByLabel('Your cash', { exact: true })).toHaveValue('$0');
   await expect(page.getByLabel('Target degree', { exact: true })).toHaveValue('');
-  await page.getByLabel('Cash available now', { exact: true }).fill('');
-  await page.getByLabel('Cash available now', { exact: true }).press('Tab');
+  await page.getByLabel('Your cash', { exact: true }).fill('');
+  await page.getByLabel('Your cash', { exact: true }).press('Tab');
   await settled(page);
   await expect(result(page).getByText('Where to start', { exact: false })).toBeVisible();
 });
@@ -58,7 +58,7 @@ test('A10 blank and zero stay distinct after reload', async ({ page }) => {
 test('A08 apply a plan, then undo restores towers and budget together', async ({ page }) => {
   await fresh(page);
   await ownAllT5s(page);
-  await fill(page, 'Cash available now', '300k');
+  await fill(page, 'Your cash', '300k');
   await fill(page, 'Target degree', '20');
   await page
     .getByRole('group', { name: 'Route preference' })
@@ -67,14 +67,14 @@ test('A08 apply a plan, then undo restores towers and budget together', async ({
   await settled(page);
   await page.getByRole('button', { name: 'I placed these' }).click();
   await expect(page.locator('.tower').first()).toBeVisible();
-  await expect(page.getByLabel('Cash available now', { exact: true })).not.toHaveValue('$300,000');
+  await expect(page.getByLabel('Your cash', { exact: true })).not.toHaveValue('$300,000');
   await settled(page);
   // No double spending: the recorded towers are not bought again.
   await expect(result(page).getByRole('button', { name: 'I placed these' })).toHaveCount(0);
-  await expect(result(page).getByText('New tower', { exact: false })).toHaveCount(0);
+  await expect(result(page).locator('.recipe__label', { hasText: 'Place new towers' })).toHaveCount(0);
   await page.getByRole('status').getByRole('button', { name: 'Undo' }).click();
   await expect(page.locator('.tower')).toHaveCount(0);
-  await expect(page.getByLabel('Cash available now', { exact: true })).toHaveValue('$300,000');
+  await expect(page.getByLabel('Your cash', { exact: true })).toHaveValue('$300,000');
 });
 
 test('A12 switching Paragons keeps each inventory separate', async ({ page }) => {
@@ -85,7 +85,8 @@ test('A12 switching Paragons keeps each inventory separate', async ({ page }) =>
   await page.getByRole('option', { name: /Goliath Doomship/ }).click();
   await expect(page.getByRole('button', { name: /Goliath Doomship/ })).toBeFocused();
   await expect(page.getByLabel('Pops', { exact: true })).toHaveValue('');
-  await expect(page.getByText('Not buildable yet', { exact: false })).toBeVisible();
+  // A Paragon nobody has touched starts with its three T5s built.
+  await expect(page.locator('.t5__toggle[aria-pressed="true"]')).toHaveCount(3);
   await page.getByRole('button', { name: /change Paragon/ }).click();
   await page.keyboard.press('Home');
   await page.keyboard.press('Enter');
@@ -110,7 +111,7 @@ test('A13 data from a newer version is never overwritten', async ({ page }) => {
   );
   await page.reload();
   await expect(page.getByText('newer version', { exact: false })).toBeVisible();
-  await page.getByRole('button', { name: 'I own all 3' }).click();
+  await page.getByRole('button', { name: /^Ultra-Juggernaut:/ }).click();
   await page.waitForTimeout(800);
   const raw = await page.evaluate(() => localStorage.getItem('paragon-planner/v1'));
   expect(JSON.parse(raw!).schema).toBe(99);
@@ -119,10 +120,10 @@ test('A13 data from a newer version is never overwritten', async ({ page }) => {
 test('A14/A15 unreachable target keeps the target and names the shortfall', async ({ page }) => {
   await fresh(page);
   await ownAllT5s(page);
-  await fill(page, 'Cash available now', '200k');
+  await fill(page, 'Your cash', '200k');
   await fill(page, 'Target degree', '40');
   await settled(page);
-  await expect(result(page).getByText(/Degree 40 needs \$[\d,]+\. You are \$[\d,]+ short\./)).toBeVisible();
+  await expect(result(page).getByText(/Degree 40 needs \$[\d,]+\. You’re \$[\d,]+ short\./)).toBeVisible();
   await expect(result(page).getByText(/Closest within budget: Degree \d+/)).toBeVisible();
   await expect(page.getByLabel('Target degree', { exact: true })).toHaveValue('40');
 });
@@ -136,7 +137,7 @@ test('A16 missing artwork falls back to text, never a broken image', async ({ pa
   await expect(page.getByRole('button', { name: /change Paragon/ })).toBeVisible();
 });
 
-test('keyboard only: pick a Paragon, own T5s, set a target', async ({ page }) => {
+test('keyboard only: pick a Paragon and set a target', async ({ page }) => {
   await fresh(page);
   await page.keyboard.press('Tab'); // skip link
   await page.keyboard.press('Tab'); // picker
@@ -144,8 +145,6 @@ test('keyboard only: pick a Paragon, own T5s, set a target', async ({ page }) =>
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: /Glaive Dominus/ })).toBeFocused();
-  await page.getByRole('button', { name: 'I own all 3' }).focus();
-  await page.keyboard.press('Enter');
   await page.getByLabel('Target degree', { exact: true }).focus();
   await page.keyboard.type('10');
   await page.keyboard.press('Enter');

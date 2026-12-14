@@ -219,7 +219,7 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
           </div>
         )}
         <details className="disclosure xpath__paid" open={paid !== null}>
-          <summary>Price actually paid</summary>
+          <summary>Price paid</summary>
           <NumberField
             label="Paid per tower"
             name="editor-paid"
@@ -227,15 +227,15 @@ export function CrosspathEditor({ family, table, initial, mode, onSave, onCancel
             onCommit={setPaid}
             parse={parseCash}
             format={formatCash}
-            placeholder={`Standard: ${formatCash(each)}`}
-            hint="Leave blank for the standard price. Use after discounts."
+            placeholder={`${formatCash(each)} standard`}
+            hint="After discounts"
           />
         </details>
       </div>
 
       {isT5(path) && mode === 'new' && (
         <p className="field__hint">
-          T5s beyond one per path count as extra T5s and need an allowance in game settings.
+          A second T5 on one path is an extra T5: set the allowance in Game settings.
         </p>
       )}
 

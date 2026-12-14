@@ -5,7 +5,7 @@ import { difficultyPrice } from '../domain/prices';
 import { exportRaw, safeStorage } from '../app/persistence';
 import { Btn } from './Btn';
 import { useServices, useStoreState, useTheme } from './context';
-import { Glyph } from './glyphs';
+import { BrandMark, Glyph } from './glyphs';
 import { NumberField } from './NumberField';
 import { ParagonPicker } from './ParagonPicker';
 
@@ -123,7 +123,7 @@ function GameSettings() {
                 </button>
               ))}
             </div>
-            <span className="field__hint">Budget is pooled cash. Transfers are assumed, not checked.</span>
+            <span className="field__hint">Cash is pooled. Transfers between players aren’t checked.</span>
           </div>
         )}
         <NumberField
@@ -135,7 +135,7 @@ function GameSettings() {
           format={String}
           inputMode="numeric"
           stepper={{ min: 0, max: 50, start: () => 0 }}
-          hint="Co-op partners' T5s, Master Double Cross (Dart, not CHIMPS) or Silas. 6,000 power each."
+          hint="From co-op partners, Master Double Cross (Dart, not CHIMPS) or Silas"
         />
         <Check checked={g.geraldo} onChange={(v) => set({ geraldo: v })}>
           Geraldo level {profile.totemShop.levelUnlockedAt}+ (Paragon Power Totems)
@@ -174,6 +174,7 @@ function ThemeToggle() {
   const dark = current === 'dark';
   return (
     <Btn
+      variant="quiet"
       iconOnly
       icon={dark ? 'sun' : 'moon'}
       className="topbar__theme"
@@ -191,6 +192,7 @@ function MoreMenu() {
     <div className="anchor" ref={box}>
       <Btn
         ref={trigger}
+        variant="quiet"
         iconOnly
         icon="more"
         aria-label="More actions"
@@ -263,10 +265,8 @@ export function TopBar() {
     <header className="topbar">
       <div className="topbar__inner">
         <h1 className="brand">
-          <span className="brand__mark" aria-hidden="true">
-            <Glyph name="spark" />
-          </span>
-          Paragon Planner
+          <BrandMark size={34} />
+          <span className="brand__name">Paragon Planner</span>
         </h1>
         <ParagonPicker />
         <div className="topbar__context">
@@ -294,6 +294,7 @@ export function TopBar() {
         <div className="topbar__actions">
           <ThemeToggle />
           <Btn
+            variant="quiet"
             iconOnly
             icon="undo"
             aria-label="Undo"
@@ -302,6 +303,7 @@ export function TopBar() {
             onClick={store.undo}
           />
           <Btn
+            variant="quiet"
             iconOnly
             icon="redo"
             className="topbar__redo"

@@ -31,7 +31,7 @@ const ratio = (theme: keyof typeof THEMES, a: string, b: string) => {
   return (x! + 0.05) / (y! + 0.05);
 };
 
-const SURFACES = ['canvas', 'surface', 'surface-raised', 'surface-tint', 'field'];
+const SURFACES = ['canvas', 'surface', 'surface-raised', 'surface-tint', 'hero', 'inset', 'field'];
 
 /** Normal-size text pairs: 4.5:1. */
 const TEXT: [string, string][] = [
@@ -41,8 +41,6 @@ const TEXT: [string, string][] = [
   ['secondary-ink', 'secondary'],
   ['accent-ink', 'accent'],
   ['disabled-ink', 'disabled'],
-  ['badge-ink', 'badge-from'],
-  ['badge-ink', 'badge-to'],
   ['toast-ink', 'toast-bg'],
   ['success', 'surface-raised'],
   ['success', 'success-subtle'],
@@ -72,6 +70,8 @@ const NON_TEXT: [string, string][] = [
   ['pip-on', 'field'],
   ['pip-on', 'surface-raised'],
   ['error', 'surface'],
+  ['brand-ink', 'brand'],
+  ['progress', 'field'],
 ];
 
 describe.each(Object.keys(THEMES) as (keyof typeof THEMES)[])('%s theme: WCAG 2.2 AA contrast', (theme) => {

@@ -15,7 +15,7 @@ test.describe('v1.1 interactions', () => {
     await settled(page);
     await expect(page.getByLabel('Target degree', { exact: true })).toHaveValue('1');
     await expect(result(page).locator('.headline__degree')).toHaveText('Degree 1');
-    await expect(result(page).locator('.headline__cash-value')).toHaveText('$245,415');
+    await expect(result(page).locator('.headline__cash-value')).toHaveText('$150,000');
   });
 
   test('preference cards show both trade-offs and never change the target', async ({ page }) => {
@@ -46,17 +46,19 @@ test.describe('v1.1 interactions', () => {
     await expect(result(page).locator('.headline__degree')).toHaveText('Degree 17');
   });
 
-  test('T5 tiles toggle one at a time and undo', async ({ page }) => {
+  test('T5 tiles start built, toggle one at a time and undo', async ({ page }) => {
     await fresh(page);
     const tile = page.getByRole('button', { name: /^Ultra-Juggernaut:/ });
+    await expect(tile).toHaveAttribute('aria-pressed', 'true');
+    await tile.click();
     await expect(tile).toHaveAttribute('aria-pressed', 'false');
+    await expect(tile).toContainText('Not built');
+    await expect(page.locator('.now__eyebrow')).toHaveText('Projected degree');
     await tile.click();
     await expect(tile).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByText('2 T5s missing', { exact: false })).toBeVisible();
-    await tile.click();
-    await expect(tile).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.now__eyebrow')).toHaveText('Degree now');
     await page.getByRole('status').getByRole('button', { name: 'Undo' }).click();
-    await expect(tile).toHaveAttribute('aria-pressed', 'true');
+    await expect(tile).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('recipe edit: the slider compensates, nothing is recorded, restore brings the plan back', async ({
@@ -85,10 +87,11 @@ test.describe('v1.1 interactions', () => {
   test('recipe edit past the budget shows the shortfall and blocks recording', async ({ page }) => {
     await fresh(page);
     await ownAllT5s(page);
-    await fill(page, 'Cash available now', '232,740');
+    await fill(page, 'Your cash', '232,740');
     await fill(page, 'Target degree', '20');
-    await cheapest(page).click();
     await settled(page);
+    // Only one route fits this cash, so there is no Easy/Cheapest choice to make.
+    await expect(page.getByRole('group', { name: 'Route preference' })).toHaveCount(0);
     await expect(result(page).locator('.headline__cash-value')).toHaveText('$232,740');
     await recipe(page)
       .getByRole('button', { name: /^Drop .* from the plan$/ })
@@ -171,7 +174,7 @@ test.describe('v1.1 interactions', () => {
 
   test('pressed buttons keep their hit area still', async ({ page }) => {
     await fresh(page);
-    const btn = page.getByRole('button', { name: 'I own all 3' });
+    const btn = page.getByRole('button', { name: 'Raise target degree' });
     const before = await btn.boundingBox();
     const box = before!;
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

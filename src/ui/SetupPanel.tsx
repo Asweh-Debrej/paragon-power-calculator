@@ -38,12 +38,12 @@ function NowCard({ analysis }: { analysis: SetupAnalysis }) {
   if (first) {
     return (
       <div className="now">
-        <div className="now__main">
+        <div className="now__line">
           <span className="now__eyebrow">Degree now</span>
           <span className="now__degree">Degree –</span>
         </div>
         <span className="chip chip--error">
-          <Glyph name="alert" /> Fix {first}
+          <Glyph name="alert" /> {first} needs fixing
         </span>
       </div>
     );
@@ -64,15 +64,14 @@ function NowCard({ analysis }: { analysis: SetupAnalysis }) {
   return (
     <div className="stack stack--tight">
       <div className="now" data-buildable={buildable}>
-        <div className="now__main">
+        <div className="now__line">
           <span className="now__eyebrow">{buildable ? 'Degree now' : 'Projected degree'}</span>
-          <div>
-            <span className="sr-only">{buildable ? 'Current degree: ' : 'Projected degree: '}</span>
-            <span className="now__degree">
-              Degree {low.degree}
-              {high.degree !== low.degree && `–${high.degree}`}
-            </span>
-          </div>
+          <span className="now__degree">
+            Degree {low.degree}
+            {high.degree !== low.degree && `–${high.degree}`}
+          </span>
+        </div>
+        <div className="now__progress">
           <Meter
             value={progress}
             label={`${formatNumber(low.total - floor)} of ${formatNumber(nextAt - floor)} power toward the next degree`}
@@ -82,27 +81,12 @@ function NowCard({ analysis }: { analysis: SetupAnalysis }) {
             {next > 0 && ` · ${formatNumber(next)} to Degree ${low.degree + 1}`}
           </span>
         </div>
-        <div className="now__chips">
-          {!buildable && (
-            <span className="chip chip--warn">
-              <Glyph name="lock" />
-              {analysis.missing.length === 3
-                ? 'Not buildable yet: no T5s'
-                : `Not buildable yet: ${analysis.missing.length} T5${analysis.missing.length > 1 ? 's' : ''} missing`}
-            </span>
-          )}
-          {range.factors.length > 0 && (
-            <span className="chip chip--warn">
-              <Glyph name="info" />
-              Estimate: {range.factors.map((f) => FACTOR_TEXT[f]).join(', ')}
-            </span>
-          )}
-          {analysis.estimateNotes.slice(0, 1).map((n) => (
-            <span key={n} className="chip chip--info">
-              {n.startsWith('Quick total') ? 'Quick total' : 'Estimate'}
-            </span>
-          ))}
-        </div>
+        {range.factors.length > 0 && (
+          <span className="now__note">
+            <Glyph name="info" />
+            Range: {range.factors.map((f) => FACTOR_TEXT[f]).join(', ')}
+          </span>
+        )}
       </div>
       {blocking && (
         <p className="callout callout--error">
@@ -177,9 +161,9 @@ function RequiredT5s({ analysis, onEdit }: { analysis: SetupAnalysis; onEdit: (g
           <Btn
             size="sm"
             icon="check"
-            onClick={() => store.dispatch({ type: 'ownAllT5s' }, { label: 'Marked all three T5s as owned' })}
+            onClick={() => store.dispatch({ type: 'ownAllT5s' }, { label: 'All three T5s marked as built' })}
           >
-            I own all 3
+            Mark all built
           </Btn>
         )}
       </div>
@@ -193,27 +177,26 @@ function RequiredT5s({ analysis, onEdit }: { analysis: SetupAnalysis; onEdit: (g
                 type="button"
                 className="t5__toggle"
                 aria-pressed={c.covered}
-                aria-label={`${u.name}: ${c.covered ? 'owned' : `missing, ${formatCash(c.cheapestCost.hi)}`}`}
+                aria-label={`${u.name}: ${c.covered ? 'built' : `not built, ${formatCash(c.cheapestCost.hi)}`}`}
                 onClick={() =>
                   store.dispatch(
                     { type: 'toggleT5', lane: c.lane as Lane },
-                    { label: c.covered ? `Removed ${u.name}` : `Marked ${u.name} as owned` },
+                    { label: c.covered ? `${u.name} marked as not built` : `${u.name} marked as built` },
                   )
                 }
               >
                 <span className="t5__face">
                   <span className="t5__art">
-                    <GameIcon src={upgradeIcon(f.id, c.lane, 5)} alt="" size={56} fallback="T5" />
+                    <GameIcon src={upgradeIcon(f.id, c.lane, 5)} alt="" size={48} fallback="T5" />
                     <span className="t5__badge" aria-hidden="true">
                       <Glyph name={c.covered ? 'check' : 'plus'} />
                     </span>
                   </span>
                   <span className="t5__name">{u.name}</span>
-                  {c.covered ? (
-                    <span className="t5__status t5__status--owned">Owned</span>
-                  ) : (
-                    <span className="t5__status t5__status--missing num">
-                      Missing · {formatCash(c.cheapestCost.hi)}
+                  {!c.covered && (
+                    <span className="t5__status num">
+                      Not built<span className="t5__sep"> · </span>
+                      <span className="t5__price">{formatCash(c.cheapestCost.hi)}</span>
                     </span>
                   )}
                 </span>
@@ -229,6 +212,8 @@ function RequiredT5s({ analysis, onEdit }: { analysis: SetupAnalysis; onEdit: (g
                   <Glyph name="edit" />
                 </button>
               )}
+              {/* Keeps tiles level when some T5s are built and some are not. */}
+              {itemized && !c.covered && <span className="t5__path t5__path--slot" aria-hidden="true" />}
             </div>
           );
         })}
@@ -283,7 +268,7 @@ function TowerRow({
       />
       <div className="tower__price num">
         {formatCash(cost.hi)}
-        <small>{g.paid !== null ? 'paid' : 'est.'}</small>
+        {g.paid !== null && <small>paid</small>}
       </div>
       <div className="tower__actions">
         <Btn
@@ -354,19 +339,21 @@ function Towers({
             </span>
           )}
         </h3>
-        {!adding && (
+        {!adding && shown.length > 0 && (
           <Btn size="sm" icon="plus" onClick={() => setEditing({ kind: 'new', seed: NEW })}>
             Add towers
           </Btn>
         )}
       </div>
       {shown.length === 0 && !adding && (
-        <div className="empty">
-          <GameIcon src={baseIcon(f.id)} alt="" size={48} fallback="" />
-          <p>
-            <strong>No sacrifices yet.</strong> Each {f.tower} you sacrifice adds the cash you paid for it.
-          </p>
-        </div>
+        <Btn className="empty" onClick={() => setEditing({ kind: 'new', seed: NEW })}>
+          <GameIcon src={baseIcon(f.id)} alt="" size={44} fallback="" />
+          <span className="empty__text">
+            <strong>Add towers</strong>
+            <span className="empty__sub">{f.tower}s you’ll sacrifice</span>
+          </span>
+          <Glyph name="plus" />
+        </Btn>
       )}
       {shown.length > 0 && (
         <ul className="towers">
@@ -478,10 +465,9 @@ function QuickTotal() {
       {fromList && (
         <div className="sync">
           <p>
-            Your tower list has <strong className="num">{formatCash(fromList.cash)}</strong> in other towers
-            and {fromList.t5Owned.filter(Boolean).length} of 3 T5s
-            {fromList.extraT5 ? ` + ${fromList.extraT5} extra` : ''}. It is kept as it is: totals cannot
-            rebuild a list.
+            Tower list: <strong className="num">{formatCash(fromList.cash)}</strong> in other towers,{' '}
+            {fromList.t5Owned.filter(Boolean).length} of 3 T5s
+            {fromList.extraT5 ? ` + ${fromList.extraT5} extra` : ''}.
           </p>
           {!same && (
             <Btn
@@ -522,9 +508,9 @@ function Counters({ analysis }: { analysis: SetupAnalysis }) {
         onCommit={(v) => set({ pops: v }, 'pops')}
         parse={parsePops}
         format={formatNumber}
-        placeholder="0"
+        placeholder="e.g. 1.5m"
         unit="pops"
-        hint="All towers of this type you will sacrifice, T5s included. 1.5m works."
+        hint="From every tower you’ll sacrifice, T5s included"
       />
       <details className="disclosure">
         <summary>More inputs</summary>
@@ -538,11 +524,11 @@ function Counters({ analysis }: { analysis: SetupAnalysis }) {
               parse={parseCash}
               format={formatCash}
               placeholder="$0"
-              hint="Qualifying cash these towers made (counts 4x pops)"
+              hint="Qualifying income from these towers, worth 4× pops"
             />
           )}
           <NumberField
-            label="Cash slider (to check)"
+            label="Cash slider"
             name="slider"
             value={s.slider}
             onCommit={(v) => set({ slider: v }, 'slider')}
@@ -550,7 +536,7 @@ function Counters({ analysis }: { analysis: SetupAnalysis }) {
             format={formatCash}
             placeholder="$0"
             action={{ label: 'Max', value: usefulSlider }}
-            hint={`Max useful now: ${formatCash(usefulSlider)}. The slider goes to about ${formatCash(sliderMax(profile, C))} (unverified).`}
+            hint={`Useful up to ${formatCash(usefulSlider)}. The game allows about ${formatCash(sliderMax(profile, C))} (unverified).`}
           />
         </div>
       </details>

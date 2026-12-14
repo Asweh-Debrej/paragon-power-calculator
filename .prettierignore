@@ -2,6 +2,7 @@ docs/handoff
 docs/handoff-v1.1
 pre
 dist
+dist-ssr
 data/cache
 pnpm-lock.yaml
 src/data/profiles

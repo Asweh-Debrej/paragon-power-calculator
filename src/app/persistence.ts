@@ -24,6 +24,7 @@ export const MIGRATIONS: Record<number, Migration> = {};
 export interface StorageLike {
   getItem(k: string): string | null;
   setItem(k: string, v: string): void;
+  removeItem?(k: string): void;
 }
 
 export function safeStorage(): StorageLike | null {

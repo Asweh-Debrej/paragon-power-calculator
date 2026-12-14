@@ -7,8 +7,21 @@
       name="description"
       content="Plan BTD6 Paragon degrees: check a setup, plan from a budget, or reach a target degree."
     />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#edf3f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#202c38" media="(prefers-color-scheme: dark)" />
     <title>Paragon Planner</title>
+    <script>
+      // Pre-paint theme: the saved choice, else the system preference. Mirrors src/app/theme.ts.
+      (function () {
+        var c = null;
+        try {
+          c = localStorage.getItem('paragon-planner/theme');
+        } catch (e) {}
+        var dark = c === 'dark' || (c !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

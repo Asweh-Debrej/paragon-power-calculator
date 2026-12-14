@@ -5,11 +5,15 @@ import { PROFILE_RESULT } from './data';
 import { createStore } from './app/store';
 import { createSaver, load, safeStorage } from './app/persistence';
 import { createSolverClient } from './app/solverClient';
+import { createThemeController } from './app/theme';
 import { AppProvider } from './ui/context';
 import { App } from './ui/App';
 import { applyDevScenario, prepareDevStorage } from './dev/scenarios';
 
 const root = createRoot(document.getElementById('root')!);
+
+// iOS Safari only shows :active press feedback once a touch listener exists.
+document.addEventListener('touchstart', () => {}, { passive: true });
 
 if (!PROFILE_RESULT.ok) {
   // Fail closed: never compute with invalid rules.
@@ -27,6 +31,17 @@ if (!PROFILE_RESULT.ok) {
   const profile = PROFILE_RESULT.profile;
   if (import.meta.env.DEV) prepareDevStorage();
   const storage = safeStorage();
+  const theme = createThemeController(
+    storage,
+    typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null,
+    (t) => {
+      document.documentElement.setAttribute('data-theme', t);
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+        m.setAttribute('content', t === 'dark' ? '#202c38' : '#edf3f8');
+        m.removeAttribute('media');
+      });
+    },
+  );
   const loaded = load(storage, profile.id);
   let workspace = loaded.workspace;
   let canSave = loaded.canSave;
@@ -48,7 +63,7 @@ if (!PROFILE_RESULT.ok) {
   const render = () =>
     root.render(
       <StrictMode>
-        <AppProvider services={{ profile, store, solver }}>
+        <AppProvider services={{ profile, store, solver, theme }}>
           <App notice={loaded.notice} saveFailed={saveFailed} />
         </AppProvider>
       </StrictMode>,

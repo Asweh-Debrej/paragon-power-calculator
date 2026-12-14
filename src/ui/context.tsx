@@ -10,11 +10,13 @@ import {
 import type { Profile } from '../data/profile';
 import type { Store } from '../app/store';
 import type { SolverClient } from '../app/solverClient';
+import type { ThemeController } from '../app/theme';
 
 interface AppServices {
   profile: Profile;
   store: Store;
   solver: SolverClient;
+  theme: ThemeController;
 }
 
 const Services = createContext<AppServices | null>(null);
@@ -58,6 +60,11 @@ export function useStoreState() {
 export function useSolverState() {
   const { solver } = useServices();
   return useSyncExternalStore(solver.subscribe, solver.getState, solver.getState);
+}
+
+export function useTheme() {
+  const { theme } = useServices();
+  return useSyncExternalStore(theme.subscribe, theme.getState, theme.getState);
 }
 
 export function useValidity(): Validity {

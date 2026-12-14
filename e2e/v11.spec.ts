@@ -32,6 +32,22 @@ test.describe('v1.1 interactions', () => {
     await expect(result(page).locator('.headline__cash-value')).toHaveText('$232,740');
   });
 
+  test('balanced: near-cheapest cash with every new sacrifice on one path', async ({ page }) => {
+    await fresh(page);
+    await fill(page, 'Target degree', '20');
+    await settled(page);
+    const prefs = page.getByRole('group', { name: 'Route preference' });
+    await expect(prefs.getByRole('button')).toHaveCount(3);
+    await prefs.getByRole('button', { name: /Balanced/ }).click();
+    await settled(page);
+    await expect(result(page).locator('.headline__cash-value')).toHaveText('$232,800');
+    const place = result(page)
+      .locator('.recipe__phase')
+      .filter({ has: page.locator('.recipe__label', { hasText: 'Place new towers' }) });
+    await expect(place.locator('.step')).toHaveCount(1);
+    await expect(prefs.getByRole('button', { name: /Balanced/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('target stepper starts from the next degree and steps by one', async ({ page }) => {
     await fresh(page);
     await ownAllT5s(page);

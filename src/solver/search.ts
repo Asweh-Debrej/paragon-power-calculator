@@ -10,7 +10,13 @@ import {
 } from '../domain/paths';
 import { degreeFor, powerForDegree } from '../domain/power';
 import { towerCost, upgradeCost, type PriceTable } from '../domain/prices';
-import { checkPlan, type PlanAction, type Recipe } from '../domain/recipe';
+import {
+  checkPlan,
+  compensateSlider,
+  type Compensation,
+  type PlanAction,
+  type Recipe,
+} from '../domain/recipe';
 import {
   analyzeSetup,
   cheapestT5,
@@ -59,7 +65,15 @@ export interface PriceRow {
 }
 
 export type SolveOutcome =
-  | { kind: 'routes'; degree: number; frontier: Route[]; easy: Route; cheapest: Route }
+  | {
+      kind: 'routes';
+      degree: number;
+      frontier: Route[];
+      easy: Route;
+      cheapest: Route;
+      /** Cheapest with every new sacrifice tower on one path; null if none fits the limits. */
+      balanced: Route | null;
+    }
   | { kind: 'unreachable'; target: number; reason: Shortfall; closest: Route | null }
   | { kind: 'nothing-affordable'; needed: number }
   | { kind: 'explore'; rows: PriceRow[] };
@@ -719,6 +733,101 @@ function finalize(
 
 const pick = (routes: Route[], order: (a: Route, b: Route) => number) => [...routes].sort(order)[0]!;
 
+type Buy = Extract<PlanAction, { kind: 'buy' }>;
+const isSacrificeBuy = (a: PlanAction): a is Buy => a.kind === 'buy' && a.role === 'sacrifice';
+
+/**
+ * Balanced: Cheapest's recipe with every new sacrifice tower on one path. A tower that replaces
+ * slider cash saves about 1/21 of what it replaces whatever its price, so the priciest allowed
+ * paths come within the last tower's rounding of Cheapest's saving, with the fewest towers.
+ * Upgrades, T5s, totems and pops stay as Cheapest has them. The count is searched and the slider
+ * recomputed by compensateSlider, so every candidate is replayed through checkPlan under the low
+ * model, the limits and the budget, like any recipe edit.
+ */
+function balancedRoute(ctx: Context, cheapest: Route, degree: number): Route | null {
+  const actions = cheapest.recipe.actions;
+  const sac = actions.filter(isSacrificeBuy);
+  if (new Set(sac.map((a) => pathKey(a.path))).size <= 1) return cheapest;
+  const sacCash = sac.reduce((s, a) => s + towerCost(ctx.table, a.path).hi * a.count, 0);
+  const sacClicks = sac.reduce((s, a) => s + tierCount(a.path) * a.count, 0);
+  const rest = actions.filter((a) => !isSacrificeBuy(a) && a.kind !== 'slider');
+  const firstSac = actions.findIndex(isSacrificeBuy);
+  const insertAt = actions.slice(0, firstSac).filter((a) => a.kind !== 'slider').length;
+
+  const allowed = ctx.req.limits.allowedPaths ? new Set(ctx.req.limits.allowedPaths) : null;
+  const byCost = new Map<number, Path>();
+  for (const p of ORDINARY_PATHS) {
+    if ((allowed && !allowed.has(pathKey(p))) || !allowedPath(ctx, p)) continue;
+    const c = towerCost(ctx.table, p).hi;
+    const prev = byCost.get(c);
+    if (!prev || tierCount(p) < tierCount(prev)) byCost.set(c, p);
+  }
+  const candidates = [...byCost.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .slice(0, 3)
+    .map(([, p]) => p);
+  const limits = {
+    extraPops: ctx.req.limits.extraPops,
+    maxNewTowers: ctx.req.limits.maxNewTowers,
+    bans: ctx.req.limits.bans,
+  };
+
+  let best: { comp: Compensation; path: Path; count: number } | null = null;
+  for (const path of candidates) {
+    const memo = new Map<number, Compensation | null>();
+    const tryCount = (n: number): Compensation | null => {
+      if (n < 1) return null;
+      if (memo.has(n)) return memo.get(n)!;
+      const buy: Buy = { kind: 'buy', path, count: n, role: 'sacrifice' };
+      const recipe: Recipe = { actions: [...rest.slice(0, insertAt), buy, ...rest.slice(insertAt)] };
+      const comp = compensateSlider(
+        ctx.profile,
+        ctx.req.familyId,
+        ctx.req.setup,
+        ctx.req.game,
+        recipe,
+        limits,
+        degree,
+      );
+      const ok = comp.check.problems.length === 0 && comp.check.range.low.degree >= degree;
+      memo.set(n, ok ? comp : null);
+      return ok ? comp : null;
+    };
+    const cost = (n: number) => tryCount(n)?.check.cost.total.hi ?? Infinity;
+    // Cash against count falls until the slider reaches zero, then rises: start near Cheapest's
+    // sacrifice cash and walk downhill, preferring fewer towers on a tie.
+    const start = Math.max(1, Math.round(sacCash / towerCost(ctx.table, path).hi));
+    let n = start;
+    for (let d = -3; d <= 3; d++) if (cost(start + d) < cost(n)) n = start + d;
+    for (let i = 0; i < 400 && n > 1 && cost(n - 1) <= cost(n); i++) n--;
+    for (let i = 0; i < 400 && cost(n + 1) < cost(n); i++) n++;
+    const comp = tryCount(n);
+    if (!comp) continue;
+    const better =
+      !best ||
+      comp.check.cost.total.hi < best.comp.check.cost.total.hi ||
+      (comp.check.cost.total.hi === best.comp.check.cost.total.hi &&
+        comp.check.newTowers < best.comp.check.newTowers);
+    if (better) best = { comp, path, count: n };
+  }
+  if (!best) return null;
+  const { comp, path, count } = best;
+  const slider = comp.recipe.actions.find((a) => a.kind === 'slider');
+  return {
+    recipe: comp.recipe,
+    degree: comp.check.range.low.degree,
+    degreeHigh: comp.check.range.high.degree,
+    cashHi: comp.check.cost.total.hi,
+    cashLo: comp.check.cost.total.lo,
+    newTowers: comp.check.newTowers,
+    clicks: cheapest.clicks - sacClicks + count * tierCount(path),
+    extraPops: cheapest.extraPops,
+    totems: cheapest.totems,
+    slider: slider?.kind === 'slider' ? slider.amount : 0,
+    key: recipeKey(comp.recipe),
+  };
+}
+
 export { cheapestOrder, easyOrder, type Route };
 
 export function solve(profile: Profile, req: SolveRequest): SolveResult {
@@ -777,13 +886,17 @@ export function solve(profile: Profile, req: SolveRequest): SolveResult {
     const plans = frontierAt(ctx, prepared, cs, degree, within);
     return finalize(ctx, prepared, plans, degree, counter);
   };
-  const pack = (degree: number, frontier: Route[]): SolveOutcome => ({
-    kind: 'routes',
-    degree,
-    frontier,
-    easy: pick(frontier, easyOrder),
-    cheapest: pick(frontier, cheapestOrder),
-  });
+  const pack = (degree: number, frontier: Route[]): SolveOutcome => {
+    const cheapest = pick(frontier, cheapestOrder);
+    return {
+      kind: 'routes',
+      degree,
+      frontier,
+      easy: pick(frontier, easyOrder),
+      cheapest,
+      balanced: balancedRoute(ctx, cheapest, degree),
+    };
+  };
 
   if (budget !== null && budget < minFixed) {
     return finish({ kind: 'nothing-affordable', needed: minFixed });

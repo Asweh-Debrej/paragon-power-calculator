@@ -13,7 +13,7 @@ import { evaluateRange } from '../domain/power';
 import type { SetupAnalysis } from '../domain/setup';
 import type { SolveOutcome, SolveRequest } from '../solver/search';
 import { cheapestOrder, type Route } from '../solver/routes';
-import { familyState, type PlanPrefs } from '../app/schema';
+import { familyState, type PlanPrefs, type Preference } from '../app/schema';
 import type { Done, SolverState } from '../app/solverClient';
 import { suggestions, type Suggestion } from '../app/suggest';
 import { upgradeIcon } from './assets';
@@ -39,14 +39,19 @@ export function primaryRoute(o: Routes, plan: PlanPrefs): Route {
     const within = o.frontier.filter((r) => r.newTowers <= plan.towerCap!).sort(cheapestOrder);
     if (within[0]) return within[0];
   }
-  return plan.preference === 'easy' ? o.easy : o.cheapest;
+  if (plan.preference === 'easy') return o.easy;
+  if (plan.preference === 'balanced') return o.balanced ?? o.cheapest;
+  return o.cheapest;
 }
 
 const towersText = (n: number) => (n === 0 ? 'No new towers' : `${n} new tower${n === 1 ? '' : 's'}`);
 
+const PREF_LABEL: Record<Preference, string> = { easy: 'Easy', balanced: 'Balanced', cheapest: 'Cheapest' };
+
 /**
- * Easy against Cheapest, each with what it costs, so the trade-off is visible before choosing.
- * When both are the same route there is nothing to choose, so nothing is shown.
+ * Easy, Balanced and Cheapest, each with what it costs, so the trade-off is visible before
+ * choosing. Identical routes collapse into one card (Cheapest wins over Balanced, Easy over both),
+ * and with a single route left there is nothing to choose, so nothing is shown.
  */
 function RouteChoice({ outcome, stale }: { outcome: Routes; stale: boolean }) {
   const { store } = useServices();
@@ -54,35 +59,35 @@ function RouteChoice({ outcome, stale }: { outcome: Routes; stale: boolean }) {
   const plan = familyState(workspace).plan;
   const set = (patch: Partial<PlanPrefs>) => store.dispatch({ type: 'setPlan', patch });
   const capped = plan.towerCap !== null ? primaryRoute(outcome, plan) : null;
-  if (outcome.easy.key === outcome.cheapest.key && !capped) return null;
-  const save = outcome.easy.cashHi - outcome.cheapest.cashHi;
+  const chosen = capped ? null : primaryRoute(outcome, plan);
+  const { easy, balanced, cheapest } = outcome;
+  const options: { id: Preference; route: Route }[] = [{ id: 'easy', route: easy }];
+  if (balanced && balanced.key !== easy.key && balanced.key !== cheapest.key)
+    options.push({ id: 'balanced', route: balanced });
+  if (cheapest.key !== easy.key) options.push({ id: 'cheapest', route: cheapest });
+  if (options.length < 2 && !capped) return null;
   return (
     <div className="prefs" role="group" aria-label="Route preference" data-dim={stale || undefined}>
-      <button
-        type="button"
-        className="pref"
-        aria-pressed={plan.towerCap === null && plan.preference === 'easy'}
-        onClick={() => set({ preference: 'easy', towerCap: null })}
-      >
-        <span className="pref__title">Easy</span>
-        <span className="pref__meta num">
-          {towersText(outcome.easy.newTowers)} · {formatCash(outcome.easy.cashHi)}
-        </span>
-      </button>
-      <button
-        type="button"
-        className="pref"
-        aria-pressed={plan.towerCap === null && plan.preference === 'cheapest'}
-        onClick={() => set({ preference: 'cheapest', towerCap: null })}
-      >
-        <span className="pref__title">
-          Cheapest
-          {save > 0 && <span className="pref__save num">−{formatShort(save)}</span>}
-        </span>
-        <span className="pref__meta num">
-          {towersText(outcome.cheapest.newTowers)} · {formatCash(outcome.cheapest.cashHi)}
-        </span>
-      </button>
+      {options.map(({ id, route }) => {
+        const save = easy.cashHi - route.cashHi;
+        return (
+          <button
+            key={id}
+            type="button"
+            className="pref"
+            aria-pressed={chosen?.key === route.key}
+            onClick={() => set({ preference: id, towerCap: null })}
+          >
+            <span className="pref__title">
+              {PREF_LABEL[id]}
+              {id !== 'easy' && save > 0 && <span className="pref__save num">−{formatShort(save)}</span>}
+            </span>
+            <span className="pref__meta num">
+              {towersText(route.newTowers)} · {formatCash(route.cashHi)}
+            </span>
+          </button>
+        );
+      })}
       {capped && (
         <div className="pref pref--static">
           <span className="pref__title">At most {plan.towerCap} new</span>
@@ -95,7 +100,7 @@ function RouteChoice({ outcome, stale }: { outcome: Routes; stale: boolean }) {
             iconOnly
             icon="close"
             className="pref__clear"
-            aria-label={`Back to ${plan.preference === 'easy' ? 'Easy' : 'Cheapest'}`}
+            aria-label={`Back to ${PREF_LABEL[plan.preference]}`}
             onClick={() => set({ towerCap: null })}
           />
         </div>
@@ -318,6 +323,7 @@ function Outcome({
                   frontier: [o.closest],
                   easy: o.closest,
                   cheapest: o.closest,
+                  balanced: null,
                 }}
                 budget={budget}
                 target={null}

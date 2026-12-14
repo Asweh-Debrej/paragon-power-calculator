@@ -4,7 +4,7 @@ A planning tool for Bloons TD 6 Paragons. Pick a Paragon, then in one workspace:
 
 - **Check a setup**: enter the towers you own and their pops, and read the degree you would get.
 - **Plan from a budget**: enter the cash you have, and get the highest affordable degree with a step-by-step recipe.
-- **Reach a degree**: enter a target and compare the easiest route (fewest new towers) with the cheapest one.
+- **Reach a degree**: enter a target and compare three routes: Easy (fewest new towers), Balanced (near-cheapest, one tower type to place) and Cheapest.
 
 Every number comes from a pinned game-data export. Mechanics that are not yet verified in game show up as a range, never as a guess.
 
@@ -41,6 +41,7 @@ A refinement pass on v1.1, from a review of the rendered interface in both theme
 - **Grounded surfaces.** Panels separate from the canvas by tone and a hairline instead of large soft shadows, and the decorative strip above the plan, the dotted canvas and the glow behind Paragon portraits are gone. Tower lists, the recipe and the route ladder are single lists with dividers rather than a raised card per row, so a raised base again means "this can be pressed".
 - **Harmonious depth.** A button or tile sits on a base of its own material, one step darker. Owned T5s, bought tiers and the chosen route no longer sit on green or gold strips; a check badge, full-colour art or a seated face carries the state.
 - **One focal point.** The current degree is a compact line in the setup panel; the plan's headline is the one large number. The route choice (Easy against Cheapest) sits under the headline and disappears when both are the same route.
+- **Balanced.** A third route between Easy and Cheapest: the cheapest plan whose new sacrifice towers are all one path (for example 10 × 1-4-0 instead of four different paths), usually a few hundred dollars above Cheapest. It disappears when it is the same route as Easy or Cheapest.
 - **Recipes as steps.** The recipe is grouped the way you play it: upgrade towers you own, place new towers, buy the Paragon. Lines say only what the group does not ("$23,400 each", "Required T5"). The repeated cost split is gone; the lines are the breakdown.
 - **Less text.** Hints that described the obvious (what a field is for, that the slider adjusts, that targets are kept) and the always-on assumption chips are gone. Placeholders teach the shorthand ("e.g. 500k", "e.g. 1.5m"). What remains is a limitation or prevents a mistake.
 - **Status colour with a meaning.** Information, caution and error each have one treatment; body text stays in the main ink. The muddy brown and yellow chips are gone, and a missing prerequisite is neutral.
@@ -92,13 +93,13 @@ Browsers receive WebP copies rather than the original PNGs, so the SHA-1 cannot 
 
 ## Deviations from the handoff
 
-- **Easy and Cheapest plus a route ladder replace "Balanced".** Each extra top-price sacrifice saves about 5% of its own price compared with the slider, so cash against towers is nearly a straight line with no natural middle point. The ladder shows the exact options in between, and picking one sets "at most N new towers".
+- **Balanced means one tower type, not a midpoint in tower count.** Each extra top-price sacrifice saves about 5% of its own price compared with the slider, so cash against towers is nearly a straight line with no natural middle point. Balanced is instead Cheapest with every new sacrifice tower on one path: within one tower's rounding of Cheapest's cash, but a single line to place. The route ladder still shows every tower count in between, and picking one sets "at most N new towers".
 - **Ranges instead of a single "Estimate".** Unverified mechanics give a low and a high degree. Plans are guaranteed under the low one.
 - **Prices from the game export**, not the community snapshot, which is kept as a cross-check. One difference was found: Ground Zero is $16,000, not $18,000. The export and the wiki's update history agree.
 - **Totem power, price and stock are extracted** (`ParagonSacrificeBonusModel.bonus = 2000`, $26,000, stock 1 to 2, +1 per round), not community figures.
 - **Extra T5s are only suggested as new purchases**, within the allowance you enter. Upgrading an owned tower can cover a _missing_ required T5.
 - **Tower portraits in recipe steps.** The handoff asks for base and upgrade icons for build actions. Steps show the tower's portrait for its tier instead, since that is what players recognise on the map; upgrade choices keep the upgrade icons.
-- **No "Balanced" preference in v1.1 either.** The v1.1 design system lists easy/cheapest/balanced; the reason above still holds, so the cards show both routes' numbers and "Compare routes" offers the in-between options.
+- **Balanced arrived in v1.2**, defined as above. v1.1 showed only Easy and Cheapest.
 - **Recipe edits keep the degree with the slider only.** The v1.1 interaction spec asks for compensation "with valid slider contributions"; pops, totems and extra T5s are never added on your behalf.
 - **Not implemented** (P1 in the handoff): shareable URLs, saved scenarios, offline reload, per-tower pop counters, per-player co-op cash.
 

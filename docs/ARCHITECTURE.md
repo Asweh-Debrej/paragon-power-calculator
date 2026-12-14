@@ -44,6 +44,10 @@ Exactness is checked against a brute-force oracle (`tests/solver/oracle.ts`) tha
 
 `src/app/solverClient.ts` keys every request by the full normalized snapshot plus the profile id. A newer request terminates a busy worker. Responses for an older id are ignored. The UI treats a result as current only when its key equals the current key; otherwise it is shown dimmed as "Updating" and Apply is disabled. Any invalid draft clears the result rather than leaving an old one visible.
 
+## Balanced route (v1.2)
+
+`balancedRoute` in `src/solver/search.ts` derives Balanced from Cheapest instead of searching again. A tower that replaces slider cash saves about 1/21 of what it replaces whatever its price, so with one path the priciest allowed paths come within the last tower's rounding of Cheapest's saving, with the fewest towers. It keeps Cheapest's upgrades, T5s, totems and pops, puts every new sacrifice on one of the three priciest allowed paths, and walks the count downhill on cash. The slider is recomputed by `compensateSlider`, so every candidate is replayed through `checkPlan` under the low model, the limits and the budget. Rerunning the exact search restricted to each path would repeat the owned-tower DP per path, which is the slow part. `tests/solver/balanced.test.ts` checks one sacrifice path, the degree, the budget, and a cost between Cheapest and Cheapest plus one tower.
+
 ## Recipe previews (v1.1)
 
 A proposed recipe can be edited before it is recorded. Edits live in component state (`RouteView`), as a stack of recipes for undo; the workspace never sees them.

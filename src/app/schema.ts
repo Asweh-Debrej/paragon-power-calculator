@@ -32,7 +32,8 @@ const setup = z.object({
   slider: cash.nullable(),
 });
 
-export const PREFERENCES = ['easy', 'cheapest'] as const;
+/** Easy: fewest new towers. Balanced: Cheapest with new sacrifices on one path. Cheapest: least cash. */
+export const PREFERENCES = ['easy', 'balanced', 'cheapest'] as const;
 export type Preference = (typeof PREFERENCES)[number];
 
 const plan = z.object({

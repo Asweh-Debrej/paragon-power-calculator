@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { DIFFICULTIES, FAMILY_IDS, type FamilyId } from '../data/profile';
-import { isLegal, type Path } from '../domain/paths';
+import { isLegal, type Lane, type Path } from '../domain/paths';
 import { MAX_CASH, MAX_COUNT, MAX_POPS } from '../domain/money';
-import { emptySetup, type FamilySetup, type GameContext } from '../domain/setup';
+import { cheapestT5, emptySetup, type FamilySetup, type GameContext } from '../domain/setup';
 
 export const SCHEMA_VERSION = 1;
 
@@ -91,7 +91,21 @@ export function defaultPlan(): PlanPrefs {
   return { target: null, preference: 'easy', towerCap: null, maxNewTowers: null, extraPops: 0, bans: [] };
 }
 
-export const defaultFamily = (): FamilyState => ({ setup: emptySetup(), plan: defaultPlan() });
+/**
+ * Every Paragon needs the three T5s, and players come here knowing that, so a new Paragon starts
+ * with them in place (the cheapest T5 on each path). Marking one as not built yet is the exception:
+ * the plan then includes buying it.
+ */
+export function defaultSetup(): FamilySetup {
+  const s = emptySetup();
+  return {
+    ...s,
+    towers: ([0, 1, 2] as Lane[]).map((l) => ({ id: `r${l}`, path: cheapestT5(l), count: 1, paid: null })),
+    total: { ...s.total, t5Owned: [true, true, true] },
+  };
+}
+
+export const defaultFamily = (): FamilyState => ({ setup: defaultSetup(), plan: defaultPlan() });
 
 export function defaultWorkspace(profileId: string): Workspace {
   return {

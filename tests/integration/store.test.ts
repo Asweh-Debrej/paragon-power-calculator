@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createStore } from '../../src/app/store';
-import { defaultWorkspace, familyState } from '../../src/app/schema';
+import { defaultFamily, defaultWorkspace, familyState } from '../../src/app/schema';
+import { t5Lane } from '../../src/domain/paths';
 import { derive } from '../../src/app/request';
 import { solve } from '../../src/solver/search';
 import { profile } from '../helpers';
@@ -66,7 +67,7 @@ describe('store and commands', () => {
     store.dispatch({ type: 'setGame', patch: { budget: 500_000 } });
     store.dispatch({ type: 'selectFamily', id: 'MonkeyAce' });
     const ace = familyState(store.getState().workspace);
-    expect(ace.setup.towers).toEqual([]);
+    expect(ace.setup).toEqual(defaultFamily().setup);
     expect(ace.setup.pops).toBeNull();
     expect(store.getState().workspace.game.budget).toBe(500_000);
     store.dispatch({ type: 'selectFamily', id: 'DartMonkey' });
@@ -90,22 +91,37 @@ describe('store and commands', () => {
 
   it('groups identical towers when adding or editing', () => {
     const store = fresh();
+    const sacrifices = () =>
+      familyState(store.getState().workspace).setup.towers.filter((t) => t5Lane(t.path) === null);
     store.dispatch({ type: 'addTower', path: [0, 2, 4], count: 2 });
     store.dispatch({ type: 'addTower', path: [0, 2, 4], count: 3 });
     store.dispatch({ type: 'addTower', path: [0, 2, 3], count: 1 });
-    let towers = familyState(store.getState().workspace).setup.towers;
-    expect(towers.map((t) => t.count)).toEqual([5, 1]);
-    store.dispatch({ type: 'updateTower', id: towers[1]!.id, patch: { path: [0, 2, 4] } });
-    towers = familyState(store.getState().workspace).setup.towers;
-    expect(towers.map((t) => t.count)).toEqual([6]);
+    expect(sacrifices().map((t) => t.count)).toEqual([5, 1]);
+    store.dispatch({ type: 'updateTower', id: sacrifices()[1]!.id, patch: { path: [0, 2, 4] } });
+    expect(sacrifices().map((t) => t.count)).toEqual([6]);
+  });
+
+  it('a new Paragon starts with its three T5s built, and one can be marked as not built', () => {
+    const store = fresh();
+    const lanes = () =>
+      familyState(store.getState().workspace)
+        .setup.towers.map((t) => t5Lane(t.path))
+        .sort();
+    expect(lanes()).toEqual([0, 1, 2]);
+    expect(derive(profile, store.getState().workspace).analysis.missing).toEqual([]);
+    store.dispatch({ type: 'toggleT5', lane: 1 });
+    expect(lanes()).toEqual([0, 2]);
+    expect(derive(profile, store.getState().workspace).analysis.missing).toEqual([1]);
+    store.dispatch({ type: 'ownAllT5s' });
+    expect(lanes()).toEqual([0, 1, 2]);
   });
 
   it('reset is one undoable step', () => {
     const store = fresh();
-    store.dispatch({ type: 'ownAllT5s' });
+    store.dispatch({ type: 'addTower', path: [0, 2, 4], count: 2 });
     store.dispatch({ type: 'resetAll' });
-    expect(familyState(store.getState().workspace).setup.towers).toEqual([]);
+    expect(familyState(store.getState().workspace).setup).toEqual(defaultFamily().setup);
     store.undo();
-    expect(familyState(store.getState().workspace).setup.towers).toHaveLength(3);
+    expect(familyState(store.getState().workspace).setup.towers).toHaveLength(4);
   });
 });

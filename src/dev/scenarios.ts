@@ -31,6 +31,7 @@ const withFamily = (
 
 const SCENARIOS: Record<string, Build> = {
   empty: (w) => w,
+  'no-t5s': (w) => withFamily(w, []),
   owned: (w) => withFamily(w, t5s()),
   partial: (w) => withFamily(w, [t5s()[0]!, { id: 's9', path: [0, 2, 4], count: 2, paid: null }]),
   'high-damage': (w) => withFamily(w, t5s(), { pops: 18_000_000 }),
@@ -42,7 +43,7 @@ const SCENARIOS: Record<string, Build> = {
       { target: 100 },
     ),
   'no-afford': (w) => withFamily({ ...w, game: { ...w.game, budget: 100_000 } }, t5s()),
-  banned: (w) => withFamily(w, [t5s()[0]!, t5s()[1]!], {}, { bans: ['2-5'], target: 1 }),
+  banned: (w) => withFamily(w, t5s(), {}, { bans: ['0-4', '2-3'], target: 20 }),
   'long-recipe': (w) =>
     withFamily(
       {

@@ -388,13 +388,10 @@ export function RouteView({
     const pips = d.path && a.kind === 'buy';
     return (
       <li key={`${a.kind}${i}`} className="step" data-kind={a.kind}>
+        {/* Game art only: a line without a vendored icon (slider until cash.webp exists, pops) has none. */}
         <span className="step__art">
-          {d.icon ? (
-            <GameIcon src={d.icon} alt="" size={40} fallback={a.kind === 'slider' ? '$' : family.tower} />
-          ) : (
-            <span className="step__glyph" aria-hidden="true">
-              <Glyph name={a.kind === 'slider' ? 'wallet' : 'spark'} />
-            </span>
+          {d.icon && (
+            <GameIcon src={d.icon} alt="" size={40} fallback={a.kind === 'slider' ? '' : family.tower} />
           )}
         </span>
         <div className="step__what">

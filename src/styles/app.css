@@ -1769,19 +1769,6 @@ strong {
   width: 44px;
   height: 44px;
 }
-.step__glyph {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--surface-tint);
-  color: var(--text);
-}
-.step__glyph .glyph {
-  width: 22px;
-  height: 22px;
-}
 .step__what {
   min-width: 0;
 }

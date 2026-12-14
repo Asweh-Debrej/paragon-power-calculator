@@ -257,7 +257,7 @@ function Outcome({
       return (
         <div className="result__body">
           <p className="callout callout--caution">
-            <Glyph name="wallet" />
+            <Glyph name="alert" />
             <span>
               Buying the Paragon takes <strong>{formatCash(o.needed)}</strong>. You’re{' '}
               <strong>{formatCash(o.needed - (budget ?? 0))}</strong> short.

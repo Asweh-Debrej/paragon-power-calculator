@@ -1,0 +1,3110 @@
+{
+  "source": "Bloons Wiki (bloons.fandom.com)",
+  "copyright": "Game artwork (c) Ninja Kiwi. Unofficial fan tool; not endorsed by Ninja Kiwi.",
+  "fetched": "2026-12-14",
+  "matching": "sha1 is the wiki original. match \"sha1\": the vendored file was made from those exact bytes. match \"name+size\": from the WebP copy the wiki CDN serves browsers, saved under the CDN file name and with the original pixel size.",
+  "count": 237,
+  "expected": 463,
+  "items": {
+    "paragon:DartMonkey": {
+      "file": "DartMonkey/paragon.webp",
+      "label": "Apex Plasma Master",
+      "source": "https://bloons.fandom.com/wiki/File:ApexPlasmaMasterUpgradeIcon.png",
+      "sourceFile": "ApexPlasmaMasterUpgradeIcon.png",
+      "sha1": "d98d9416b6eb99d1fd78be1a153aca3e630bbad8",
+      "match": "name+size",
+      "original": [
+        328,
+        328
+      ],
+      "bytes": 9100,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:DartMonkey": {
+      "file": "DartMonkey/base.webp",
+      "label": "Dart Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:000-DartMonkey.png",
+      "sourceFile": "000-DartMonkey.png",
+      "sha1": "58cc44d48a27a4ee1af3bafe49e6dd216c582c08",
+      "match": "name+size",
+      "original": [
+        677,
+        875
+      ],
+      "bytes": 3754
+    },
+    "upgrade:DartMonkey:0-1": {
+      "file": "DartMonkey/0-1.webp",
+      "label": "Sharp Shots",
+      "source": "https://bloons.fandom.com/wiki/File:SharpShotsUpgradeIcon.png",
+      "sourceFile": "SharpShotsUpgradeIcon.png",
+      "sha1": "c9fe764a907068d46c7a33fb1f7ebb214119c0ff",
+      "match": "name+size",
+      "original": [
+        158,
+        145
+      ],
+      "bytes": 3396
+    },
+    "upgrade:DartMonkey:0-2": {
+      "file": "DartMonkey/0-2.webp",
+      "label": "Razor Sharp Shots",
+      "source": "https://bloons.fandom.com/wiki/File:RazorSharpShotsUpgradeIcon.png",
+      "sourceFile": "RazorSharpShotsUpgradeIcon.png",
+      "sha1": "2b558ff8957d67fc93426b227254216502a0e9bf",
+      "match": "name+size",
+      "original": [
+        164,
+        150
+      ],
+      "bytes": 3294
+    },
+    "upgrade:DartMonkey:0-3": {
+      "file": "DartMonkey/0-3.webp",
+      "label": "Spike-o-pult",
+      "source": "https://bloons.fandom.com/wiki/File:Spike-o-pultUpgradeIcon.png",
+      "sourceFile": "Spike-o-pultUpgradeIcon.png",
+      "sha1": "d2c4d15f48f6554495596bcc740ac296aa22451c",
+      "match": "name+size",
+      "original": [
+        145,
+        144
+      ],
+      "bytes": 3022
+    },
+    "upgrade:DartMonkey:0-4": {
+      "file": "DartMonkey/0-4.webp",
+      "label": "Juggernaut",
+      "source": "https://bloons.fandom.com/wiki/File:JuggernautUpgradeIcon.png",
+      "sourceFile": "JuggernautUpgradeIcon.png",
+      "sha1": "2f71cdb0475ccce330c81b12ffbbe674e5bd22f3",
+      "match": "name+size",
+      "original": [
+        301,
+        292
+      ],
+      "bytes": 3932
+    },
+    "upgrade:DartMonkey:0-5": {
+      "file": "DartMonkey/0-5.webp",
+      "label": "Ultra-Juggernaut",
+      "source": "https://bloons.fandom.com/wiki/File:UltraJuggernautUpgradeIcon.png",
+      "sourceFile": "UltraJuggernautUpgradeIcon.png",
+      "sha1": "13b97244ac938ed9731dd4ea9fbf267cf09063af",
+      "match": "name+size",
+      "original": [
+        320,
+        304
+      ],
+      "bytes": 4082
+    },
+    "upgrade:DartMonkey:1-1": {
+      "file": "DartMonkey/1-1.webp",
+      "label": "Quick Shots",
+      "source": "https://bloons.fandom.com/wiki/File:QuickShotsUpgradeIcon.png",
+      "sourceFile": "QuickShotsUpgradeIcon.png",
+      "sha1": "a91e2de7b68726cdee153b36d2814b4fc266b029",
+      "match": "name+size",
+      "original": [
+        302,
+        278
+      ],
+      "bytes": 3334
+    },
+    "upgrade:DartMonkey:1-2": {
+      "file": "DartMonkey/1-2.webp",
+      "label": "Very Quick Shots",
+      "source": "https://bloons.fandom.com/wiki/File:VeryQuickShotsUpgradeIcon.png",
+      "sourceFile": "VeryQuickShotsUpgradeIcon.png",
+      "sha1": "adbd350d08372a94c7df2ee767c560533e19f727",
+      "match": "name+size",
+      "original": [
+        302,
+        299
+      ],
+      "bytes": 4104
+    },
+    "upgrade:DartMonkey:1-3": {
+      "file": "DartMonkey/1-3.webp",
+      "label": "Triple Shot",
+      "source": "https://bloons.fandom.com/wiki/File:TripleShotUpgradeIcon.png",
+      "sourceFile": "TripleShotUpgradeIcon.png",
+      "sha1": "08778741559a7a432b33075e6a5aa92786ac9924",
+      "match": "name+size",
+      "original": [
+        311,
+        317
+      ],
+      "bytes": 3356
+    },
+    "upgrade:DartMonkey:1-4": {
+      "file": "DartMonkey/1-4.webp",
+      "label": "Super Monkey Fan Club",
+      "source": "https://bloons.fandom.com/wiki/File:SuperMonkeyFanClubUpgradeIcon.png",
+      "sourceFile": "SuperMonkeyFanClubUpgradeIcon.png",
+      "sha1": "9db970a86ec559f5c935d2bcb3b297e6304aa1ca",
+      "match": "name+size",
+      "original": [
+        288,
+        297
+      ],
+      "bytes": 3746
+    },
+    "upgrade:DartMonkey:1-5": {
+      "file": "DartMonkey/1-5.webp",
+      "label": "Plasma Monkey Fan Club",
+      "source": "https://bloons.fandom.com/wiki/File:PlasmaMonkeyFanClubUpgradeIcon.png",
+      "sourceFile": "PlasmaMonkeyFanClubUpgradeIcon.png",
+      "sha1": "2ed1c9178b0ac73a3230d7e2e516ea4146287715",
+      "match": "name+size",
+      "original": [
+        328,
+        328
+      ],
+      "bytes": 3290
+    },
+    "upgrade:DartMonkey:2-1": {
+      "file": "DartMonkey/2-1.webp",
+      "label": "Long Range Darts",
+      "source": "https://bloons.fandom.com/wiki/File:LongRangeDartsUpgradeIcon.png",
+      "sourceFile": "LongRangeDartsUpgradeIcon.png",
+      "sha1": "41460c09ae942d71440d3f1a565ce744f252c2f0",
+      "match": "name+size",
+      "original": [
+        154,
+        159
+      ],
+      "bytes": 3816
+    },
+    "upgrade:DartMonkey:2-2": {
+      "file": "DartMonkey/2-2.webp",
+      "label": "Enhanced Eyesight",
+      "source": "https://bloons.fandom.com/wiki/File:EnhancedEyesightUpgradeIcon.png",
+      "sourceFile": "EnhancedEyesightUpgradeIcon.png",
+      "sha1": "657f7e7470d4e91bb61a3c60434c4dd2fc8d17e4",
+      "match": "name+size",
+      "original": [
+        163,
+        164
+      ],
+      "bytes": 3288
+    },
+    "upgrade:DartMonkey:2-3": {
+      "file": "DartMonkey/2-3.webp",
+      "label": "Crossbow",
+      "source": "https://bloons.fandom.com/wiki/File:CrossbowUpgradeIcon.png",
+      "sourceFile": "CrossbowUpgradeIcon.png",
+      "sha1": "80353d0ed4817a1256d2cae162757f460f7069a9",
+      "match": "name+size",
+      "original": [
+        163,
+        137
+      ],
+      "bytes": 3256
+    },
+    "upgrade:DartMonkey:2-4": {
+      "file": "DartMonkey/2-4.webp",
+      "label": "Sharp Shooter",
+      "source": "https://bloons.fandom.com/wiki/File:SharpShooterUpgradeIcon.png",
+      "sourceFile": "SharpShooterUpgradeIcon.png",
+      "sha1": "5ec50f02ec877f947c1f3b1713d173e9c3c5be06",
+      "match": "name+size",
+      "original": [
+        164,
+        151
+      ],
+      "bytes": 2840
+    },
+    "upgrade:DartMonkey:2-5": {
+      "file": "DartMonkey/2-5.webp",
+      "label": "Crossbow Master",
+      "source": "https://bloons.fandom.com/wiki/File:CrossbowMasterUpgradeIcon.png",
+      "sourceFile": "CrossbowMasterUpgradeIcon.png",
+      "sha1": "d3ad3e4835544f2955057cb3a19d6d7e71d3a4c3",
+      "match": "name+size",
+      "original": [
+        164,
+        158
+      ],
+      "bytes": 2988
+    },
+    "paragon:BoomerangMonkey": {
+      "file": "BoomerangMonkey/paragon.webp",
+      "label": "Glaive Dominus",
+      "source": "https://bloons.fandom.com/wiki/File:GlaiveDominusUpgradeIcon.png",
+      "sourceFile": "GlaiveDominusUpgradeIcon.png",
+      "sha1": "5c3a5b4d69ebfefb45ca6e756e03f17fadbfcad0",
+      "match": "name+size",
+      "original": [
+        328,
+        300
+      ],
+      "bytes": 8108,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:BoomerangMonkey": {
+      "file": "BoomerangMonkey/base.webp",
+      "label": "Boomerang Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:000-BoomerangMonkey.png",
+      "sourceFile": "000-BoomerangMonkey.png",
+      "sha1": "f8bf423726f5381fc2061f811d5a3691e9b3cc90",
+      "match": "name+size",
+      "original": [
+        933,
+        760
+      ],
+      "bytes": 4612
+    },
+    "upgrade:BoomerangMonkey:0-1": {
+      "file": "BoomerangMonkey/0-1.webp",
+      "label": "Improved Rangs",
+      "source": "https://bloons.fandom.com/wiki/File:ImprovedRangsUpgradeIcon.png",
+      "sourceFile": "ImprovedRangsUpgradeIcon.png",
+      "sha1": "2dd4be9ba7792bf6d94e1928cfee8c5bdfbfe538",
+      "match": "name+size",
+      "original": [
+        165,
+        158
+      ],
+      "bytes": 2692
+    },
+    "upgrade:BoomerangMonkey:0-2": {
+      "file": "BoomerangMonkey/0-2.webp",
+      "label": "Glaives",
+      "source": "https://bloons.fandom.com/wiki/File:GlaivesUpgradeIcon.png",
+      "sourceFile": "GlaivesUpgradeIcon.png",
+      "sha1": "98a3feead6edf48f18819c5de3d53901e017ecc9",
+      "match": "name+size",
+      "original": [
+        164,
+        154
+      ],
+      "bytes": 5426
+    },
+    "upgrade:BoomerangMonkey:0-3": {
+      "file": "BoomerangMonkey/0-3.webp",
+      "label": "Glaive Ricochet",
+      "source": "https://bloons.fandom.com/wiki/File:GlaiveRicochetUpgradeIcon.png",
+      "sourceFile": "GlaiveRicochetUpgradeIcon.png",
+      "sha1": "c6e937b72c467643368b916b81fd490aed84d648",
+      "match": "name+size",
+      "original": [
+        165,
+        160
+      ],
+      "bytes": 3864
+    },
+    "upgrade:BoomerangMonkey:0-4": {
+      "file": "BoomerangMonkey/0-4.webp",
+      "label": "M.O.A.R Glaives",
+      "source": "https://bloons.fandom.com/wiki/File:MoarGlaivesUpgradeIcon.png",
+      "sourceFile": "MoarGlaivesUpgradeIcon.png",
+      "sha1": "96e7d2007b34870b0728f6ae6e28041ea3b5908e",
+      "match": "name+size",
+      "original": [
+        163,
+        164
+      ],
+      "bytes": 4512
+    },
+    "upgrade:BoomerangMonkey:0-5": {
+      "file": "BoomerangMonkey/0-5.webp",
+      "label": "Glaive Lord",
+      "source": "https://bloons.fandom.com/wiki/File:GlaiveLordUpgradeIcon.png",
+      "sourceFile": "GlaiveLordUpgradeIcon.png",
+      "sha1": "e924e4a1b1f01c836c4c5bc712bce8be5ffcb055",
+      "match": "name+size",
+      "original": [
+        162,
+        163
+      ],
+      "bytes": 5204
+    },
+    "upgrade:BoomerangMonkey:1-1": {
+      "file": "BoomerangMonkey/1-1.webp",
+      "label": "Faster Throwing",
+      "source": "https://bloons.fandom.com/wiki/File:FasterThrowingUpgradeIcon.png",
+      "sourceFile": "FasterThrowingUpgradeIcon.png",
+      "sha1": "e75fd56466b0481615700f4fe0710c7c5d65df9e",
+      "match": "name+size",
+      "original": [
+        156,
+        161
+      ],
+      "bytes": 3922
+    },
+    "upgrade:BoomerangMonkey:1-2": {
+      "file": "BoomerangMonkey/1-2.webp",
+      "label": "Faster Rangs",
+      "source": "https://bloons.fandom.com/wiki/File:FasterRangsUpgradeIcon.png",
+      "sourceFile": "FasterRangsUpgradeIcon.png",
+      "sha1": "92a500ff53d023e4fc5026d63939ab1da9f39586",
+      "match": "name+size",
+      "original": [
+        160,
+        162
+      ],
+      "bytes": 3492
+    },
+    "upgrade:BoomerangMonkey:1-3": {
+      "file": "BoomerangMonkey/1-3.webp",
+      "label": "Bionic Boomerang",
+      "source": "https://bloons.fandom.com/wiki/File:BionicBoomerangUpgradeIcon.png",
+      "sourceFile": "BionicBoomerangUpgradeIcon.png",
+      "sha1": "7e73b953d0d76a80bca7f640cdac4d2fb73c8c3c",
+      "match": "name+size",
+      "original": [
+        122,
+        165
+      ],
+      "bytes": 3028
+    },
+    "upgrade:BoomerangMonkey:1-4": {
+      "file": "BoomerangMonkey/1-4.webp",
+      "label": "Turbo Charge",
+      "source": "https://bloons.fandom.com/wiki/File:TurboChargeUpgradeIcon.png",
+      "sourceFile": "TurboChargeUpgradeIcon.png",
+      "sha1": "4e9c8705fa98b134815c877d9538f57846e6b446",
+      "match": "name+size",
+      "original": [
+        165,
+        165
+      ],
+      "bytes": 3170
+    },
+    "upgrade:BoomerangMonkey:1-5": {
+      "file": "BoomerangMonkey/1-5.webp",
+      "label": "Perma Charge",
+      "source": "https://bloons.fandom.com/wiki/File:PermaChargeUpgradeIcon.png",
+      "sourceFile": "PermaChargeUpgradeIcon.png",
+      "sha1": "1f4f1ee85430f318adac34ba1816c5d11e6ea863",
+      "match": "name+size",
+      "original": [
+        317,
+        313
+      ],
+      "bytes": 3508
+    },
+    "upgrade:BoomerangMonkey:2-1": {
+      "file": "BoomerangMonkey/2-1.webp",
+      "label": "Long Range Rangs",
+      "source": "https://bloons.fandom.com/wiki/File:LongRangeRangsUpgradeIcon.png",
+      "sourceFile": "LongRangeRangsUpgradeIcon.png",
+      "sha1": "d759db901acdbe7ae64741948d035ac02ce355c1",
+      "match": "name+size",
+      "original": [
+        153,
+        160
+      ],
+      "bytes": 3806
+    },
+    "upgrade:BoomerangMonkey:2-2": {
+      "file": "BoomerangMonkey/2-2.webp",
+      "label": "Red Hot Rangs",
+      "source": "https://bloons.fandom.com/wiki/File:RedHotRangsUpgradeIcon.png",
+      "sourceFile": "RedHotRangsUpgradeIcon.png",
+      "sha1": "3db232ae0b6fa30010a0cb1f010114b93b956e80",
+      "match": "name+size",
+      "original": [
+        313,
+        311
+      ],
+      "bytes": 5114
+    },
+    "upgrade:BoomerangMonkey:2-3": {
+      "file": "BoomerangMonkey/2-3.webp",
+      "label": "Kylie Boomerang",
+      "source": "https://bloons.fandom.com/wiki/File:KylieBoomerangUpgradeIcon.png",
+      "sourceFile": "KylieBoomerangUpgradeIcon.png",
+      "sha1": "c66b1f4288b5dd1db272af6e97ad1b1d8c0ca053",
+      "match": "name+size",
+      "original": [
+        306,
+        293
+      ],
+      "bytes": 2774
+    },
+    "upgrade:BoomerangMonkey:2-4": {
+      "file": "BoomerangMonkey/2-4.webp",
+      "label": "MOAB Press",
+      "source": "https://bloons.fandom.com/wiki/File:MOABPressUpgradeIcon.png",
+      "sourceFile": "MOABPressUpgradeIcon.png",
+      "sha1": "e71541209b0081f11d0155719aef364d0948719e",
+      "match": "name+size",
+      "original": [
+        309,
+        284
+      ],
+      "bytes": 3294
+    },
+    "upgrade:BoomerangMonkey:2-5": {
+      "file": "BoomerangMonkey/2-5.webp",
+      "label": "MOAB Domination",
+      "source": "https://bloons.fandom.com/wiki/File:MOABDominationUpgradeIcon.png",
+      "sourceFile": "MOABDominationUpgradeIcon.png",
+      "sha1": "80f1cd6dfb0e05d39f3865ab1d1e0b08cb91f186",
+      "match": "name+size",
+      "original": [
+        165,
+        165
+      ],
+      "bytes": 4748
+    },
+    "paragon:BombShooter": {
+      "file": "BombShooter/paragon.webp",
+      "label": "Ballistic Obliteration Missile Bunker",
+      "source": "https://bloons.fandom.com/wiki/File:BombParagonIcon.png",
+      "sourceFile": "BombParagonIcon.png",
+      "sha1": "071aa10cad4fbb26ae7242a7a7688a2026828e89",
+      "match": "name+size",
+      "original": [
+        328,
+        321
+      ],
+      "bytes": 9246,
+      "mapping": "Paragon upgrade icon (wiki short name)"
+    },
+    "base:BombShooter": {
+      "file": "BombShooter/base.webp",
+      "label": "Bomb Shooter",
+      "source": "https://bloons.fandom.com/wiki/File:000-BombShooter.png",
+      "sourceFile": "000-BombShooter.png",
+      "sha1": "ded33e3eee9dd32c523b49a16d37c32605c6ed02",
+      "match": "name+size",
+      "original": [
+        788,
+        665
+      ],
+      "bytes": 2832
+    },
+    "upgrade:BombShooter:0-1": {
+      "file": "BombShooter/0-1.webp",
+      "label": "Bigger Bombs",
+      "source": "https://bloons.fandom.com/wiki/File:BiggerBombsUpgradeIcon.png",
+      "sourceFile": "BiggerBombsUpgradeIcon.png",
+      "sha1": "e799e0f61bac39340df9a78499c4fae114f25554",
+      "match": "name+size",
+      "original": [
+        263,
+        263
+      ],
+      "bytes": 3050
+    },
+    "upgrade:BombShooter:0-2": {
+      "file": "BombShooter/0-2.webp",
+      "label": "Heavy Bombs",
+      "source": "https://bloons.fandom.com/wiki/File:HeavyBombsUpgradeIcon.png",
+      "sourceFile": "HeavyBombsUpgradeIcon.png",
+      "sha1": "dcbe75dd63053367cc24b668ad935cd6310244b9",
+      "match": "name+size",
+      "original": [
+        303,
+        316
+      ],
+      "bytes": 3410
+    },
+    "upgrade:BombShooter:0-3": {
+      "file": "BombShooter/0-3.webp",
+      "label": "Really Big Bombs",
+      "source": "https://bloons.fandom.com/wiki/File:ReallyBigBombsUpgradeIcon.png",
+      "sourceFile": "ReallyBigBombsUpgradeIcon.png",
+      "sha1": "a09dbe0c4efd2075ff5648c0520c1d30f350a4f0",
+      "match": "name+size",
+      "original": [
+        321,
+        319
+      ],
+      "bytes": 3256
+    },
+    "upgrade:BombShooter:0-4": {
+      "file": "BombShooter/0-4.webp",
+      "label": "Bloon Impact",
+      "source": "https://bloons.fandom.com/wiki/File:BloonImpactUpgradeIcon.png",
+      "sourceFile": "BloonImpactUpgradeIcon.png",
+      "sha1": "c754cf33495a3ca9938555a49386e1595965cb39",
+      "match": "name+size",
+      "original": [
+        161,
+        161
+      ],
+      "bytes": 3946
+    },
+    "upgrade:BombShooter:0-5": {
+      "file": "BombShooter/0-5.webp",
+      "label": "Bloon Crush",
+      "source": "https://bloons.fandom.com/wiki/File:BloonCrushUpgradeIcon.png",
+      "sourceFile": "BloonCrushUpgradeIcon.png",
+      "sha1": "364b9295e26573882bcfce67bfbb68e2a68fbd87",
+      "match": "name+size",
+      "original": [
+        165,
+        165
+      ],
+      "bytes": 4720
+    },
+    "upgrade:BombShooter:1-1": {
+      "file": "BombShooter/1-1.webp",
+      "label": "Faster Reload",
+      "source": "https://bloons.fandom.com/wiki/File:FasterReloadUpgradeIcon.png",
+      "sourceFile": "FasterReloadUpgradeIcon.png",
+      "sha1": "7fce84785dd48a9b8c53e37d269f1de0f6b78b4e",
+      "match": "name+size",
+      "original": [
+        156,
+        159
+      ],
+      "bytes": 4024
+    },
+    "upgrade:BombShooter:1-2": {
+      "file": "BombShooter/1-2.webp",
+      "label": "Missile Launcher",
+      "source": "https://bloons.fandom.com/wiki/File:MissileLauncherUpgradeIcon.png",
+      "sourceFile": "MissileLauncherUpgradeIcon.png",
+      "sha1": "00ce6b0b2a1cf6fb4372e67db17b2c274e7388f5",
+      "match": "name+size",
+      "original": [
+        136,
+        139
+      ],
+      "bytes": 2844
+    },
+    "upgrade:BombShooter:1-3": {
+      "file": "BombShooter/1-3.webp",
+      "label": "MOAB Mauler",
+      "source": "https://bloons.fandom.com/wiki/File:MoabMaulerUpgradeIcon.png",
+      "sourceFile": "MoabMaulerUpgradeIcon.png",
+      "sha1": "29a0fae60b6db891ca2a7736dbac71330c975832",
+      "match": "name+size",
+      "original": [
+        151,
+        147
+      ],
+      "bytes": 3896
+    },
+    "upgrade:BombShooter:1-4": {
+      "file": "BombShooter/1-4.webp",
+      "label": "MOAB Assassin",
+      "source": "https://bloons.fandom.com/wiki/File:MoabAssassinUpgradeIcon.png",
+      "sourceFile": "MoabAssassinUpgradeIcon.png",
+      "sha1": "c9a313d0e68786e15d3a7536898e81b9b5e0ea04",
+      "match": "name+size",
+      "original": [
+        138,
+        161
+      ],
+      "bytes": 3236
+    },
+    "upgrade:BombShooter:1-5": {
+      "file": "BombShooter/1-5.webp",
+      "label": "MOAB Eliminator",
+      "source": "https://bloons.fandom.com/wiki/File:MoabEliminatorUpgradeIcon.png",
+      "sourceFile": "MoabEliminatorUpgradeIcon.png",
+      "sha1": "15591caae625428b2ef8284a8322169deae930b5",
+      "match": "name+size",
+      "original": [
+        165,
+        165
+      ],
+      "bytes": 3934
+    },
+    "upgrade:BombShooter:2-1": {
+      "file": "BombShooter/2-1.webp",
+      "label": "Extra Range",
+      "source": "https://bloons.fandom.com/wiki/File:ExtraRangeUpgradeIcon.png",
+      "sourceFile": "ExtraRangeUpgradeIcon.png",
+      "sha1": "bf25a4c058872fdceecdd922f9c6ca73c18531e0",
+      "match": "name+size",
+      "original": [
+        156,
+        162
+      ],
+      "bytes": 3864
+    },
+    "upgrade:BombShooter:2-2": {
+      "file": "BombShooter/2-2.webp",
+      "label": "Frag Bombs",
+      "source": "https://bloons.fandom.com/wiki/File:FragBombsUpgradeIcon.png",
+      "sourceFile": "FragBombsUpgradeIcon.png",
+      "sha1": "f8d4a7bea4587b6cdeaadb5de823f1a8376a3c78",
+      "match": "name+size",
+      "original": [
+        162,
+        161
+      ],
+      "bytes": 5418
+    },
+    "upgrade:BombShooter:2-3": {
+      "file": "BombShooter/2-3.webp",
+      "label": "Cluster Bombs",
+      "source": "https://bloons.fandom.com/wiki/File:ClusterBombsUpgradeIcon.png",
+      "sourceFile": "ClusterBombsUpgradeIcon.png",
+      "sha1": "9fa044fd14a2ab929b5677e4f14e353f8b378154",
+      "match": "name+size",
+      "original": [
+        323,
+        316
+      ],
+      "bytes": 5138
+    },
+    "upgrade:BombShooter:2-4": {
+      "file": "BombShooter/2-4.webp",
+      "label": "Recursive Cluster",
+      "source": "https://bloons.fandom.com/wiki/File:RecursiveClusterUpgradeIcon.png",
+      "sourceFile": "RecursiveClusterUpgradeIcon.png",
+      "sha1": "ab5ea7017f89cff0f8acd49939886fafd0bdcd33",
+      "match": "name+size",
+      "original": [
+        165,
+        165
+      ],
+      "bytes": 5474
+    },
+    "upgrade:BombShooter:2-5": {
+      "file": "BombShooter/2-5.webp",
+      "label": "Bomb Blitz",
+      "source": "https://bloons.fandom.com/wiki/File:BombBlitzUpgradeIcon.png",
+      "sourceFile": "BombBlitzUpgradeIcon.png",
+      "sha1": "34e3e18c5c342eb4c0af5d0d43f1b0be9b05a05e",
+      "match": "name+size",
+      "original": [
+        165,
+        165
+      ],
+      "bytes": 5140
+    },
+    "paragon:TackShooter": {
+      "file": "TackShooter/paragon.webp",
+      "label": "Crucible of Steel and Flame",
+      "source": "https://bloons.fandom.com/wiki/File:TackShooterParagonIcon.png",
+      "sourceFile": "TackShooterParagonIcon.png",
+      "sha1": "e52bf7cc6e60ee758afc9efcf38eb4d6de0d6c2f",
+      "match": "name+size",
+      "original": [
+        328,
+        328
+      ],
+      "bytes": 7660,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:TackShooter": {
+      "file": "TackShooter/base.webp",
+      "label": "Tack Shooter",
+      "source": "https://bloons.fandom.com/wiki/File:000-TackShooter.png",
+      "sourceFile": "000-TackShooter.png",
+      "sha1": "8febf80f464e6146b9ee5fd02b19c1c71fc1ac47",
+      "match": "name+size",
+      "original": [
+        731,
+        787
+      ],
+      "bytes": 3714
+    },
+    "upgrade:TackShooter:0-1": {
+      "file": "TackShooter/0-1.webp",
+      "label": "Faster Shooting",
+      "source": "https://bloons.fandom.com/wiki/File:FasterShootingUpgradeIcon_(Tack).png",
+      "sourceFile": "FasterShootingUpgradeIcon (Tack).png",
+      "sha1": "2091aa4245137f29b7db2b36a1664277e008dc9b",
+      "match": "name+size",
+      "original": [
+        157,
+        155
+      ],
+      "bytes": 3484,
+      "mapping": "Faster Shooting: the generic file name is a redirect, so pin the Tack Shooter's own file"
+    },
+    "upgrade:TackShooter:0-2": {
+      "file": "TackShooter/0-2.webp",
+      "label": "Even Faster Shooting",
+      "source": "https://bloons.fandom.com/wiki/File:EvenFasterShootingUpgradeIcon.png",
+      "sourceFile": "EvenFasterShootingUpgradeIcon.png",
+      "sha1": "47f205a0885fced5ba1f8b85dd2c1640f992e57b",
+      "match": "name+size",
+      "original": [
+        157,
+        158
+      ],
+      "bytes": 3680
+    },
+    "upgrade:TackShooter:0-3": {
+      "file": "TackShooter/0-3.webp",
+      "label": "Hot Shots",
+      "source": "https://bloons.fandom.com/wiki/File:HotShotsUpgradeIcon.png",
+      "sourceFile": "HotShotsUpgradeIcon.png",
+      "sha1": "96df0cbd03f4b330bf9465400a172acf9c4e95b7",
+      "match": "name+size",
+      "original": [
+        155,
+        160
+      ],
+      "bytes": 4232
+    },
+    "upgrade:TackShooter:0-4": {
+      "file": "TackShooter/0-4.webp",
+      "label": "Ring of Fire",
+      "source": "https://bloons.fandom.com/wiki/File:RingOfFireUpgradeIcon.png",
+      "sourceFile": "RingOfFireUpgradeIcon.png",
+      "sha1": "e6aae35a246fa0b637eece20bed72d65d46e2130",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 6174
+    },
+    "upgrade:TackShooter:0-5": {
+      "file": "TackShooter/0-5.webp",
+      "label": "Inferno Ring",
+      "source": "https://bloons.fandom.com/wiki/File:InfernoRingUpgradeIcon.png",
+      "sourceFile": "InfernoRingUpgradeIcon.png",
+      "sha1": "5cdfb06e1b67acdbba7be666255f9d22ad9e7f38",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 5852
+    },
+    "upgrade:TackShooter:1-1": {
+      "file": "TackShooter/1-1.webp",
+      "label": "Long Range Tacks",
+      "source": "https://bloons.fandom.com/wiki/File:LongRangeTacksUpgradeIcon.png",
+      "sourceFile": "LongRangeTacksUpgradeIcon.png",
+      "sha1": "72af5799ec5f3bc02bd6198973007cc3dd768b7b",
+      "match": "name+size",
+      "original": [
+        152,
+        156
+      ],
+      "bytes": 3442
+    },
+    "upgrade:TackShooter:1-2": {
+      "file": "TackShooter/1-2.webp",
+      "label": "Super Range Tacks",
+      "source": "https://bloons.fandom.com/wiki/File:SuperRangeTacksUpgradeIcon.png",
+      "sourceFile": "SuperRangeTacksUpgradeIcon.png",
+      "sha1": "389db13ceab0a76ea92baa619b8467662fedd644",
+      "match": "name+size",
+      "original": [
+        164,
+        155
+      ],
+      "bytes": 3346
+    },
+    "upgrade:TackShooter:1-3": {
+      "file": "TackShooter/1-3.webp",
+      "label": "Blade Shooter",
+      "source": "https://bloons.fandom.com/wiki/File:BladeShooterUpgradeIcon.png",
+      "sourceFile": "BladeShooterUpgradeIcon.png",
+      "sha1": "298d9f2eba4bdfdd9890665b44f3e1c9978efcce",
+      "match": "name+size",
+      "original": [
+        161,
+        162
+      ],
+      "bytes": 5164
+    },
+    "upgrade:TackShooter:1-4": {
+      "file": "TackShooter/1-4.webp",
+      "label": "Blade Maelstrom",
+      "source": "https://bloons.fandom.com/wiki/File:BladeMaelstromUpgradeIcon.png",
+      "sourceFile": "BladeMaelstromUpgradeIcon.png",
+      "sha1": "6a94567c50b923d885537d0ef5bf37c169321d62",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4942
+    },
+    "upgrade:TackShooter:1-5": {
+      "file": "TackShooter/1-5.webp",
+      "label": "Super Maelstrom",
+      "source": "https://bloons.fandom.com/wiki/File:SuperMaelstromUpgradeIcon.png",
+      "sourceFile": "SuperMaelstromUpgradeIcon.png",
+      "sha1": "e1ed859407d7862414840b1744a4794832db10d9",
+      "match": "name+size",
+      "original": [
+        164,
+        160
+      ],
+      "bytes": 5660
+    },
+    "upgrade:TackShooter:2-1": {
+      "file": "TackShooter/2-1.webp",
+      "label": "More Tacks",
+      "source": "https://bloons.fandom.com/wiki/File:MoreTacksUpgradeIcon.png",
+      "sourceFile": "MoreTacksUpgradeIcon.png",
+      "sha1": "6b456f4e27e94649cc4268d447ff69229c19a4fa",
+      "match": "name+size",
+      "original": [
+        159,
+        159
+      ],
+      "bytes": 4398
+    },
+    "upgrade:TackShooter:2-2": {
+      "file": "TackShooter/2-2.webp",
+      "label": "Even More Tacks",
+      "source": "https://bloons.fandom.com/wiki/File:EvenMoreTacksUpgradeIcon.png",
+      "sourceFile": "EvenMoreTacksUpgradeIcon.png",
+      "sha1": "7f69a7dd80b6b5bac3d87f0e2aa7938f8c8e6030",
+      "match": "name+size",
+      "original": [
+        160,
+        164
+      ],
+      "bytes": 4370
+    },
+    "upgrade:TackShooter:2-3": {
+      "file": "TackShooter/2-3.webp",
+      "label": "Tack Sprayer",
+      "source": "https://bloons.fandom.com/wiki/File:TackSprayerUpgradeIcon.png",
+      "sourceFile": "TackSprayerUpgradeIcon.png",
+      "sha1": "6d980c0f45330c657ad8c5717febecb179cf35dd",
+      "match": "name+size",
+      "original": [
+        319,
+        317
+      ],
+      "bytes": 4714
+    },
+    "upgrade:TackShooter:2-4": {
+      "file": "TackShooter/2-4.webp",
+      "label": "Overdrive",
+      "source": "https://bloons.fandom.com/wiki/File:OverdriveUpgradeIcon.png",
+      "sourceFile": "OverdriveUpgradeIcon.png",
+      "sha1": "4565e3fac6fad7249094b5b8655260546112d921",
+      "match": "name+size",
+      "original": [
+        311,
+        311
+      ],
+      "bytes": 5960
+    },
+    "upgrade:TackShooter:2-5": {
+      "file": "TackShooter/2-5.webp",
+      "label": "The Tack Zone",
+      "source": "https://bloons.fandom.com/wiki/File:TheTackZoneUpgradeIcon.png",
+      "sourceFile": "TheTackZoneUpgradeIcon.png",
+      "sha1": "3990190a85ee38e8e094f339c215256a194ed745",
+      "match": "name+size",
+      "original": [
+        322,
+        321
+      ],
+      "bytes": 6536
+    },
+    "paragon:IceMonkey": {
+      "file": "IceMonkey/paragon.webp",
+      "label": "Herald of Everfrost",
+      "source": "https://bloons.fandom.com/wiki/File:IceParagonIcon.png",
+      "sourceFile": "IceParagonIcon.png",
+      "sha1": "752d4d156013593c49c25ad121cfd7bb25bb1eb2",
+      "match": "name+size",
+      "original": [
+        328,
+        328
+      ],
+      "bytes": 7694,
+      "mapping": "Paragon upgrade icon (wiki short name)"
+    },
+    "base:IceMonkey": {
+      "file": "IceMonkey/base.webp",
+      "label": "Ice Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:000-IceMonkey.png",
+      "sourceFile": "000-IceMonkey.png",
+      "sha1": "fe89000fe674cc6cc1f457ab585dcf6066053331",
+      "match": "name+size",
+      "original": [
+        852,
+        971
+      ],
+      "bytes": 4786
+    },
+    "upgrade:IceMonkey:0-1": {
+      "file": "IceMonkey/0-1.webp",
+      "label": "Permafrost",
+      "source": "https://bloons.fandom.com/wiki/File:PermafrostUpgradeIcon.png",
+      "sourceFile": "PermafrostUpgradeIcon.png",
+      "sha1": "08790f4417136170033547d2251c510706970a04",
+      "match": "name+size",
+      "original": [
+        201,
+        256
+      ],
+      "bytes": 3316
+    },
+    "upgrade:IceMonkey:0-2": {
+      "file": "IceMonkey/0-2.webp",
+      "label": "Cold Snap",
+      "source": "https://bloons.fandom.com/wiki/File:MetalFreezeUpgradeIcon.png",
+      "sourceFile": "MetalFreezeUpgradeIcon.png",
+      "sha1": "c5b3e2d1d59f3f0e97499b7dc931443bd1f2a340",
+      "match": "name+size",
+      "original": [
+        250,
+        255
+      ],
+      "bytes": 4566
+    },
+    "upgrade:IceMonkey:0-3": {
+      "file": "IceMonkey/0-3.webp",
+      "label": "Ice Shards",
+      "source": "https://bloons.fandom.com/wiki/File:IceShardsUpgradeIcon.png",
+      "sourceFile": "IceShardsUpgradeIcon.png",
+      "sha1": "e6c246c0fa2cd41ac75143a3fd0aeb5659a262f9",
+      "match": "name+size",
+      "original": [
+        256,
+        255
+      ],
+      "bytes": 5888
+    },
+    "upgrade:IceMonkey:0-4": {
+      "file": "IceMonkey/0-4.webp",
+      "label": "Embrittlement",
+      "source": "https://bloons.fandom.com/wiki/File:EmbrittlementUpgradeIcon.png",
+      "sourceFile": "EmbrittlementUpgradeIcon.png",
+      "sha1": "d6725f58533c9057b523c54384d666ad02c7a968",
+      "match": "name+size",
+      "original": [
+        252,
+        256
+      ],
+      "bytes": 5546
+    },
+    "upgrade:IceMonkey:0-5": {
+      "file": "IceMonkey/0-5.webp",
+      "label": "Super Brittle",
+      "source": "https://bloons.fandom.com/wiki/File:SuperBrittleUpgradeIcon.png",
+      "sourceFile": "SuperBrittleUpgradeIcon.png",
+      "sha1": "cb9cc42349c1f71730eecb29fc86f2a344051dd5",
+      "match": "name+size",
+      "original": [
+        256,
+        256
+      ],
+      "bytes": 6202
+    },
+    "upgrade:IceMonkey:1-1": {
+      "file": "IceMonkey/1-1.webp",
+      "label": "Enhanced Freeze",
+      "source": "https://bloons.fandom.com/wiki/File:EnhancedFreezeUpgradeIcon.png",
+      "sourceFile": "EnhancedFreezeUpgradeIcon.png",
+      "sha1": "3386fb44d8dcbe9cb35cfdd264e4a65821508d34",
+      "match": "name+size",
+      "original": [
+        233,
+        234
+      ],
+      "bytes": 3172
+    },
+    "upgrade:IceMonkey:1-2": {
+      "file": "IceMonkey/1-2.webp",
+      "label": "Deep Freeze",
+      "source": "https://bloons.fandom.com/wiki/File:DeepFreezeUpgradeIcon.png",
+      "sourceFile": "DeepFreezeUpgradeIcon.png",
+      "sha1": "a659357d9c51939d612b333ce7739b3fd4ea6847",
+      "match": "name+size",
+      "original": [
+        256,
+        249
+      ],
+      "bytes": 4186
+    },
+    "upgrade:IceMonkey:1-3": {
+      "file": "IceMonkey/1-3.webp",
+      "label": "Arctic Wind",
+      "source": "https://bloons.fandom.com/wiki/File:ArcticWindUpgradeIcon.png",
+      "sourceFile": "ArcticWindUpgradeIcon.png",
+      "sha1": "9c5debceaff5a360dce408700b7c32f27b0a640c",
+      "match": "name+size",
+      "original": [
+        256,
+        256
+      ],
+      "bytes": 5674
+    },
+    "upgrade:IceMonkey:1-4": {
+      "file": "IceMonkey/1-4.webp",
+      "label": "Snowstorm",
+      "source": "https://bloons.fandom.com/wiki/File:SnowstormUpgradeIcon.png",
+      "sourceFile": "SnowstormUpgradeIcon.png",
+      "sha1": "1a2446ac95a48d67ce19a7804e4fa4a785483b5a",
+      "match": "name+size",
+      "original": [
+        256,
+        256
+      ],
+      "bytes": 4534
+    },
+    "upgrade:IceMonkey:1-5": {
+      "file": "IceMonkey/1-5.webp",
+      "label": "Absolute Zero",
+      "source": "https://bloons.fandom.com/wiki/File:AbsoluteZeroUpgradeIcon.png",
+      "sourceFile": "AbsoluteZeroUpgradeIcon.png",
+      "sha1": "e1329794526c4baa5976b227c2a939aa19fde4f1",
+      "match": "name+size",
+      "original": [
+        256,
+        256
+      ],
+      "bytes": 4468
+    },
+    "upgrade:IceMonkey:2-1": {
+      "file": "IceMonkey/2-1.webp",
+      "label": "Larger Radius",
+      "source": "https://bloons.fandom.com/wiki/File:LargerRadiusUpgradeIcon.png",
+      "sourceFile": "LargerRadiusUpgradeIcon.png",
+      "sha1": "6ecb40254d4573a84afdaee201ec6afa79655e3d",
+      "match": "name+size",
+      "original": [
+        256,
+        256
+      ],
+      "bytes": 6748
+    },
+    "upgrade:IceMonkey:2-2": {
+      "file": "IceMonkey/2-2.webp",
+      "label": "Re-Freeze",
+      "source": "https://bloons.fandom.com/wiki/File:Re-FreezeUpgradeIcon.png",
+      "sourceFile": "Re-FreezeUpgradeIcon.png",
+      "sha1": "470f22cf320a5d7b02f7782e968ebd3ffa59afcb",
+      "match": "name+size",
+      "original": [
+        255,
+        256
+      ],
+      "bytes": 4230
+    },
+    "upgrade:IceMonkey:2-3": {
+      "file": "IceMonkey/2-3.webp",
+      "label": "Cryo Cannon",
+      "source": "https://bloons.fandom.com/wiki/File:CryoCannonUpgradeIcon.png",
+      "sourceFile": "CryoCannonUpgradeIcon.png",
+      "sha1": "8ae62f9979c1a2f8a9cf7c65ecb51d6a433b871f",
+      "match": "name+size",
+      "original": [
+        255,
+        256
+      ],
+      "bytes": 6034
+    },
+    "upgrade:IceMonkey:2-4": {
+      "file": "IceMonkey/2-4.webp",
+      "label": "Icicles",
+      "source": "https://bloons.fandom.com/wiki/File:IciclesUpgradeIcon.png",
+      "sourceFile": "IciclesUpgradeIcon.png",
+      "sha1": "3879ffeda919fc2ae11f2eed8455df6c2b90ae98",
+      "match": "name+size",
+      "original": [
+        256,
+        250
+      ],
+      "bytes": 4628
+    },
+    "upgrade:IceMonkey:2-5": {
+      "file": "IceMonkey/2-5.webp",
+      "label": "Icicle Impale",
+      "source": "https://bloons.fandom.com/wiki/File:IcicleImpaleUpgradeIcon.png",
+      "sourceFile": "IcicleImpaleUpgradeIcon.png",
+      "sha1": "fa46633fcb4c0011e20eca30ffabcb6ea4ad8f9f",
+      "match": "name+size",
+      "original": [
+        256,
+        250
+      ],
+      "bytes": 4720
+    },
+    "paragon:SniperMonkey": {
+      "file": "SniperMonkey/paragon.webp",
+      "label": "S.P.I.D.E.R. Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:SniperParagonIcon.png",
+      "sourceFile": "SniperParagonIcon.png",
+      "sha1": "fe4c886725eca77d54363bf7e68a62d68cc4f77b",
+      "match": "name+size",
+      "original": [
+        328,
+        325
+      ],
+      "bytes": 7116,
+      "mapping": "Paragon upgrade icon (wiki short name)"
+    },
+    "base:SniperMonkey": {
+      "file": "SniperMonkey/base.webp",
+      "label": "Sniper Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:000-SniperMonkey.png",
+      "sourceFile": "000-SniperMonkey.png",
+      "sha1": "120365f4bf41aaf0c5c8b2d70ab9432921a0802d",
+      "match": "name+size",
+      "original": [
+        668,
+        939
+      ],
+      "bytes": 3970
+    },
+    "upgrade:SniperMonkey:0-1": {
+      "file": "SniperMonkey/0-1.webp",
+      "label": "Full Metal Jacket",
+      "source": "https://bloons.fandom.com/wiki/File:FullMetalJacketUpgradeIcon.png",
+      "sourceFile": "FullMetalJacketUpgradeIcon.png",
+      "sha1": "e7904613d9dc9a19c953c9185ee00d18695dd2ca",
+      "match": "name+size",
+      "original": [
+        308,
+        308
+      ],
+      "bytes": 3708
+    },
+    "upgrade:SniperMonkey:0-2": {
+      "file": "SniperMonkey/0-2.webp",
+      "label": "Large Caliber",
+      "source": "https://bloons.fandom.com/wiki/File:LargeCalibreUpgradeIcon.png",
+      "sourceFile": "LargeCalibreUpgradeIcon.png",
+      "sha1": "ba04aee85a2b46673d39d5171905a977a2672808",
+      "match": "name+size",
+      "original": [
+        162,
+        162
+      ],
+      "bytes": 4078
+    },
+    "upgrade:SniperMonkey:0-3": {
+      "file": "SniperMonkey/0-3.webp",
+      "label": "Deadly Precision",
+      "source": "https://bloons.fandom.com/wiki/File:DeadlyPrecisionUpgradeIcon.png",
+      "sourceFile": "DeadlyPrecisionUpgradeIcon.png",
+      "sha1": "25b1cd10026ca290db657c8e205e3b93dd516909",
+      "match": "name+size",
+      "original": [
+        162,
+        162
+      ],
+      "bytes": 3858
+    },
+    "upgrade:SniperMonkey:0-4": {
+      "file": "SniperMonkey/0-4.webp",
+      "label": "Maim MOAB",
+      "source": "https://bloons.fandom.com/wiki/File:MaimMoabUpgradeIcon.png",
+      "sourceFile": "MaimMoabUpgradeIcon.png",
+      "sha1": "fad7eab370e82f7eee2c29ade0aeaf876fb35713",
+      "match": "name+size",
+      "original": [
+        156,
+        162
+      ],
+      "bytes": 4472
+    },
+    "upgrade:SniperMonkey:0-5": {
+      "file": "SniperMonkey/0-5.webp",
+      "label": "Cripple MOAB",
+      "source": "https://bloons.fandom.com/wiki/File:CrippleMoabUpgradeIcon.png",
+      "sourceFile": "CrippleMoabUpgradeIcon.png",
+      "sha1": "8d2cef45f32bd527ce6f68dd2dc4431dc3311052",
+      "match": "name+size",
+      "original": [
+        156,
+        145
+      ],
+      "bytes": 4066
+    },
+    "upgrade:SniperMonkey:1-1": {
+      "file": "SniperMonkey/1-1.webp",
+      "label": "Night Vision Goggles",
+      "source": "https://bloons.fandom.com/wiki/File:NightVisionGogglesUpgradeIcon.png",
+      "sourceFile": "NightVisionGogglesUpgradeIcon.png",
+      "sha1": "2b891c6eef33d2e0a3bec7783a31c0bf100dc407",
+      "match": "name+size",
+      "original": [
+        160,
+        106
+      ],
+      "bytes": 2782
+    },
+    "upgrade:SniperMonkey:1-2": {
+      "file": "SniperMonkey/1-2.webp",
+      "label": "Shrapnel Shot",
+      "source": "https://bloons.fandom.com/wiki/File:ShrapnelShotUpgradeIcon.png",
+      "sourceFile": "ShrapnelShotUpgradeIcon.png",
+      "sha1": "c940a8fc0ef9e5f3d7281dc91733c801360765b0",
+      "match": "name+size",
+      "original": [
+        161,
+        159
+      ],
+      "bytes": 5356
+    },
+    "upgrade:SniperMonkey:1-3": {
+      "file": "SniperMonkey/1-3.webp",
+      "label": "Bouncing Bullet",
+      "source": "https://bloons.fandom.com/wiki/File:BouncingBulletUpgradeIcon.png",
+      "sourceFile": "BouncingBulletUpgradeIcon.png",
+      "sha1": "aa56a41ce23701fb1abd9d5947d002959060bdb8",
+      "match": "name+size",
+      "original": [
+        159,
+        161
+      ],
+      "bytes": 5042
+    },
+    "upgrade:SniperMonkey:1-4": {
+      "file": "SniperMonkey/1-4.webp",
+      "label": "Supply Drop",
+      "source": "https://bloons.fandom.com/wiki/File:CashDropUpgradeIcon.png",
+      "sourceFile": "CashDropUpgradeIcon.png",
+      "sha1": "fff7eb7e2c61719b5eac0dd213121b573b97b9b0",
+      "match": "name+size",
+      "original": [
+        161,
+        163
+      ],
+      "bytes": 3252,
+      "mapping": "Supply Drop: the wiki's Supply Drop (BTD6) page uses this file as its upgrade icon"
+    },
+    "upgrade:SniperMonkey:1-5": {
+      "file": "SniperMonkey/1-5.webp",
+      "label": "Elite Sniper",
+      "source": "https://bloons.fandom.com/wiki/File:EliteSniperUpgradeIcon.png",
+      "sourceFile": "EliteSniperUpgradeIcon.png",
+      "sha1": "babadeb1fd6d842f6a3d0a14ecc1693ee610a566",
+      "match": "name+size",
+      "original": [
+        161,
+        161
+      ],
+      "bytes": 2684
+    },
+    "upgrade:SniperMonkey:2-1": {
+      "file": "SniperMonkey/2-1.webp",
+      "label": "Fast Firing",
+      "source": "https://bloons.fandom.com/wiki/File:FastFiringUpgradeIcon.png",
+      "sourceFile": "FastFiringUpgradeIcon.png",
+      "sha1": "8c2923ee19faab92c1a06a86068235b3ca11a069",
+      "match": "name+size",
+      "original": [
+        156,
+        60
+      ],
+      "bytes": 1766
+    },
+    "upgrade:SniperMonkey:2-2": {
+      "file": "SniperMonkey/2-2.webp",
+      "label": "Even Faster Firing",
+      "source": "https://bloons.fandom.com/wiki/File:EvenFasterFiringUpgradeIcon.png",
+      "sourceFile": "EvenFasterFiringUpgradeIcon.png",
+      "sha1": "0ff8687184af3edc5dd465da6c1408257a736866",
+      "match": "name+size",
+      "original": [
+        328,
+        328
+      ],
+      "bytes": 2990
+    },
+    "upgrade:SniperMonkey:2-3": {
+      "file": "SniperMonkey/2-3.webp",
+      "label": "Semi-Automatic",
+      "source": "https://bloons.fandom.com/wiki/File:SemiAutomaticUpgradeIcon.png",
+      "sourceFile": "SemiAutomaticUpgradeIcon.png",
+      "sha1": "1f934c10e8f2c862b78afe97d19b00c6f9ae164b",
+      "match": "name+size",
+      "original": [
+        120,
+        163
+      ],
+      "bytes": 2506
+    },
+    "upgrade:SniperMonkey:2-4": {
+      "file": "SniperMonkey/2-4.webp",
+      "label": "Full Auto Rifle",
+      "source": "https://bloons.fandom.com/wiki/File:FullAutoRifleUpgradeIcon.png",
+      "sourceFile": "FullAutoRifleUpgradeIcon.png",
+      "sha1": "6bda55c4f11c89d836c64e5dd6001bd452c19105",
+      "match": "name+size",
+      "original": [
+        162,
+        150
+      ],
+      "bytes": 3738
+    },
+    "upgrade:SniperMonkey:2-5": {
+      "file": "SniperMonkey/2-5.webp",
+      "label": "Elite Defender",
+      "source": "https://bloons.fandom.com/wiki/File:EliteDefenderUpgradeIcon.png",
+      "sourceFile": "EliteDefenderUpgradeIcon.png",
+      "sha1": "16139a0182d552d8dd544dde6fcfa35a34f2b04a",
+      "match": "name+size",
+      "original": [
+        163,
+        159
+      ],
+      "bytes": 3752
+    },
+    "paragon:MonkeySub": {
+      "file": "MonkeySub/paragon.webp",
+      "label": "Nautic Siege Core",
+      "source": "https://bloons.fandom.com/wiki/File:NauticSiegeCoreUpgradeIcon.png",
+      "sourceFile": "NauticSiegeCoreUpgradeIcon.png",
+      "sha1": "ae134dbf38a4fa6d9d99d006574d25093ca19a47",
+      "match": "name+size",
+      "original": [
+        156,
+        155
+      ],
+      "bytes": 5872,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:MonkeySub": {
+      "file": "MonkeySub/base.webp",
+      "label": "Monkey Sub",
+      "source": "https://bloons.fandom.com/wiki/File:000-MonkeySub.png",
+      "sourceFile": "000-MonkeySub.png",
+      "sha1": "ef9fa9803e71bbad64b0eca35c002aa195e104ec",
+      "match": "name+size",
+      "original": [
+        832,
+        892
+      ],
+      "bytes": 3960
+    },
+    "upgrade:MonkeySub:0-1": {
+      "file": "MonkeySub/0-1.webp",
+      "label": "Longer Range",
+      "source": "https://bloons.fandom.com/wiki/File:LongerRangeUpgradeIcon.png",
+      "sourceFile": "LongerRangeUpgradeIcon.png",
+      "sha1": "c6521a622f9e92b1d5da0097351e7353c6f27646",
+      "match": "name+size",
+      "original": [
+        159,
+        160
+      ],
+      "bytes": 3844
+    },
+    "upgrade:MonkeySub:0-2": {
+      "file": "MonkeySub/0-2.webp",
+      "label": "Advanced Intel",
+      "source": "https://bloons.fandom.com/wiki/File:AdvancedIntelUpgradeIcon.png",
+      "sourceFile": "AdvancedIntelUpgradeIcon.png",
+      "sha1": "0d60f09da60a7aea6c265ecd414ab826143a07bf",
+      "match": "name+size",
+      "original": [
+        160,
+        164
+      ],
+      "bytes": 3772
+    },
+    "upgrade:MonkeySub:0-3": {
+      "file": "MonkeySub/0-3.webp",
+      "label": "Submerge and Support",
+      "source": "https://bloons.fandom.com/wiki/File:SubmergeandSupportUpgradeIcon.png",
+      "sourceFile": "SubmergeandSupportUpgradeIcon.png",
+      "sha1": "754d9e868d49e2487a84193a0c889c32611e63ca",
+      "match": "name+size",
+      "original": [
+        292,
+        311
+      ],
+      "bytes": 2488
+    },
+    "upgrade:MonkeySub:0-4": {
+      "file": "MonkeySub/0-4.webp",
+      "label": "Bloontonium Reactor",
+      "source": "https://bloons.fandom.com/wiki/File:BloontoniumReactorUpgradeIcon.png",
+      "sourceFile": "BloontoniumReactorUpgradeIcon.png",
+      "sha1": "6fa0b04b43d179bce40a0332a24e8bae1a5a6513",
+      "match": "name+size",
+      "original": [
+        149,
+        164
+      ],
+      "bytes": 2592
+    },
+    "upgrade:MonkeySub:0-5": {
+      "file": "MonkeySub/0-5.webp",
+      "label": "Energizer",
+      "source": "https://bloons.fandom.com/wiki/File:EnergizerUpgradeIcon.png",
+      "sourceFile": "EnergizerUpgradeIcon.png",
+      "sha1": "10e291a3e0801075b0c04f19e753aba8bd851ed0",
+      "match": "name+size",
+      "original": [
+        149,
+        163
+      ],
+      "bytes": 3128
+    },
+    "upgrade:MonkeySub:1-1": {
+      "file": "MonkeySub/1-1.webp",
+      "label": "Barbed Darts",
+      "source": "https://bloons.fandom.com/wiki/File:BarbedDartsUpgradeIcon.png",
+      "sourceFile": "BarbedDartsUpgradeIcon.png",
+      "sha1": "e05ceb0bda97823915985f4310926286e7b95722",
+      "match": "name+size",
+      "original": [
+        160,
+        159
+      ],
+      "bytes": 4078
+    },
+    "upgrade:MonkeySub:1-2": {
+      "file": "MonkeySub/1-2.webp",
+      "label": "Heat-tipped Darts",
+      "source": "https://bloons.fandom.com/wiki/File:HeatTippedDartsUpgradeIcon.png",
+      "sourceFile": "HeatTippedDartsUpgradeIcon.png",
+      "sha1": "b036d21ed0e1c83be8d99148893882cb9c09840c",
+      "match": "name+size",
+      "original": [
+        160,
+        159
+      ],
+      "bytes": 4608
+    },
+    "upgrade:MonkeySub:1-3": {
+      "file": "MonkeySub/1-3.webp",
+      "label": "Ballistic Missile",
+      "source": "https://bloons.fandom.com/wiki/File:BallisticMissileUpgradeIcon.png",
+      "sourceFile": "BallisticMissileUpgradeIcon.png",
+      "sha1": "679a85937f22d38720309384376821aa06105396",
+      "match": "name+size",
+      "original": [
+        160,
+        163
+      ],
+      "bytes": 3160
+    },
+    "upgrade:MonkeySub:1-4": {
+      "file": "MonkeySub/1-4.webp",
+      "label": "First Strike Capability",
+      "source": "https://bloons.fandom.com/wiki/File:FirstStrikeCapabilityUpgradeIcon.png",
+      "sourceFile": "FirstStrikeCapabilityUpgradeIcon.png",
+      "sha1": "89fc22539c7fccde3d94f26765f12f7c7de05333",
+      "match": "name+size",
+      "original": [
+        144,
+        151
+      ],
+      "bytes": 4264
+    },
+    "upgrade:MonkeySub:1-5": {
+      "file": "MonkeySub/1-5.webp",
+      "label": "Pre-emptive Strike",
+      "source": "https://bloons.fandom.com/wiki/File:PreEmptiveStrikeUpgradeIcon.png",
+      "sourceFile": "PreEmptiveStrikeUpgradeIcon.png",
+      "sha1": "6b6954bec08e32a2ce050a076c61597b3620bb3e",
+      "match": "name+size",
+      "original": [
+        162,
+        163
+      ],
+      "bytes": 4244
+    },
+    "upgrade:MonkeySub:2-1": {
+      "file": "MonkeySub/2-1.webp",
+      "label": "Twin Guns",
+      "source": "https://bloons.fandom.com/wiki/File:TwinGunsUpgradeIcon.png",
+      "sourceFile": "TwinGunsUpgradeIcon.png",
+      "sha1": "9d559d6359704b848a1f40f02f6783ea419fe83c",
+      "match": "name+size",
+      "original": [
+        164,
+        99
+      ],
+      "bytes": 2160
+    },
+    "upgrade:MonkeySub:2-2": {
+      "file": "MonkeySub/2-2.webp",
+      "label": "Airburst Darts",
+      "source": "https://bloons.fandom.com/wiki/File:AirburstDartsUpgradeIcon.png",
+      "sourceFile": "AirburstDartsUpgradeIcon.png",
+      "sha1": "f97a2c0e5b7507dcd9a6fbfe92353430ee80b821",
+      "match": "name+size",
+      "original": [
+        160,
+        159
+      ],
+      "bytes": 4120
+    },
+    "upgrade:MonkeySub:2-3": {
+      "file": "MonkeySub/2-3.webp",
+      "label": "Triple Guns",
+      "source": "https://bloons.fandom.com/wiki/File:TripleGunsUpgradeIcon.png",
+      "sourceFile": "TripleGunsUpgradeIcon.png",
+      "sha1": "dc4b481ab2c872628b11063422f6c6b7b76ea596",
+      "match": "name+size",
+      "original": [
+        164,
+        93
+      ],
+      "bytes": 2106
+    },
+    "upgrade:MonkeySub:2-4": {
+      "file": "MonkeySub/2-4.webp",
+      "label": "Armor Piercing Darts",
+      "source": "https://bloons.fandom.com/wiki/File:ArmorPiercingDartsUpgradeIcon.png",
+      "sourceFile": "ArmorPiercingDartsUpgradeIcon.png",
+      "sha1": "10a7040f7aa67a1ac8b2d9cf950eb5d1eb37b2ac",
+      "match": "name+size",
+      "original": [
+        303,
+        299
+      ],
+      "bytes": 3230
+    },
+    "upgrade:MonkeySub:2-5": {
+      "file": "MonkeySub/2-5.webp",
+      "label": "Sub Commander",
+      "source": "https://bloons.fandom.com/wiki/File:SubCommanderUpgradeIcon.png",
+      "sourceFile": "SubCommanderUpgradeIcon.png",
+      "sha1": "0d84437fdc050c48268a42cae47ba292330752fa",
+      "match": "name+size",
+      "original": [
+        142,
+        164
+      ],
+      "bytes": 4186
+    },
+    "paragon:MonkeyBuccaneer": {
+      "file": "MonkeyBuccaneer/paragon.webp",
+      "label": "Navarch of the Seas",
+      "source": "https://bloons.fandom.com/wiki/File:NavarchOfTheSeasUpgradeIcon.png",
+      "sourceFile": "NavarchOfTheSeasUpgradeIcon.png",
+      "sha1": "4870e580c25991ea67987b779519283741a7315d",
+      "match": "name+size",
+      "original": [
+        323,
+        327
+      ],
+      "bytes": 8678,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:MonkeyBuccaneer": {
+      "file": "MonkeyBuccaneer/base.webp",
+      "label": "Monkey Buccaneer",
+      "source": "https://bloons.fandom.com/wiki/File:000-MonkeyBuccaneer.png",
+      "sourceFile": "000-MonkeyBuccaneer.png",
+      "sha1": "6b769aff03271e808e557e353b018cd70ffc164c",
+      "match": "name+size",
+      "original": [
+        756,
+        1024
+      ],
+      "bytes": 3942
+    },
+    "upgrade:MonkeyBuccaneer:0-3": {
+      "file": "MonkeyBuccaneer/0-3.webp",
+      "label": "Destroyer",
+      "source": "https://bloons.fandom.com/wiki/File:DestroyerUpgradeIcon.png",
+      "sourceFile": "DestroyerUpgradeIcon.png",
+      "sha1": "8322e571ef513c5e3969991f47d374ce05dfaa50",
+      "match": "name+size",
+      "original": [
+        152,
+        152
+      ],
+      "bytes": 3230
+    },
+    "upgrade:MonkeyBuccaneer:0-4": {
+      "file": "MonkeyBuccaneer/0-4.webp",
+      "label": "Aircraft Carrier",
+      "source": "https://bloons.fandom.com/wiki/File:AircraftCarrierUpgradeIcon.png",
+      "sourceFile": "AircraftCarrierUpgradeIcon.png",
+      "sha1": "b62117f43cadc92e468d17755103a2bc1d855fb4",
+      "match": "name+size",
+      "original": [
+        161,
+        158
+      ],
+      "bytes": 3524
+    },
+    "upgrade:MonkeyBuccaneer:0-5": {
+      "file": "MonkeyBuccaneer/0-5.webp",
+      "label": "Carrier Flagship",
+      "source": "https://bloons.fandom.com/wiki/File:CarrierFlagshipUpgradeIcon.png",
+      "sourceFile": "CarrierFlagshipUpgradeIcon.png",
+      "sha1": "364c83baf5afdeebc19a8d832385a1acf345c305",
+      "match": "name+size",
+      "original": [
+        162,
+        164
+      ],
+      "bytes": 3390
+    },
+    "upgrade:MonkeyBuccaneer:1-1": {
+      "file": "MonkeyBuccaneer/1-1.webp",
+      "label": "Grape Shot",
+      "source": "https://bloons.fandom.com/wiki/File:GrapeShotUpgradeIcon.png",
+      "sourceFile": "GrapeShotUpgradeIcon.png",
+      "sha1": "dce04472567eb0ad7512490bfb42ece9baf6ed13",
+      "match": "name+size",
+      "original": [
+        157,
+        161
+      ],
+      "bytes": 4142
+    },
+    "upgrade:MonkeyBuccaneer:1-2": {
+      "file": "MonkeyBuccaneer/1-2.webp",
+      "label": "Hot Shot",
+      "source": "https://bloons.fandom.com/wiki/File:HotShotUpgradeIcon.png",
+      "sourceFile": "HotShotUpgradeIcon.png",
+      "sha1": "b494e282b7e932d2622c1dd8483fbada80f2aee7",
+      "match": "name+size",
+      "original": [
+        156,
+        153
+      ],
+      "bytes": 3640
+    },
+    "upgrade:MonkeyBuccaneer:1-3": {
+      "file": "MonkeyBuccaneer/1-3.webp",
+      "label": "Cannon Ship",
+      "source": "https://bloons.fandom.com/wiki/File:CannonShipUpgradeIcon.png",
+      "sourceFile": "CannonShipUpgradeIcon.png",
+      "sha1": "7a6c614b1a998b840069bc1551c97d9c1eb3855e",
+      "match": "name+size",
+      "original": [
+        164,
+        138
+      ],
+      "bytes": 3106
+    },
+    "upgrade:MonkeyBuccaneer:1-4": {
+      "file": "MonkeyBuccaneer/1-4.webp",
+      "label": "Monkey Pirates",
+      "source": "https://bloons.fandom.com/wiki/File:MonkeyPiratesUpgradeIcon.png",
+      "sourceFile": "MonkeyPiratesUpgradeIcon.png",
+      "sha1": "fb690f76f7bf3b0ef529a55e53842bea9ea7de85",
+      "match": "name+size",
+      "original": [
+        163,
+        157
+      ],
+      "bytes": 2810
+    },
+    "upgrade:MonkeyBuccaneer:1-5": {
+      "file": "MonkeyBuccaneer/1-5.webp",
+      "label": "Pirate Lord",
+      "source": "https://bloons.fandom.com/wiki/File:PirateLordUpgradeIcon.png",
+      "sourceFile": "PirateLordUpgradeIcon.png",
+      "sha1": "0401e446a7861fc137a41373148828913559b5d9",
+      "match": "name+size",
+      "original": [
+        160,
+        160
+      ],
+      "bytes": 3746
+    },
+    "upgrade:MonkeyBuccaneer:2-1": {
+      "file": "MonkeyBuccaneer/2-1.webp",
+      "label": "Long Range",
+      "source": "https://bloons.fandom.com/wiki/File:LongRangeUpgradeIcon.png",
+      "sourceFile": "LongRangeUpgradeIcon.png",
+      "sha1": "8190c0336a2314777745e5cc94c12acf987221d3",
+      "match": "name+size",
+      "original": [
+        157,
+        155
+      ],
+      "bytes": 3374
+    },
+    "upgrade:MonkeyBuccaneer:2-2": {
+      "file": "MonkeyBuccaneer/2-2.webp",
+      "label": "Crow's Nest",
+      "source": "https://bloons.fandom.com/wiki/File:CrowsNestUpgradeIcon.png",
+      "sourceFile": "CrowsNestUpgradeIcon.png",
+      "sha1": "f61182624d8ed9c4c4077f368e29fef85f4abd8d",
+      "match": "name+size",
+      "original": [
+        145,
+        160
+      ],
+      "bytes": 3086
+    },
+    "upgrade:MonkeyBuccaneer:2-3": {
+      "file": "MonkeyBuccaneer/2-3.webp",
+      "label": "Merchantman",
+      "source": "https://bloons.fandom.com/wiki/File:MerchantmanUpgradeIcon.png",
+      "sourceFile": "MerchantmanUpgradeIcon.png",
+      "sha1": "bed58e78a04510fe42213945ed59605b00d55622",
+      "match": "name+size",
+      "original": [
+        148,
+        151
+      ],
+      "bytes": 3760
+    },
+    "upgrade:MonkeyBuccaneer:2-4": {
+      "file": "MonkeyBuccaneer/2-4.webp",
+      "label": "Favored Trades",
+      "source": "https://bloons.fandom.com/wiki/File:FavoredTradesUpgradeIcon.png",
+      "sourceFile": "FavoredTradesUpgradeIcon.png",
+      "sha1": "434000bc188a1a8cec6d514cf494734961a0d9ed",
+      "match": "name+size",
+      "original": [
+        158,
+        154
+      ],
+      "bytes": 3922
+    },
+    "upgrade:MonkeyBuccaneer:2-5": {
+      "file": "MonkeyBuccaneer/2-5.webp",
+      "label": "Trade Empire",
+      "source": "https://bloons.fandom.com/wiki/File:TradeEmpireUpgradeIcon.png",
+      "sourceFile": "TradeEmpireUpgradeIcon.png",
+      "sha1": "be0f3351bf1a7a8359a8bcc65074713c18cca11a",
+      "match": "name+size",
+      "original": [
+        307,
+        291
+      ],
+      "bytes": 3318
+    },
+    "paragon:MonkeyAce": {
+      "file": "MonkeyAce/paragon.webp",
+      "label": "Goliath Doomship",
+      "source": "https://bloons.fandom.com/wiki/File:GoliathDoomshipUpgradeIcon.png",
+      "sourceFile": "GoliathDoomshipUpgradeIcon.png",
+      "sha1": "3b090af796521c738f143b534f235c9ec7949838",
+      "match": "name+size",
+      "original": [
+        328,
+        323
+      ],
+      "bytes": 8436,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:MonkeyAce": {
+      "file": "MonkeyAce/base.webp",
+      "label": "Monkey Ace",
+      "source": "https://bloons.fandom.com/wiki/File:000-MonkeyAce.png",
+      "sourceFile": "000-MonkeyAce.png",
+      "sha1": "4f12bee3945e3ad583ef324f86dfb97bdd43a356",
+      "match": "name+size",
+      "original": [
+        883,
+        853
+      ],
+      "bytes": 4746
+    },
+    "upgrade:MonkeyAce:0-1": {
+      "file": "MonkeyAce/0-1.webp",
+      "label": "Rapid Fire",
+      "source": "https://bloons.fandom.com/wiki/File:RapidFireUpgradeIcon.png",
+      "sourceFile": "RapidFireUpgradeIcon.png",
+      "sha1": "d0037186610053a4af4ddf4d7b05af8cc9c0a523",
+      "match": "name+size",
+      "original": [
+        160,
+        158
+      ],
+      "bytes": 3724
+    },
+    "upgrade:MonkeyAce:0-2": {
+      "file": "MonkeyAce/0-2.webp",
+      "label": "Lots More Darts",
+      "source": "https://bloons.fandom.com/wiki/File:LotsMoreDartsUpgradeIcon.png",
+      "sourceFile": "LotsMoreDartsUpgradeIcon.png",
+      "sha1": "fbf346d5476c72a2a971f5ba1a2877fa126aafeb",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 5400
+    },
+    "upgrade:MonkeyAce:0-3": {
+      "file": "MonkeyAce/0-3.webp",
+      "label": "Fighter Plane",
+      "source": "https://bloons.fandom.com/wiki/File:FighterPlaneUpgradeIcon.png",
+      "sourceFile": "FighterPlaneUpgradeIcon.png",
+      "sha1": "005ee970728856dcc643b9a25c9284f6582f77f7",
+      "match": "name+size",
+      "original": [
+        163,
+        163
+      ],
+      "bytes": 4196
+    },
+    "upgrade:MonkeyAce:0-4": {
+      "file": "MonkeyAce/0-4.webp",
+      "label": "Operation: Dart Storm",
+      "source": "https://bloons.fandom.com/wiki/File:OperationDartStormUpgradeIcon.png",
+      "sourceFile": "OperationDartStormUpgradeIcon.png",
+      "sha1": "7e3a3d7ef0da6046782557edfb3e0cb72d963948",
+      "match": "name+size",
+      "original": [
+        164,
+        161
+      ],
+      "bytes": 6158
+    },
+    "upgrade:MonkeyAce:0-5": {
+      "file": "MonkeyAce/0-5.webp",
+      "label": "Sky Shredder",
+      "source": "https://bloons.fandom.com/wiki/File:SkyShredderUpgradeIcon.png",
+      "sourceFile": "SkyShredderUpgradeIcon.png",
+      "sha1": "c985d891807202e0cdc9bee89dd113ac84479d36",
+      "match": "name+size",
+      "original": [
+        161,
+        163
+      ],
+      "bytes": 6616
+    },
+    "upgrade:MonkeyAce:1-1": {
+      "file": "MonkeyAce/1-1.webp",
+      "label": "Exploding Pineapple",
+      "source": "https://bloons.fandom.com/wiki/File:ExplodingPineappleUpgradeIcon.png",
+      "sourceFile": "ExplodingPineappleUpgradeIcon.png",
+      "sha1": "3a18dd6f65b22ee0fa576da610b7f9565edcf3a1",
+      "match": "name+size",
+      "original": [
+        162,
+        163
+      ],
+      "bytes": 4384
+    },
+    "upgrade:MonkeyAce:1-2": {
+      "file": "MonkeyAce/1-2.webp",
+      "label": "Spy Plane",
+      "source": "https://bloons.fandom.com/wiki/File:SpyPlaneUpgradeIcon.png",
+      "sourceFile": "SpyPlaneUpgradeIcon.png",
+      "sha1": "dd677cb6d5437c940c6e4a2347b976a206a43b20",
+      "match": "name+size",
+      "original": [
+        162,
+        162
+      ],
+      "bytes": 4052
+    },
+    "upgrade:MonkeyAce:1-3": {
+      "file": "MonkeyAce/1-3.webp",
+      "label": "Bomber Ace",
+      "source": "https://bloons.fandom.com/wiki/File:BomberAceUpgradeIcon.png",
+      "sourceFile": "BomberAceUpgradeIcon.png",
+      "sha1": "89078b90216c0ef059982e9e1fea9505fc8367a5",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 3980
+    },
+    "upgrade:MonkeyAce:1-4": {
+      "file": "MonkeyAce/1-4.webp",
+      "label": "Ground Zero",
+      "source": "https://bloons.fandom.com/wiki/File:GroundZeroUpgradeIcon.png",
+      "sourceFile": "GroundZeroUpgradeIcon.png",
+      "sha1": "6e3e9429ef540110615f6b046e84aa3a9e28e52c",
+      "match": "name+size",
+      "original": [
+        164,
+        158
+      ],
+      "bytes": 3478
+    },
+    "upgrade:MonkeyAce:1-5": {
+      "file": "MonkeyAce/1-5.webp",
+      "label": "Tsar Bomba",
+      "source": "https://bloons.fandom.com/wiki/File:TsarBombaUpgradeIcon.png",
+      "sourceFile": "TsarBombaUpgradeIcon.png",
+      "sha1": "21d1032bc03b312d801a137c6c8f297ae699e8e0",
+      "match": "name+size",
+      "original": [
+        160,
+        164
+      ],
+      "bytes": 2974
+    },
+    "upgrade:MonkeyAce:2-1": {
+      "file": "MonkeyAce/2-1.webp",
+      "label": "Sharper Darts",
+      "source": "https://bloons.fandom.com/wiki/File:SharperDartsUpgradeIcon.png",
+      "sourceFile": "SharperDartsUpgradeIcon.png",
+      "sha1": "20c066ea4e8d87ad5f351a4e5d285753883b236c",
+      "match": "name+size",
+      "original": [
+        155,
+        157
+      ],
+      "bytes": 2874
+    },
+    "upgrade:MonkeyAce:2-2": {
+      "file": "MonkeyAce/2-2.webp",
+      "label": "Centered Path",
+      "source": "https://bloons.fandom.com/wiki/File:CenteredPathUpgradeIcon.png",
+      "sourceFile": "CenteredPathUpgradeIcon.png",
+      "sha1": "d66c32b7fcb921d110f55d956c111504a03e1dfc",
+      "match": "name+size",
+      "original": [
+        158,
+        160
+      ],
+      "bytes": 3828
+    },
+    "upgrade:MonkeyAce:2-3": {
+      "file": "MonkeyAce/2-3.webp",
+      "label": "Neva-Miss Targeting",
+      "source": "https://bloons.fandom.com/wiki/File:NevaMissTargetingUpgradeIcon.png",
+      "sourceFile": "NevaMissTargetingUpgradeIcon.png",
+      "sha1": "fc44d539847f5b8a90af2573d6cff97e93496b17",
+      "match": "name+size",
+      "original": [
+        163,
+        159
+      ],
+      "bytes": 3526
+    },
+    "upgrade:MonkeyAce:2-4": {
+      "file": "MonkeyAce/2-4.webp",
+      "label": "Spectre",
+      "source": "https://bloons.fandom.com/wiki/File:SpectreUpgradeIcon.png",
+      "sourceFile": "SpectreUpgradeIcon.png",
+      "sha1": "dfd5de25837f62f14195dda6dfc0c6bfe037e61b",
+      "match": "name+size",
+      "original": [
+        162,
+        163
+      ],
+      "bytes": 4688
+    },
+    "upgrade:MonkeyAce:2-5": {
+      "file": "MonkeyAce/2-5.webp",
+      "label": "Flying Fortress",
+      "source": "https://bloons.fandom.com/wiki/File:FlyingFortressUpgradeIcon.png",
+      "sourceFile": "FlyingFortressUpgradeIcon.png",
+      "sha1": "b4ea9c5cf7048c21fe46769a549fd95b5e4e81fc",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 6028
+    },
+    "paragon:WizardMonkey": {
+      "file": "WizardMonkey/paragon.webp",
+      "label": "Magus Perfectus",
+      "source": "https://bloons.fandom.com/wiki/File:MagusPerfectusUpgradeIcon.png",
+      "sourceFile": "MagusPerfectusUpgradeIcon.png",
+      "sha1": "614b2e248eec666cb9758fcceca49b4a1a79c63f",
+      "match": "name+size",
+      "original": [
+        328,
+        325
+      ],
+      "bytes": 9120,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:WizardMonkey": {
+      "file": "WizardMonkey/base.webp",
+      "label": "Wizard Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:000-WizardMonkey.png",
+      "sourceFile": "000-WizardMonkey.png",
+      "sha1": "0f088e27a4a7ba422f13b49bda45df4cf07ff06e",
+      "match": "name+size",
+      "original": [
+        631,
+        1006
+      ],
+      "bytes": 3564
+    },
+    "upgrade:WizardMonkey:0-1": {
+      "file": "WizardMonkey/0-1.webp",
+      "label": "Guided Magic",
+      "source": "https://bloons.fandom.com/wiki/File:GuildedMagicUpgradeIcon.png",
+      "sourceFile": "GuildedMagicUpgradeIcon.png",
+      "sha1": "aba03433e8786038cdc5574ece19fcece7974d74",
+      "match": "name+size",
+      "original": [
+        159,
+        163
+      ],
+      "bytes": 4268,
+      "mapping": "Guided Magic: wiki file name has a typo"
+    },
+    "upgrade:WizardMonkey:0-2": {
+      "file": "WizardMonkey/0-2.webp",
+      "label": "Arcane Blast",
+      "source": "https://bloons.fandom.com/wiki/File:ArcaneBlastUpgradeIcon.png",
+      "sourceFile": "ArcaneBlastUpgradeIcon.png",
+      "sha1": "92eefed37437fc40988e3d7b14987d0ab9cc4fd0",
+      "match": "name+size",
+      "original": [
+        159,
+        160
+      ],
+      "bytes": 4340
+    },
+    "upgrade:WizardMonkey:0-3": {
+      "file": "WizardMonkey/0-3.webp",
+      "label": "Arcane Mastery",
+      "source": "https://bloons.fandom.com/wiki/File:ArcaneMasteryUpgradeIcon.png",
+      "sourceFile": "ArcaneMasteryUpgradeIcon.png",
+      "sha1": "f8f2e27f275e70aade2a55071d3dd840065695c2",
+      "match": "name+size",
+      "original": [
+        157,
+        164
+      ],
+      "bytes": 5492
+    },
+    "upgrade:WizardMonkey:0-4": {
+      "file": "WizardMonkey/0-4.webp",
+      "label": "Arcane Spike",
+      "source": "https://bloons.fandom.com/wiki/File:ArcaneSpikeUpgradeIcon.png",
+      "sourceFile": "ArcaneSpikeUpgradeIcon.png",
+      "sha1": "90311a1204b587b33b000c642212fd9d47e780a5",
+      "match": "name+size",
+      "original": [
+        161,
+        164
+      ],
+      "bytes": 6348
+    },
+    "upgrade:WizardMonkey:0-5": {
+      "file": "WizardMonkey/0-5.webp",
+      "label": "Archmage",
+      "source": "https://bloons.fandom.com/wiki/File:ArchmageUpgradeIcon.png",
+      "sourceFile": "ArchmageUpgradeIcon.png",
+      "sha1": "df439fd63b4e5eb71ff3ba294f9c7325d702d8aa",
+      "match": "name+size",
+      "original": [
+        164,
+        161
+      ],
+      "bytes": 5034
+    },
+    "upgrade:WizardMonkey:1-1": {
+      "file": "WizardMonkey/1-1.webp",
+      "label": "Fireball",
+      "source": "https://bloons.fandom.com/wiki/File:FireballUpgradeIcon.png",
+      "sourceFile": "FireballUpgradeIcon.png",
+      "sha1": "f3976d745acafb0c60fe4643d759d0728c6b0046",
+      "match": "name+size",
+      "original": [
+        162,
+        159
+      ],
+      "bytes": 3562
+    },
+    "upgrade:WizardMonkey:1-2": {
+      "file": "WizardMonkey/1-2.webp",
+      "label": "Wall of Fire",
+      "source": "https://bloons.fandom.com/wiki/File:WallOfFireUpgradeIcon.png",
+      "sourceFile": "WallOfFireUpgradeIcon.png",
+      "sha1": "b537a1c58c36248b86dca778b3395d29746bd839",
+      "match": "name+size",
+      "original": [
+        161,
+        161
+      ],
+      "bytes": 5210
+    },
+    "upgrade:WizardMonkey:1-3": {
+      "file": "WizardMonkey/1-3.webp",
+      "label": "Dragon's Breath",
+      "source": "https://bloons.fandom.com/wiki/File:DragonsBreathUpgradeIcon.png",
+      "sourceFile": "DragonsBreathUpgradeIcon.png",
+      "sha1": "7a0f2ef4f57c105daf4a6372420377d879e8dfc6",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 5148
+    },
+    "upgrade:WizardMonkey:1-4": {
+      "file": "WizardMonkey/1-4.webp",
+      "label": "Summon Phoenix",
+      "source": "https://bloons.fandom.com/wiki/File:SummonPhoenixUpgradeIcon.png",
+      "sourceFile": "SummonPhoenixUpgradeIcon.png",
+      "sha1": "695ba8ac08aca97a1078e9136520c6e5d1a20f31",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 5468
+    },
+    "upgrade:WizardMonkey:1-5": {
+      "file": "WizardMonkey/1-5.webp",
+      "label": "Wizard Lord Phoenix",
+      "source": "https://bloons.fandom.com/wiki/File:WizardLordPhoenixUpgradeIcon.png",
+      "sourceFile": "WizardLordPhoenixUpgradeIcon.png",
+      "sha1": "a750768ce2231821b7a87f98c85fa6fb3011259e",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4692
+    },
+    "upgrade:WizardMonkey:2-1": {
+      "file": "WizardMonkey/2-1.webp",
+      "label": "Intense Magic",
+      "source": "https://bloons.fandom.com/wiki/File:IntenseMagicUpgradeIcon.png",
+      "sourceFile": "IntenseMagicUpgradeIcon.png",
+      "sha1": "d416dae143cdd76822667d65bf0764d1fae5785c",
+      "match": "name+size",
+      "original": [
+        164,
+        160
+      ],
+      "bytes": 4354
+    },
+    "upgrade:WizardMonkey:2-2": {
+      "file": "WizardMonkey/2-2.webp",
+      "label": "Monkey Sense",
+      "source": "https://bloons.fandom.com/wiki/File:MonkeySenseUpgradeIcon.png",
+      "sourceFile": "MonkeySenseUpgradeIcon.png",
+      "sha1": "02f39e96787b97efa46a8f22591743e9edcbed86",
+      "match": "name+size",
+      "original": [
+        159,
+        159
+      ],
+      "bytes": 4304
+    },
+    "upgrade:WizardMonkey:2-3": {
+      "file": "WizardMonkey/2-3.webp",
+      "label": "Shimmer",
+      "source": "https://bloons.fandom.com/wiki/File:ShimmerUpgradeIcon.png",
+      "sourceFile": "ShimmerUpgradeIcon.png",
+      "sha1": "327f338c1a3a1e3c1d1e5bf198be034215b5b4e2",
+      "match": "name+size",
+      "original": [
+        162,
+        158
+      ],
+      "bytes": 4238
+    },
+    "upgrade:WizardMonkey:2-4": {
+      "file": "WizardMonkey/2-4.webp",
+      "label": "Necromancer: Unpopped Army",
+      "source": "https://bloons.fandom.com/wiki/File:NecromancerUnpoppedArmyUpgradeIcon.png",
+      "sourceFile": "NecromancerUnpoppedArmyUpgradeIcon.png",
+      "sha1": "3c996b8570015825ebe791ac56a3dd5e6ae02726",
+      "match": "name+size",
+      "original": [
+        127,
+        156
+      ],
+      "bytes": 3120
+    },
+    "upgrade:WizardMonkey:2-5": {
+      "file": "WizardMonkey/2-5.webp",
+      "label": "Prince of Darkness",
+      "source": "https://bloons.fandom.com/wiki/File:SoulbindUpgradeIcon.png",
+      "sourceFile": "SoulbindUpgradeIcon.png",
+      "sha1": "70578bcf8407ed906e9cabd467a3059160e047eb",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4758
+    },
+    "paragon:NinjaMonkey": {
+      "file": "NinjaMonkey/paragon.webp",
+      "label": "Ascended Shadow",
+      "source": "https://bloons.fandom.com/wiki/File:AscendedShadowUpgradeIcon.png",
+      "sourceFile": "AscendedShadowUpgradeIcon.png",
+      "sha1": "bf4546e97a03880ddd9cee3eb0e9bb0e8eb830e2",
+      "match": "name+size",
+      "original": [
+        328,
+        327
+      ],
+      "bytes": 7316,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:NinjaMonkey": {
+      "file": "NinjaMonkey/base.webp",
+      "label": "Ninja Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:000-NinjaMonkey.png",
+      "sourceFile": "000-NinjaMonkey.png",
+      "sha1": "0c5595a7acafc430dbd03aef7f7202aef855d2db",
+      "match": "name+size",
+      "original": [
+        870,
+        801
+      ],
+      "bytes": 4210
+    },
+    "upgrade:NinjaMonkey:0-1": {
+      "file": "NinjaMonkey/0-1.webp",
+      "label": "Ninja Discipline",
+      "source": "https://bloons.fandom.com/wiki/File:NinjaDisciplineUpgradeIcon.png",
+      "sourceFile": "NinjaDisciplineUpgradeIcon.png",
+      "sha1": "766a2cbde6847c14e9f03b0487a6dc3fe8d8b4ed",
+      "match": "name+size",
+      "original": [
+        296,
+        298
+      ],
+      "bytes": 2932
+    },
+    "upgrade:NinjaMonkey:0-2": {
+      "file": "NinjaMonkey/0-2.webp",
+      "label": "Sharp Shurikens",
+      "source": "https://bloons.fandom.com/wiki/File:SharpShurikensUpgradeIcon.png",
+      "sourceFile": "SharpShurikensUpgradeIcon.png",
+      "sha1": "086e449571ecbe110616904545c9dd9bc4d7afdf",
+      "match": "name+size",
+      "original": [
+        145,
+        150
+      ],
+      "bytes": 3564
+    },
+    "upgrade:NinjaMonkey:0-3": {
+      "file": "NinjaMonkey/0-3.webp",
+      "label": "Double Shot",
+      "source": "https://bloons.fandom.com/wiki/File:DoubleShotUpgradeIcon_(Ninja).png",
+      "sourceFile": "DoubleShotUpgradeIcon (Ninja).png",
+      "sha1": "569f16ab7c6d55a1b20bdd1d52b97079af990fc2",
+      "match": "name+size",
+      "original": [
+        159,
+        158
+      ],
+      "bytes": 4654,
+      "mapping": "Double Shot: the generic file name is a redirect, so pin the Ninja Monkey's own file"
+    },
+    "upgrade:NinjaMonkey:0-4": {
+      "file": "NinjaMonkey/0-4.webp",
+      "label": "Bloonjitsu",
+      "source": "https://bloons.fandom.com/wiki/File:BloonjitsuUpgradeIcon.png",
+      "sourceFile": "BloonjitsuUpgradeIcon.png",
+      "sha1": "59a29dfc7ffe6d4e1c2b0fa726dbf1d3f217431f",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 5876
+    },
+    "upgrade:NinjaMonkey:0-5": {
+      "file": "NinjaMonkey/0-5.webp",
+      "label": "Grandmaster Ninja",
+      "source": "https://bloons.fandom.com/wiki/File:GrandmasterNinjaUpgradeIcon.png",
+      "sourceFile": "GrandmasterNinjaUpgradeIcon.png",
+      "sha1": "0d98aee9f0c23c07152e2563b15b35e65107db1f",
+      "match": "name+size",
+      "original": [
+        163,
+        162
+      ],
+      "bytes": 5728
+    },
+    "upgrade:NinjaMonkey:1-1": {
+      "file": "NinjaMonkey/1-1.webp",
+      "label": "Distraction",
+      "source": "https://bloons.fandom.com/wiki/File:DistractionUpgradeIcon.png",
+      "sourceFile": "DistractionUpgradeIcon.png",
+      "sha1": "80128c7664186f8d702f3ae18a44c0709bed55fc",
+      "match": "name+size",
+      "original": [
+        156,
+        151
+      ],
+      "bytes": 3450
+    },
+    "upgrade:NinjaMonkey:1-2": {
+      "file": "NinjaMonkey/1-2.webp",
+      "label": "Counter-Espionage",
+      "source": "https://bloons.fandom.com/wiki/File:CounterEspionageUpgradeIcon.png",
+      "sourceFile": "CounterEspionageUpgradeIcon.png",
+      "sha1": "2da807f3b7f6e2bf4394a74daeec1618ba2d8e43",
+      "match": "name+size",
+      "original": [
+        164,
+        162
+      ],
+      "bytes": 3962
+    },
+    "upgrade:NinjaMonkey:1-3": {
+      "file": "NinjaMonkey/1-3.webp",
+      "label": "Shinobi Tactics",
+      "source": "https://bloons.fandom.com/wiki/File:ShinobiTacticsUpgradeIcon.png",
+      "sourceFile": "ShinobiTacticsUpgradeIcon.png",
+      "sha1": "ccad91fd2d7f80390549804e64304ab219210e8e",
+      "match": "name+size",
+      "original": [
+        161,
+        158
+      ],
+      "bytes": 4042
+    },
+    "upgrade:NinjaMonkey:1-4": {
+      "file": "NinjaMonkey/1-4.webp",
+      "label": "Bloon Sabotage",
+      "source": "https://bloons.fandom.com/wiki/File:BloonSabotageUpgradeIcon.png",
+      "sourceFile": "BloonSabotageUpgradeIcon.png",
+      "sha1": "9ee9678b35b83d37272b08246784203e587a2b06",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 3738
+    },
+    "upgrade:NinjaMonkey:1-5": {
+      "file": "NinjaMonkey/1-5.webp",
+      "label": "Grand Saboteur",
+      "source": "https://bloons.fandom.com/wiki/File:GrandSaboteurUpgradeIcon.png",
+      "sourceFile": "GrandSaboteurUpgradeIcon.png",
+      "sha1": "fb74220504181d2bd1dee9d54d0a396fcd472f7c",
+      "match": "name+size",
+      "original": [
+        164,
+        163
+      ],
+      "bytes": 4796
+    },
+    "upgrade:NinjaMonkey:2-1": {
+      "file": "NinjaMonkey/2-1.webp",
+      "label": "Seeking Shuriken",
+      "source": "https://bloons.fandom.com/wiki/File:SeekingShurikenUpgradeIcon.png",
+      "sourceFile": "SeekingShurikenUpgradeIcon.png",
+      "sha1": "5721329d8a11a1ee8cbe961cb739a2e9813b381e",
+      "match": "name+size",
+      "original": [
+        156,
+        157
+      ],
+      "bytes": 3584
+    },
+    "upgrade:NinjaMonkey:2-2": {
+      "file": "NinjaMonkey/2-2.webp",
+      "label": "Caltrops",
+      "source": "https://bloons.fandom.com/wiki/File:CaltropsUpgradeIcon.png",
+      "sourceFile": "CaltropsUpgradeIcon.png",
+      "sha1": "bc9e2cb14aae0b3b49773e0e6bd29af13a9ecd84",
+      "match": "name+size",
+      "original": [
+        160,
+        159
+      ],
+      "bytes": 5208
+    },
+    "upgrade:NinjaMonkey:2-3": {
+      "file": "NinjaMonkey/2-3.webp",
+      "label": "Flash Bomb",
+      "source": "https://bloons.fandom.com/wiki/File:FlashBombUpgradeIcon.png",
+      "sourceFile": "FlashBombUpgradeIcon.png",
+      "sha1": "fa1914381918a5499cc70af11752e12e5a076e66",
+      "match": "name+size",
+      "original": [
+        164,
+        163
+      ],
+      "bytes": 3920
+    },
+    "upgrade:NinjaMonkey:2-4": {
+      "file": "NinjaMonkey/2-4.webp",
+      "label": "Sticky Bomb",
+      "source": "https://bloons.fandom.com/wiki/File:StickyBombUpgradeIcon.png",
+      "sourceFile": "StickyBombUpgradeIcon.png",
+      "sha1": "3bef31e5740ac0d1d29fd5ce39e4eec26bb96598",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4432
+    },
+    "upgrade:NinjaMonkey:2-5": {
+      "file": "NinjaMonkey/2-5.webp",
+      "label": "Master Bomber",
+      "source": "https://bloons.fandom.com/wiki/File:MasterBomberUpgradeIcon.png",
+      "sourceFile": "MasterBomberUpgradeIcon.png",
+      "sha1": "f9d9d9476f1fff3a7cfad5be34817de3e037cb18",
+      "match": "name+size",
+      "original": [
+        161,
+        164
+      ],
+      "bytes": 3970
+    },
+    "paragon:Druid": {
+      "file": "Druid/paragon.webp",
+      "label": "Root of all Nature",
+      "source": "https://bloons.fandom.com/wiki/File:DruidParagonIcon.png",
+      "sourceFile": "DruidParagonIcon.png",
+      "sha1": "fe383a8aabf0f780fcce593e74627453f2487523",
+      "match": "name+size",
+      "original": [
+        328,
+        328
+      ],
+      "bytes": 8592,
+      "mapping": "Paragon upgrade icon (wiki short name)"
+    },
+    "base:Druid": {
+      "file": "Druid/base.webp",
+      "label": "Druid",
+      "source": "https://bloons.fandom.com/wiki/File:000-Druid.png",
+      "sourceFile": "000-Druid.png",
+      "sha1": "452507207bfe4ac981385f954534744f5f0502a8",
+      "match": "name+size",
+      "original": [
+        679,
+        915
+      ],
+      "bytes": 4120
+    },
+    "upgrade:Druid:0-1": {
+      "file": "Druid/0-1.webp",
+      "label": "Hard Thorns",
+      "source": "https://bloons.fandom.com/wiki/File:HardThornsUpgradeIcon.png",
+      "sourceFile": "HardThornsUpgradeIcon.png",
+      "sha1": "92311d92fac53c3d9456df64a4f9445d1535e151",
+      "match": "name+size",
+      "original": [
+        155,
+        155
+      ],
+      "bytes": 2878
+    },
+    "upgrade:Druid:0-2": {
+      "file": "Druid/0-2.webp",
+      "label": "Heart of Thunder",
+      "source": "https://bloons.fandom.com/wiki/File:HeartofThunderUpgradeIcon.png",
+      "sourceFile": "HeartofThunderUpgradeIcon.png",
+      "sha1": "c087d0593e8725652518f3a33850c5429c788b5b",
+      "match": "name+size",
+      "original": [
+        154,
+        163
+      ],
+      "bytes": 4736
+    },
+    "upgrade:Druid:0-3": {
+      "file": "Druid/0-3.webp",
+      "label": "Druid of the Storm",
+      "source": "https://bloons.fandom.com/wiki/File:DruidoftheStormUpgradeIcon.png",
+      "sourceFile": "DruidoftheStormUpgradeIcon.png",
+      "sha1": "ff9070b4e156269e3b599f673c6ec520c662beaa",
+      "match": "name+size",
+      "original": [
+        151,
+        154
+      ],
+      "bytes": 4014
+    },
+    "upgrade:Druid:0-4": {
+      "file": "Druid/0-4.webp",
+      "label": "Ball Lightning",
+      "source": "https://bloons.fandom.com/wiki/File:BallLightningUpgradeIcon.png",
+      "sourceFile": "BallLightningUpgradeIcon.png",
+      "sha1": "03a5fd72d15745a16d1b1887a6c4f09ec5f807f3",
+      "match": "name+size",
+      "original": [
+        160,
+        162
+      ],
+      "bytes": 4398
+    },
+    "upgrade:Druid:0-5": {
+      "file": "Druid/0-5.webp",
+      "label": "Monarch of Storms",
+      "source": "https://bloons.fandom.com/wiki/File:SuperStormUpgradeIcon.png",
+      "sourceFile": "SuperStormUpgradeIcon.png",
+      "sha1": "7665a6673cd1598183a2db786a7950b5b030c45e",
+      "match": "name+size",
+      "original": [
+        156,
+        156
+      ],
+      "bytes": 3740
+    },
+    "upgrade:Druid:1-1": {
+      "file": "Druid/1-1.webp",
+      "label": "Thorn Swarm",
+      "source": "https://bloons.fandom.com/wiki/File:ThornSwarmUpgradeIcon.png",
+      "sourceFile": "ThornSwarmUpgradeIcon.png",
+      "sha1": "c4e3bb29dac5dcd8b08a457c17b72092db8a69e5",
+      "match": "name+size",
+      "original": [
+        161,
+        164
+      ],
+      "bytes": 4944
+    },
+    "upgrade:Druid:1-2": {
+      "file": "Druid/1-2.webp",
+      "label": "Heart of Oak",
+      "source": "https://bloons.fandom.com/wiki/File:HeartOfOakUpgradeIcon.png",
+      "sourceFile": "HeartOfOakUpgradeIcon.png",
+      "sha1": "9ce3cb8ef1005c672f4eb94349256065bd258833",
+      "match": "name+size",
+      "original": [
+        160,
+        132
+      ],
+      "bytes": 2916
+    },
+    "upgrade:Druid:1-3": {
+      "file": "Druid/1-3.webp",
+      "label": "Druid of the Jungle",
+      "source": "https://bloons.fandom.com/wiki/File:DruidoftheJungleUpgradeIcon.png",
+      "sourceFile": "DruidoftheJungleUpgradeIcon.png",
+      "sha1": "6c445b5669f0abcc0852ecc3977437c1af1044e2",
+      "match": "name+size",
+      "original": [
+        153,
+        157
+      ],
+      "bytes": 4500
+    },
+    "upgrade:Druid:1-4": {
+      "file": "Druid/1-4.webp",
+      "label": "Jungle's Bounty",
+      "source": "https://bloons.fandom.com/wiki/File:JunglesBountyUpgradeIcon.png",
+      "sourceFile": "JunglesBountyUpgradeIcon.png",
+      "sha1": "4a136ce5b06432bff97eb678e019ad517fc1eb30",
+      "match": "name+size",
+      "original": [
+        159,
+        154
+      ],
+      "bytes": 4092
+    },
+    "upgrade:Druid:1-5": {
+      "file": "Druid/1-5.webp",
+      "label": "Spirit of the Forest",
+      "source": "https://bloons.fandom.com/wiki/File:SpiritoftheForestUpgradeIcon.png",
+      "sourceFile": "SpiritoftheForestUpgradeIcon.png",
+      "sha1": "29ea55f365cbc99f195eee828f1d4dcf6e460ec6",
+      "match": "name+size",
+      "original": [
+        317,
+        313
+      ],
+      "bytes": 3910
+    },
+    "upgrade:Druid:2-1": {
+      "file": "Druid/2-1.webp",
+      "label": "Druidic Reach",
+      "source": "https://bloons.fandom.com/wiki/File:DruidicReachUpgradeIcon.png",
+      "sourceFile": "DruidicReachUpgradeIcon.png",
+      "sha1": "04c2eec4179e083e98da3af6b112091c0ddd925c",
+      "match": "name+size",
+      "original": [
+        157,
+        157
+      ],
+      "bytes": 4404
+    },
+    "upgrade:Druid:2-2": {
+      "file": "Druid/2-2.webp",
+      "label": "Heart of Vengeance",
+      "source": "https://bloons.fandom.com/wiki/File:HeartofVengeanceUpgradeIcon.png",
+      "sourceFile": "HeartofVengeanceUpgradeIcon.png",
+      "sha1": "ff9cbf0ed1da7b40d85a14c7be65ab5ac67753cd",
+      "match": "name+size",
+      "original": [
+        159,
+        162
+      ],
+      "bytes": 4092
+    },
+    "upgrade:Druid:2-3": {
+      "file": "Druid/2-3.webp",
+      "label": "Druid of Wrath",
+      "source": "https://bloons.fandom.com/wiki/File:DruidofWrathUpgradeIcon.png",
+      "sourceFile": "DruidofWrathUpgradeIcon.png",
+      "sha1": "c973211957479af5249c3c749382925caef67e6b",
+      "match": "name+size",
+      "original": [
+        158,
+        145
+      ],
+      "bytes": 3930
+    },
+    "upgrade:Druid:2-4": {
+      "file": "Druid/2-4.webp",
+      "label": "Poplust",
+      "source": "https://bloons.fandom.com/wiki/File:PoplustUpgradeIcon.png",
+      "sourceFile": "PoplustUpgradeIcon.png",
+      "sha1": "4572a870b57414637eb7ab2336c1d3a525dcabed",
+      "match": "name+size",
+      "original": [
+        164,
+        144
+      ],
+      "bytes": 3740
+    },
+    "upgrade:Druid:2-5": {
+      "file": "Druid/2-5.webp",
+      "label": "Avatar of Wrath",
+      "source": "https://bloons.fandom.com/wiki/File:AvatarofWrathUpgradeIcon.png",
+      "sourceFile": "AvatarofWrathUpgradeIcon.png",
+      "sha1": "92bdd5ab7a2c2b8a2972f6f792b1e4a814e4033e",
+      "match": "name+size",
+      "original": [
+        164,
+        159
+      ],
+      "bytes": 3744
+    },
+    "paragon:SpikeFactory": {
+      "file": "SpikeFactory/paragon.webp",
+      "label": "Mega Massive Munitions Factory",
+      "source": "https://bloons.fandom.com/wiki/File:SpikeFactoryParagonIcon.png",
+      "sourceFile": "SpikeFactoryParagonIcon.png",
+      "sha1": "62557fc359f57622f63550a059a3b26fc0089523",
+      "match": "name+size",
+      "original": [
+        328,
+        321
+      ],
+      "bytes": 8134,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:SpikeFactory": {
+      "file": "SpikeFactory/base.webp",
+      "label": "Spike Factory",
+      "source": "https://bloons.fandom.com/wiki/File:000-SpikeFactory.png",
+      "sourceFile": "000-SpikeFactory.png",
+      "sha1": "48f9a8e3ab473c2c08b7ce0578d86f19ae5446e9",
+      "match": "name+size",
+      "original": [
+        882,
+        761
+      ],
+      "bytes": 3574
+    },
+    "upgrade:SpikeFactory:0-1": {
+      "file": "SpikeFactory/0-1.webp",
+      "label": "Bigger Stacks",
+      "source": "https://bloons.fandom.com/wiki/File:BiggerStacksUpgradeIcon.png",
+      "sourceFile": "BiggerStacksUpgradeIcon.png",
+      "sha1": "c1f7eb56d3803efe17e7aa12640b409879f4ca7c",
+      "match": "name+size",
+      "original": [
+        162,
+        164
+      ],
+      "bytes": 5730
+    },
+    "upgrade:SpikeFactory:0-2": {
+      "file": "SpikeFactory/0-2.webp",
+      "label": "White Hot Spikes",
+      "source": "https://bloons.fandom.com/wiki/File:WhiteHotSpikesUpgradeIcon.png",
+      "sourceFile": "WhiteHotSpikesUpgradeIcon.png",
+      "sha1": "b5ee95ad0e6c59cfe52f2f8f8ff51911718f1276",
+      "match": "name+size",
+      "original": [
+        150,
+        164
+      ],
+      "bytes": 4296
+    },
+    "upgrade:SpikeFactory:0-3": {
+      "file": "SpikeFactory/0-3.webp",
+      "label": "Spiked Balls",
+      "source": "https://bloons.fandom.com/wiki/File:SpikedBallsUpgradeIcon.png",
+      "sourceFile": "SpikedBallsUpgradeIcon.png",
+      "sha1": "9ca5750671313246bac24ace481a4f52662d353e",
+      "match": "name+size",
+      "original": [
+        163,
+        164
+      ],
+      "bytes": 5422
+    },
+    "upgrade:SpikeFactory:0-4": {
+      "file": "SpikeFactory/0-4.webp",
+      "label": "Spiked Mines",
+      "source": "https://bloons.fandom.com/wiki/File:SpikedMinesUpgradeIcon.png",
+      "sourceFile": "SpikedMinesUpgradeIcon.png",
+      "sha1": "8d906427e3181366251425a86733696eeae261f1",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 5412
+    },
+    "upgrade:SpikeFactory:0-5": {
+      "file": "SpikeFactory/0-5.webp",
+      "label": "Super Mines",
+      "source": "https://bloons.fandom.com/wiki/File:SuperMinesUpgradeIcon.png",
+      "sourceFile": "SuperMinesUpgradeIcon.png",
+      "sha1": "53188fff5f46cedff0d7f3cbcf39f1e58a0053e6",
+      "match": "name+size",
+      "original": [
+        164,
+        162
+      ],
+      "bytes": 4626
+    },
+    "upgrade:SpikeFactory:1-1": {
+      "file": "SpikeFactory/1-1.webp",
+      "label": "Faster Production",
+      "source": "https://bloons.fandom.com/wiki/File:FasterProductionUpgradeIcon.png",
+      "sourceFile": "FasterProductionUpgradeIcon.png",
+      "sha1": "dbcd8dc0c0982b5545c567d9844735b8bae30c2f",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4012
+    },
+    "upgrade:SpikeFactory:1-2": {
+      "file": "SpikeFactory/1-2.webp",
+      "label": "Even Faster Production",
+      "source": "https://bloons.fandom.com/wiki/File:EvenFasterProductionUpgradeIcon.png",
+      "sourceFile": "EvenFasterProductionUpgradeIcon.png",
+      "sha1": "48067a5663b1ca3a05a72fda2509ff6a2140c16f",
+      "match": "name+size",
+      "original": [
+        164,
+        159
+      ],
+      "bytes": 4160
+    },
+    "upgrade:SpikeFactory:1-3": {
+      "file": "SpikeFactory/1-3.webp",
+      "label": "MOAB SHREDR",
+      "source": "https://bloons.fandom.com/wiki/File:MOABSHREDRUpgradeIcon.png",
+      "sourceFile": "MOABSHREDRUpgradeIcon.png",
+      "sha1": "9e9f8887212092a06bf8cd6678aa0af8ec03f91a",
+      "match": "name+size",
+      "original": [
+        162,
+        164
+      ],
+      "bytes": 4666
+    },
+    "upgrade:SpikeFactory:1-4": {
+      "file": "SpikeFactory/1-4.webp",
+      "label": "Spike Storm",
+      "source": "https://bloons.fandom.com/wiki/File:SpikeStormUpgradeIcon.png",
+      "sourceFile": "SpikeStormUpgradeIcon.png",
+      "sha1": "fff9dc3c599cdf2fccfb6004566e1a6a006378ec",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 5836
+    },
+    "upgrade:SpikeFactory:1-5": {
+      "file": "SpikeFactory/1-5.webp",
+      "label": "Carpet of Spikes",
+      "source": "https://bloons.fandom.com/wiki/File:CarpetofSpikesUpgradeIcon.png",
+      "sourceFile": "CarpetofSpikesUpgradeIcon.png",
+      "sha1": "3cb0fa9933293351467bdc5bba0fa2722cf28793",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 6862
+    },
+    "upgrade:SpikeFactory:2-1": {
+      "file": "SpikeFactory/2-1.webp",
+      "label": "Long Reach",
+      "source": "https://bloons.fandom.com/wiki/File:LongReachUpgradeIcon.png",
+      "sourceFile": "LongReachUpgradeIcon.png",
+      "sha1": "fb0cb9db97e757749a7cf9106032a0967b1571d3",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4544
+    },
+    "upgrade:SpikeFactory:2-2": {
+      "file": "SpikeFactory/2-2.webp",
+      "label": "Smart Spikes",
+      "source": "https://bloons.fandom.com/wiki/File:DirectedSpikesUpgradeIcon.png",
+      "sourceFile": "DirectedSpikesUpgradeIcon.png",
+      "sha1": "05fe7c1265dc65869199bcf33a7b3c2988d96987",
+      "match": "name+size",
+      "original": [
+        162,
+        162
+      ],
+      "bytes": 4794
+    },
+    "upgrade:SpikeFactory:2-3": {
+      "file": "SpikeFactory/2-3.webp",
+      "label": "Long Life Spikes",
+      "source": "https://bloons.fandom.com/wiki/File:LongLifeSpikesUpgradeIcon.png",
+      "sourceFile": "LongLifeSpikesUpgradeIcon.png",
+      "sha1": "531c64cf97402d5deaf1a4d2c206105593d4f42c",
+      "match": "name+size",
+      "original": [
+        316,
+        311
+      ],
+      "bytes": 4664
+    },
+    "upgrade:SpikeFactory:2-4": {
+      "file": "SpikeFactory/2-4.webp",
+      "label": "Deadly Spikes",
+      "source": "https://bloons.fandom.com/wiki/File:DeadlySpikesUpgradeIcon.png",
+      "sourceFile": "DeadlySpikesUpgradeIcon.png",
+      "sha1": "755820278085057b90016899093bd1073462e19e",
+      "match": "name+size",
+      "original": [
+        161,
+        162
+      ],
+      "bytes": 5240
+    },
+    "upgrade:SpikeFactory:2-5": {
+      "file": "SpikeFactory/2-5.webp",
+      "label": "Perma-Spike",
+      "source": "https://bloons.fandom.com/wiki/File:Perma-SpikeUpgradeIcon.png",
+      "sourceFile": "Perma-SpikeUpgradeIcon.png",
+      "sha1": "73d4b13045781ad14d51ab653527061f5864253c",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4580
+    },
+    "paragon:EngineerMonkey": {
+      "file": "EngineerMonkey/paragon.webp",
+      "label": "Master Builder",
+      "source": "https://bloons.fandom.com/wiki/File:MasterBuilderUpgradeIcon.png",
+      "sourceFile": "MasterBuilderUpgradeIcon.png",
+      "sha1": "8144a3db86451746276da6f254cc704cc2dc376d",
+      "match": "name+size",
+      "original": [
+        328,
+        326
+      ],
+      "bytes": 6856,
+      "mapping": "Paragon upgrade icon"
+    },
+    "base:EngineerMonkey": {
+      "file": "EngineerMonkey/base.webp",
+      "label": "Engineer Monkey",
+      "source": "https://bloons.fandom.com/wiki/File:000-EngineerMonkey.png",
+      "sourceFile": "000-EngineerMonkey.png",
+      "sha1": "85a5e2a714c4a69ad38963353705e35e151b0fde",
+      "match": "name+size",
+      "original": [
+        828,
+        1002
+      ],
+      "bytes": 4088
+    },
+    "upgrade:EngineerMonkey:0-1": {
+      "file": "EngineerMonkey/0-1.webp",
+      "label": "Sentry Gun",
+      "source": "https://bloons.fandom.com/wiki/File:SentryGunUpgradeIcon.png",
+      "sourceFile": "SentryGunUpgradeIcon.png",
+      "sha1": "cdb21533d3b0761757f670a5ec7eec71fa6021b6",
+      "match": "name+size",
+      "original": [
+        268,
+        314
+      ],
+      "bytes": 3120
+    },
+    "upgrade:EngineerMonkey:0-2": {
+      "file": "EngineerMonkey/0-2.webp",
+      "label": "Faster Engineering",
+      "source": "https://bloons.fandom.com/wiki/File:FasterEngineeringUpgradeIcon.png",
+      "sourceFile": "FasterEngineeringUpgradeIcon.png",
+      "sha1": "8a195a51c9ab8651acf5dbeb9298810fc92f8948",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 3676
+    },
+    "upgrade:EngineerMonkey:0-3": {
+      "file": "EngineerMonkey/0-3.webp",
+      "label": "Sprockets",
+      "source": "https://bloons.fandom.com/wiki/File:SprocketsUpgradeIcon.png",
+      "sourceFile": "SprocketsUpgradeIcon.png",
+      "sha1": "a800d62f18ffaeb73d7849c9cab0659c1fa0fb05",
+      "match": "name+size",
+      "original": [
+        315,
+        304
+      ],
+      "bytes": 3926
+    },
+    "upgrade:EngineerMonkey:0-4": {
+      "file": "EngineerMonkey/0-4.webp",
+      "label": "Sentry Expert",
+      "source": "https://bloons.fandom.com/wiki/File:SentryExpertUpgradeIcon.png",
+      "sourceFile": "SentryExpertUpgradeIcon.png",
+      "sha1": "3b8f772e53a9221ac6542116d8d60ba18800c7be",
+      "match": "name+size",
+      "original": [
+        304,
+        312
+      ],
+      "bytes": 4756
+    },
+    "upgrade:EngineerMonkey:0-5": {
+      "file": "EngineerMonkey/0-5.webp",
+      "label": "Sentry Champion",
+      "source": "https://bloons.fandom.com/wiki/File:SentryParagonUpgradeIcon.png",
+      "sourceFile": "SentryParagonUpgradeIcon.png",
+      "sha1": "baaae009363315a7197d7532265a2ab39fdf3301",
+      "match": "name+size",
+      "original": [
+        164,
+        158
+      ],
+      "bytes": 4954
+    },
+    "upgrade:EngineerMonkey:1-1": {
+      "file": "EngineerMonkey/1-1.webp",
+      "label": "Larger Service Area",
+      "source": "https://bloons.fandom.com/wiki/File:LargerServiceAreaUpgradeIcon.png",
+      "sourceFile": "LargerServiceAreaUpgradeIcon.png",
+      "sha1": "a5948862451c9168f3274b73d5b21772208da547",
+      "match": "name+size",
+      "original": [
+        157,
+        160
+      ],
+      "bytes": 3452
+    },
+    "upgrade:EngineerMonkey:1-2": {
+      "file": "EngineerMonkey/1-2.webp",
+      "label": "Deconstruction",
+      "source": "https://bloons.fandom.com/wiki/File:DeconstructionUpgradeIcon.png",
+      "sourceFile": "DeconstructionUpgradeIcon.png",
+      "sha1": "14d6dc45be4fd333fdfb1711bb8ffb62edaa2bb9",
+      "match": "name+size",
+      "original": [
+        161,
+        162
+      ],
+      "bytes": 4790
+    },
+    "upgrade:EngineerMonkey:1-3": {
+      "file": "EngineerMonkey/1-3.webp",
+      "label": "Cleansing Foam",
+      "source": "https://bloons.fandom.com/wiki/File:CleansingFoamUpgradeIcon.png",
+      "sourceFile": "CleansingFoamUpgradeIcon.png",
+      "sha1": "5682df270dfd8e62441dfd2ffc725e77a14460bf",
+      "match": "name+size",
+      "original": [
+        160,
+        162
+      ],
+      "bytes": 3506
+    },
+    "upgrade:EngineerMonkey:1-4": {
+      "file": "EngineerMonkey/1-4.webp",
+      "label": "Overclock",
+      "source": "https://bloons.fandom.com/wiki/File:OverclockUpgradeIcon.png",
+      "sourceFile": "OverclockUpgradeIcon.png",
+      "sha1": "c818073d7b0fedaf98b53270c65744586ca7da40",
+      "match": "name+size",
+      "original": [
+        318,
+        317
+      ],
+      "bytes": 4098
+    },
+    "upgrade:EngineerMonkey:1-5": {
+      "file": "EngineerMonkey/1-5.webp",
+      "label": "Ultraboost",
+      "source": "https://bloons.fandom.com/wiki/File:UltraboostUpgradeIcon.png",
+      "sourceFile": "UltraboostUpgradeIcon.png",
+      "sha1": "d56041a17bde0249bf4987b075ddcc475354ba35",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 6004
+    },
+    "upgrade:EngineerMonkey:2-1": {
+      "file": "EngineerMonkey/2-1.webp",
+      "label": "Oversize Nails",
+      "source": "https://bloons.fandom.com/wiki/File:OversizeNailsUpgradeIcon.png",
+      "sourceFile": "OversizeNailsUpgradeIcon.png",
+      "sha1": "08891634c0c9005faf0b980cf3f8ecabc71c29c0",
+      "match": "name+size",
+      "original": [
+        160,
+        148
+      ],
+      "bytes": 3804
+    },
+    "upgrade:EngineerMonkey:2-2": {
+      "file": "EngineerMonkey/2-2.webp",
+      "label": "Pin",
+      "source": "https://bloons.fandom.com/wiki/File:PinUpgradeIcon.png",
+      "sourceFile": "PinUpgradeIcon.png",
+      "sha1": "f0f51d195bf52122bd7b64a971e377a7e5426b6c",
+      "match": "name+size",
+      "original": [
+        140,
+        164
+      ],
+      "bytes": 2890
+    },
+    "upgrade:EngineerMonkey:2-3": {
+      "file": "EngineerMonkey/2-3.webp",
+      "label": "Double Gun",
+      "source": "https://bloons.fandom.com/wiki/File:DoubleGunUpgradeIcon.png",
+      "sourceFile": "DoubleGunUpgradeIcon.png",
+      "sha1": "bc212ae0b8a27fe082a97001fc2ac9b7c5e689d3",
+      "match": "name+size",
+      "original": [
+        164,
+        140
+      ],
+      "bytes": 3436
+    },
+    "upgrade:EngineerMonkey:2-4": {
+      "file": "EngineerMonkey/2-4.webp",
+      "label": "Bloon Trap",
+      "source": "https://bloons.fandom.com/wiki/File:BloonTrapUpgradeIcon.png",
+      "sourceFile": "BloonTrapUpgradeIcon.png",
+      "sha1": "227bd2179d2fb0da51162c84325091c83b2bfcd8",
+      "match": "name+size",
+      "original": [
+        159,
+        164
+      ],
+      "bytes": 4266
+    },
+    "upgrade:EngineerMonkey:2-5": {
+      "file": "EngineerMonkey/2-5.webp",
+      "label": "XXXL Trap",
+      "source": "https://bloons.fandom.com/wiki/File:XXXLTrapUpgradeIcon.png",
+      "sourceFile": "XXXLTrapUpgradeIcon.png",
+      "sha1": "f10b3ea51d6afa0122d3b2f8393e9b7b7465bc16",
+      "match": "name+size",
+      "original": [
+        164,
+        164
+      ],
+      "bytes": 4178
+    },
+    "totem": {
+      "file": "totem.webp",
+      "label": "Paragon Power Totem",
+      "source": "https://bloons.fandom.com/wiki/File:ParagonPowerTotem.png",
+      "sourceFile": "ParagonPowerTotem.png",
+      "sha1": "e25f970fa06ea8564ecd3ff0f8b8bf9bdc65d743",
+      "match": "name+size",
+      "original": [
+        181,
+        236
+      ],
+      "bytes": 2630,
+      "mapping": "Geraldo shop item"
+    }
+  }
+}

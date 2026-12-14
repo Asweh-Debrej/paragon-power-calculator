@@ -40,6 +40,7 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 320, height: 640 }, hasTouch: true },
       grep: /@layout/,
     },
-    { name: 'iphone-webkit', use: { ...devices['iPhone 13'] }, grep: /@mobile/ },
+    // Safari enforces the deploy Content-Security-Policy on its own terms, so @deploy runs here too.
+    { name: 'iphone-webkit', use: { ...devices['iPhone 13'] }, grep: /@mobile|@deploy/ },
   ],
 });

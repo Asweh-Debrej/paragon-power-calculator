@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+// No JIT: Zod's compiled parsers are built with `new Function`, which the deployed
+// Content-Security-Policy (no 'unsafe-eval') refuses. Set here because the page and the solver
+// worker both load this module before any schema is parsed.
+z.config({ jitless: true });
+
 export const FAMILY_IDS = [
   'DartMonkey',
   'BoomerangMonkey',

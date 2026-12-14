@@ -1,0 +1,15 @@
+// Cloudflare Workers, static assets only. There is no Worker script, so no server code runs:
+// Cloudflare serves the files in dist/ and applies dist/_headers (written by `pnpm build`).
+// Git deploys (Workers Builds) run the build command set in the dashboard, then `npx wrangler deploy`.
+// See docs/DEPLOY.md.
+{
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "paragon-planner",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get a plain 404. The app has a single URL, and serving index.html at a nested
+    // path would break its relative asset URLs, so there is deliberately no SPA fallback.
+    "not_found_handling": "none",
+  },
+}

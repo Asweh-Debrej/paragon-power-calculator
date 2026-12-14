@@ -4,6 +4,7 @@
 coverage/
 data/cache/
 dist/
+.wrangler/
 node_modules/
 playwright-report/
 pre/

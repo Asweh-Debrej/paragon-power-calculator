@@ -5,7 +5,7 @@ import { difficultyPrice } from '../domain/prices';
 import { exportRaw, safeStorage } from '../app/persistence';
 import { Btn } from './Btn';
 import { useServices, useStoreState, useTheme } from './context';
-import { BrandMark, Glyph } from './glyphs';
+import { Glyph } from './glyphs';
 import { NumberField } from './NumberField';
 import { ParagonPicker } from './ParagonPicker';
 
@@ -264,10 +264,7 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar__inner">
-        <h1 className="brand">
-          <BrandMark size={34} />
-          <span className="brand__name">Paragon Planner</span>
-        </h1>
+        <h1 className="brand">Paragon Planner</h1>
         <ParagonPicker />
         <div className="topbar__context">
           <div className="select">

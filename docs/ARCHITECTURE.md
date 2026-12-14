@@ -70,7 +70,7 @@ Surface treatment says what an element does, before its label is read:
 
 Status colour follows the same restraint. Body text stays in the main ink and the icon and tint carry the severity: a note (`--info`) is information, caution (`--warning`) asks for a decision, error blocks something. A missing prerequisite is neutral, not a warning. Font weights come from four tokens (`--weight-body` to `--weight-strong`).
 
-The mark (`BrandMark` in `src/ui/glyphs.tsx`, and `public/favicon.svg`) is a degree badge with three rising chevrons: the three paths a Paragon merges, climbing like its degrees.
+There is no drawn logo or illustration. The app's identity is the wordmark and the genuine game artwork; anything pictorial comes from the vendored icons in `src/assets/icons`, and is never drawn by hand.
 
 ## Defaults
 

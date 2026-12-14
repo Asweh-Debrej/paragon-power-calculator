@@ -666,25 +666,11 @@ strong {
   padding-bottom: var(--space-2);
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   margin-right: var(--space-2);
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
   white-space: nowrap;
-}
-.brand-mark {
-  flex: none;
-  display: block;
-}
-.brand-mark__badge {
-  fill: var(--brand);
-  stroke: var(--brand);
-}
-.brand-mark__chevrons {
-  stroke: var(--brand-ink);
 }
 .topbar__context {
   display: flex;
@@ -2181,16 +2167,13 @@ strong {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1199px) {
-  .brand__name {
+  .brand {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-  .brand {
-    margin-right: 0;
   }
 }
 @media (max-width: 1023px) {
@@ -2225,14 +2208,6 @@ strong {
     row-gap: var(--space-2);
     padding-top: var(--space-3);
     padding-bottom: var(--space-3);
-  }
-  .brand {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
   }
   .picker {
     flex: 1 1 100%;

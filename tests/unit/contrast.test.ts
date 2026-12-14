@@ -70,7 +70,6 @@ const NON_TEXT: [string, string][] = [
   ['pip-on', 'field'],
   ['pip-on', 'surface-raised'],
   ['error', 'surface'],
-  ['brand-ink', 'brand'],
   ['progress', 'field'],
 ];
 

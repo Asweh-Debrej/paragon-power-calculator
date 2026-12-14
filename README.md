@@ -45,7 +45,6 @@ A refinement pass on v1.1, from a review of the rendered interface in both theme
 - **Less text.** Hints that described the obvious (what a field is for, that the slider adjusts, that targets are kept) and the always-on assumption chips are gone. Placeholders teach the shorthand ("e.g. 500k", "e.g. 1.5m"). What remains is a limitation or prevents a mistake.
 - **Status colour with a meaning.** Information, caution and error each have one treatment; body text stays in the main ink. The muddy brown and yellow chips are gone, and a missing prerequisite is neutral.
 - **Quieter controls.** Theme, undo, redo and the menu are quiet icon buttons; list steppers are one recessed well with quiet minus and plus, while primary counts keep the tactile form.
-- **Identity.** A new mark: a degree badge with three rising chevrons, also the favicon.
 
 ## What v1.1 changed
 

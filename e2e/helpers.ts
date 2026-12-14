@@ -4,7 +4,7 @@ export async function fresh(page: Page) {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Your setup' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Setup' })).toBeVisible();
 }
 
 export const result = (page: Page) => page.locator('#plan-result');

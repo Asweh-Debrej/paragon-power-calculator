@@ -554,7 +554,7 @@ export function SetupPanel({ analysis }: { analysis: SetupAnalysis }) {
     <section className="panel setup" aria-labelledby="setup-title">
       <header className="panel__head">
         <h2 id="setup-title" className="panel__title">
-          Your setup
+          Setup
         </h2>
         <div className="seg" role="group" aria-label="How to enter sacrifices">
           {(['itemized', 'total'] as const).map((m) => (

@@ -1492,10 +1492,6 @@ strong {
   border-radius: 15px;
   background: var(--field);
   box-shadow: inset 0 2px 3px var(--field-shade);
-  transition: opacity var(--motion-ui);
-}
-.prefs[data-dim] .pref__meta {
-  opacity: 0.6;
 }
 .pref {
   display: flex;
@@ -1575,6 +1571,7 @@ strong {
   font-weight: 650;
 }
 .result {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -1586,10 +1583,27 @@ strong {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  transition: opacity var(--motion-ui);
+  transition: filter var(--motion-ui);
 }
+/*
+ * While a newer plan is computed the previous one stays readable (no fading text, which would
+ * break contrast); it is desaturated, a sweep runs along the edge, and its actions are disabled.
+ */
 .result[aria-busy='true'] .result__body {
-  opacity: 0.5;
+  filter: saturate(0.3);
+}
+.result[aria-busy='true']::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--action), transparent) 0 0 / 35% 100% no-repeat;
+  animation: busy-sweep 0.9s linear infinite;
+}
+.prefs[data-dim] .pref__meta {
+  font-style: italic;
 }
 .result__status {
   display: flex;
@@ -2131,6 +2145,14 @@ strong {
 @keyframes degree-pop {
   from {
     transform: scale(0.94);
+  }
+}
+@keyframes busy-sweep {
+  from {
+    background-position: -50% 0;
+  }
+  to {
+    background-position: 150% 0;
   }
 }
 @keyframes spin {

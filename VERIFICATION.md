@@ -56,18 +56,19 @@ Under full parallel E2E load the degree update measured up to 64 ms once; the is
 - The floating mobile result bar covered open menus and the Paragon picker (stacking context). Raised the top bar and hid the bar while a popover is open.
 - A banned required T5 left no way forward; the shortfall now offers to lift bans on the missing T5 paths.
 - Entrance animations faded opacity, so a contrast scan taken mid-animation failed; animations are now transform-only.
+- While a plan recomputed, the previous result and the Easy/Cheapest details faded to 50 to 60% opacity, dropping text to 2.4:1. Accessibility scans failed only when they landed in that window (3 of 12 repeats at 320px). Stale results now stay at full contrast; they are desaturated, a sweep runs along the result edge, actions stay disabled and the "Updating" chip shows. 40 of 40 repeats then passed. The fade came from v1; its scans always waited for a settled result, so they never saw it. Axe failures now name the offending elements.
 - `checkPlan` did not check banned tiers. It now does; the solver passes its bans in and its rejected count stays zero.
 
 ## Passed
 
-| Check                               | Command                                            | Result                                                                    |
-| ----------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------- |
-| Handoff consistency script          | `pnpm check:handoff`                               | PASS: 200 boundaries, 18 arithmetic cases, 64 legal paths, 8 solver cases |
-| Profile schema and semantics        | `pnpm data:validate`                               | 4/4. Corrupt, negative and truncated profiles are rejected (fail closed)  |
-| Format, lint, typecheck             | `pnpm format:check && pnpm lint && pnpm typecheck` | Clean, zero warnings                                                      |
-| Unit, property, solver, integration | `pnpm test`                                        | **422 / 422** in 17 files, 0 skipped                                      |
-| Production build                    | `pnpm build`                                       | OK                                                                        |
-| Browser tests                       | `pnpm e2e`                                         | **42 / 42** across 5 projects; the last full run was on the final code    |
+| Check                               | Command                                            | Result                                                                     |
+| ----------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------- |
+| Handoff consistency script          | `pnpm check:handoff`                               | PASS: 200 boundaries, 18 arithmetic cases, 64 legal paths, 8 solver cases  |
+| Profile schema and semantics        | `pnpm data:validate`                               | 4/4. Corrupt, negative and truncated profiles are rejected (fail closed)   |
+| Format, lint, typecheck             | `pnpm format:check && pnpm lint && pnpm typecheck` | Clean, zero warnings                                                       |
+| Unit, property, solver, integration | `pnpm test`                                        | **422 / 422** in 17 files, 0 skipped                                       |
+| Production build                    | `pnpm build`                                       | OK                                                                         |
+| Browser tests                       | `pnpm e2e`                                         | **42 / 42** across 5 projects, two consecutive full runs on the final code |
 
 What the 422 Vitest tests cover (v1.1 added compensation, draft, suggestion, theme and two-theme contrast tests):
 

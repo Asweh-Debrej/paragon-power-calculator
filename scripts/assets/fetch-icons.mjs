@@ -2,7 +2,7 @@
 // Output: src/assets/icons/**.webp, src/data/assets.json (provenance), docs/verification/asset-contact-sheet.html
 // Game artwork (c) Ninja Kiwi. Used in an unofficial, non-commercial fan tool with attribution.
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { ROOT, profilePath } from '../data/source.mjs';
@@ -193,6 +193,16 @@ async function main() {
     }
   }
 
+  // Icons vendored earlier stay recorded when their source is not supplied again: the file must
+  // still exist and the wiki original must be unchanged (same SHA-1), or the icon is refetched.
+  const manifestPath = join(ROOT, 'src/data/assets.json');
+  const previous = JSON.parse(await readFile(manifestPath, 'utf8').catch(() => '{}')).items ?? {};
+  const exists = (rel) =>
+    access(join(ROOT, 'src/assets/icons', rel)).then(
+      () => true,
+      () => false,
+    );
+
   const items = {};
   const failed = [];
   for (const w of expected) {
@@ -218,7 +228,9 @@ async function main() {
       }
     }
     if (!buf) {
-      failed.push(w);
+      const prev = previous[w.key];
+      if (prev && prev.sha1 === w.sha1 && (await exists(prev.file))) items[w.key] = prev;
+      else failed.push(w);
       continue;
     }
     const [kind, family, tier] = w.key.split(':');
@@ -283,7 +295,7 @@ async function main() {
     expected: expected.length,
     items,
   };
-  await writeFile(join(ROOT, 'src/data/assets.json'), JSON.stringify(manifest, null, 2) + '\n');
+  await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
   // Contact sheet for a one-time visual identity review of what was vendored.
   const cell = (k) =>
     items[k]

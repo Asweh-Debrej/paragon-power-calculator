@@ -4,7 +4,7 @@
   "fetched": "2026-12-14",
   "matching": "sha1 is the wiki original. match \"sha1\": the vendored file was made from those exact bytes. match \"name+size\": from the WebP copy the wiki CDN serves browsers, saved under the CDN file name and with the original pixel size.",
   "count": 237,
-  "expected": 463,
+  "expected": 464,
   "items": {
     "paragon:DartMonkey": {
       "file": "DartMonkey/paragon.webp",

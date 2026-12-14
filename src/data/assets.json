@@ -3,7 +3,7 @@
   "copyright": "Game artwork (c) Ninja Kiwi. Unofficial fan tool; not endorsed by Ninja Kiwi.",
   "fetched": "2026-12-14",
   "matching": "sha1 is the wiki original. match \"sha1\": the vendored file was made from those exact bytes. match \"name+size\": from the WebP copy the wiki CDN serves browsers, saved under the CDN file name and with the original pixel size.",
-  "count": 237,
+  "count": 238,
   "expected": 464,
   "items": {
     "paragon:DartMonkey": {
@@ -3105,6 +3105,20 @@
       ],
       "bytes": 2630,
       "mapping": "Geraldo shop item"
+    },
+    "cash": {
+      "file": "cash.webp",
+      "label": "Cash",
+      "source": "https://bloons.fandom.com/wiki/File:Money_icon.png",
+      "sourceFile": "Money icon.png",
+      "sha1": "c43ee7b00a85ac6a7a6254c5a93aaf52436a145d",
+      "match": "name+size",
+      "original": [
+        291,
+        257
+      ],
+      "bytes": 2548,
+      "mapping": "BTD6 cash icon, shown on the wiki's Money article"
     }
   }
 }

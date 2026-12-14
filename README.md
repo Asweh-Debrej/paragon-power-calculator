@@ -81,7 +81,7 @@ The probes are in `docs/GAME-PROBES.md`. Results go into `tests/fixtures/game-ob
 
 ## Icons
 
-463 icons are resolved to exact Bloons Wiki files: per Paragon its upgrade icon and its portrait, per tower the base portrait, 15 upgrade icons and 15 tier portraits (the wiki has no crosspath portraits), and the totem. Towers are drawn with the portrait of their main path's tier, because the tower changes look with every upgrade; upgrade choices use the upgrade icons. Anything not vendored falls back to the next icon, then to text.
+464 icons are resolved to exact Bloons Wiki files: per Paragon its upgrade icon and its portrait, per tower the base portrait, 15 upgrade icons and 15 tier portraits (the wiki has no crosspath portraits), the totem and the cash coins (for the cash slider). Towers are drawn with the portrait of their main path's tier, because the tower changes look with every upgrade; upgrade choices use the upgrade icons. Anything not vendored falls back to the next icon, then to text.
 
 The wiki's image host serves a Cloudflare challenge to scripts and headless browsers, so the icons come from a browser:
 

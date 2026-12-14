@@ -15,15 +15,23 @@ const inline = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
   .map((m) => m[2]);
 const hashes = inline.map((body) => `'sha256-${createHash('sha256').update(body, 'utf8').digest('base64')}'`);
 
+// Cloudflare Web Analytics is enabled for the site: Cloudflare injects its cookieless beacon into
+// HTML served to browsers, which loads from static.cloudflareinsights.com and reports page views to
+// cloudflareinsights.com (or same-origin /cdn-cgi/rum). It is the only third-party request allowed.
+const analytics = {
+  script: 'https://static.cloudflareinsights.com',
+  report: 'https://cloudflareinsights.com',
+};
+
 const csp = [
   "default-src 'self'",
-  ['script-src', "'self'", ...hashes].join(' '),
+  ['script-src', "'self'", ...hashes, analytics.script].join(' '),
   "worker-src 'self'",
   // React sets a few style attributes (meter widths, portrait sizes).
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self'",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src 'self' ${analytics.report}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",

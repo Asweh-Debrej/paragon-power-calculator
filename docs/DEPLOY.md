@@ -41,6 +41,7 @@ From then on every push to `master` tests, builds and deploys. To get a preview 
 - `index.html` keeps Cloudflare's default (revalidate on every visit), so a new deploy is picked up on the next load.
 - A Content-Security-Policy allows only this origin, plus the inline pre-paint theme script by its hash, computed from the `index.html` being deployed. The JSON-LD and the prerendered plan are data blocks, not scripts. Zod runs without its `eval`-based JIT for the same reason (`src/data/profile.ts`).
 - Any `*.workers.dev` hostname (including Version preview URLs) is sent `X-Robots-Tag: noindex`.
+- Cloudflare Web Analytics is enabled for the site, so Cloudflare injects its cookieless beacon into pages served to browsers. The policy allows exactly that script (`static.cloudflareinsights.com`) and its reports (`cloudflareinsights.com`); it is the only third-party request. Turning Web Analytics off in the dashboard removes it; the policy entries are then unused.
 - `e2e/deploy.spec.ts` replays these exact headers in Chromium and iPhone WebKit and fails on any policy violation.
 
 Unknown paths return 404. There is deliberately no single-page fallback: the app has one URL, and its asset paths are relative.
@@ -59,7 +60,7 @@ What the site gives crawlers and link previews:
 - **Title and description**: "Paragon Planner: BTD6 Paragon Degree Calculator", and one description shared by the meta, Open Graph and JSON-LD tags (`index.html`).
 - **Canonical URL**: `https://paragon-planner.asweh.com/`, so query strings and deployment hostnames fold into it.
 - **Structured data**: `WebSite` (the site name Google shows) and `WebApplication`.
-- **`robots.txt` and `sitemap.xml`** in `public/`. Cloudflare's managed robots.txt, if enabled on the zone, is combined with it.
+- **`robots.txt` and `sitemap.xml`** in `public/`. The site's own `robots.txt` is what is served (before it existed, the zone served only Cloudflare's managed content-signals preamble, with no rules).
 - **Favicons**: `public/favicon-48.png`, `favicon-96.png` and `apple-touch-icon.png`, resized from the game's Paragon icon (vendored by the icon pipeline, see `src/data/assets.json`) by `node scripts/assets/site-icons.mjs`.
 - **Social image**: `public/og-image.png`, a 1200x630 capture of the real app. After visible UI changes, run `pnpm build && pnpm preview`, then `node scripts/dev/og-image.mjs http://localhost:4173`.
 

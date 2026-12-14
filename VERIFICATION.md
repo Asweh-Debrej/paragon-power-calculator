@@ -18,6 +18,14 @@ v1.2 refines the v1.1 interface from a review of the rendered app in both themes
 | Engineering gates | `pnpm verify` passes (handoff check, data validation, format, lint, typecheck, 427 unit and integration tests, build). E2E 42/42.                                                                                                                                                                                                   |
 | Bundle            | Main-thread JS 444.4 kB (133.6 kB gzip), v1.1 446.0 kB (134.1 kB gzip). CSS 44.6 kB (9.3 kB gzip), v1.1 44.4 kB (9.6 kB gzip).                                                                                                                                                                                                      |
 
+### Deployment (Cloudflare)
+
+- `pnpm build:cloudflare` (the Git build command) passes locally: 431 tests, typecheck, build, and `dist/_headers` with the inline-script hash taken from the built `index.html`.
+- `wrangler deploy --dry-run` (Wrangler 4.173) accepts `wrangler.jsonc`: 251 files from `dist/`, assets only, no bindings.
+- `e2e/deploy.spec.ts` replays the generated headers on every response, including the worker script, in Chromium and iPhone WebKit: the pre-paint theme script, the solver worker, game art, fonts and storage all work with no policy violation. It caught Zod's `eval` probe, now disabled with `jitless`.
+- No runtime request leaves the origin: the only external URLs in the bundle are text (attributions, schema ids, React error links) and the footer link.
+- Not verified from here: the first build on Cloudflare itself, including the Node 26 install from `.nvmrc` (the image preinstalls 22 and 24). `docs/DEPLOY.md` gives the fallback.
+
 ### Effort, v1.1 and v1.2
 
 | Task                                 | v1.1                                     | v1.2                                          |

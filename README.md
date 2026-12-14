@@ -116,12 +116,14 @@ src/styles    tokens.css (both themes) and app.css
 scripts       data and icon pipelines, dev review helpers
 tests         unit, property, solver oracle, integration, data
 e2e           Playwright
-docs          architecture, data updates, probes, the original and v1.1 handoffs
+docs          architecture, data updates, deployment, probes, the original and v1.1 handoffs
 ```
 
 ## Deploying
 
 `pnpm build` writes a self-contained static site to `dist/`, with relative asset paths, so it works from any folder on any static host. There is no server code and no environment configuration.
+
+It deploys to Cloudflare (Workers static assets, free plan) from Git: every push to `master` runs the tests, builds and deploys. Setup, the generated caching and security headers, and caveats are in `docs/DEPLOY.md`.
 
 ## Verification
 

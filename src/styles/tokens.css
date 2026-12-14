@@ -157,6 +157,9 @@
   --press-depth: 4px;
   --press-depth-soft: 3px;
   --focus-width: 2px;
+  /* Focused inputs: a thinner ring that hugs the well, so editing reads as active, not raised. */
+  --focus-input-width: 1.5px;
+  --focus-input-offset: 1px;
   --motion-fast: 90ms;
   --motion-ui: 160ms;
   --icon-row: 44px;

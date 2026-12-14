@@ -8,6 +8,8 @@ A planning tool for Bloons TD 6 Paragons. Pick a Paragon, then in one workspace:
 
 Every number comes from a pinned game-data export. Mechanics that are not yet verified in game show up as a range, never as a guess.
 
+Application release **v1.1**: a visual and interaction revision of v1 (see below). The rules, data and optimizer are unchanged.
+
 ## Quick start
 
 Requires Node 24+ (26 pinned in `.nvmrc`) and pnpm 11. Python 3 is used only for the handoff check.
@@ -17,18 +19,32 @@ pnpm install
 pnpm dev            # http://localhost:5173
 ```
 
-| Command                              | What it does                                                                                                                                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm dev`                           | Development server. Add `?scenario=owned` (or `empty`, `partial`, `high-damage`, `d100`, `no-afford`, `banned`, `long-recipe`, `slow-search`, `broken-storage`) to load a dev fixture. Dev only. |
-| `pnpm build` / `pnpm preview`        | Production build into `dist/`, then serve it on port 4173                                                                                                                                        |
-| `pnpm lint` / `pnpm typecheck`       | ESLint (zero warnings) and TypeScript strict                                                                                                                                                     |
-| `pnpm test`                          | Vitest: unit, property, solver oracle, integration and data checks                                                                                                                               |
-| `pnpm e2e`                           | Playwright on desktop, 200% zoom, phone, 320px and iPhone WebKit (first run: `pnpm exec playwright install chromium webkit`)                                                                     |
-| `pnpm check:handoff`                 | The original handoff consistency script                                                                                                                                                          |
-| `pnpm data:validate`                 | Schema and semantic checks of the committed rule profile                                                                                                                                         |
-| `pnpm verify`                        | Everything above except E2E, as run in CI                                                                                                                                                        |
-| `pnpm data:fetch && pnpm data:build` | Regenerate the profile from the pinned export (see `docs/DATA-UPDATE.md`)                                                                                                                        |
-| `pnpm assets:fetch`                  | Fetch and vendor icons (see below)                                                                                                                                                               |
+| Command                                                                       | What it does                                                                                                                                                                                     |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                                                                    | Development server. Add `?scenario=owned` (or `empty`, `partial`, `high-damage`, `d100`, `no-afford`, `banned`, `long-recipe`, `slow-search`, `broken-storage`) to load a dev fixture. Dev only. |
+| `pnpm build` / `pnpm preview`                                                 | Production build into `dist/`, then serve it on port 4173                                                                                                                                        |
+| `pnpm lint` / `pnpm typecheck`                                                | ESLint (zero warnings) and TypeScript strict                                                                                                                                                     |
+| `pnpm test`                                                                   | Vitest: unit, property, solver oracle, integration and data checks                                                                                                                               |
+| `pnpm e2e`                                                                    | Playwright on desktop, 200% zoom, phone, 320px and iPhone WebKit (first run: `pnpm exec playwright install chromium webkit`)                                                                     |
+| `pnpm check:handoff`                                                          | The original handoff consistency script                                                                                                                                                          |
+| `pnpm data:validate`                                                          | Schema and semantic checks of the committed rule profile                                                                                                                                         |
+| `pnpm verify`                                                                 | Everything above except E2E, as run in CI                                                                                                                                                        |
+| `pnpm data:fetch && pnpm data:build`                                          | Regenerate the profile from the pinned export (see `docs/DATA-UPDATE.md`)                                                                                                                        |
+| `pnpm assets:fetch`                                                           | Fetch and vendor icons (see below)                                                                                                                                                               |
+| `node scripts/dev/review.mjs <url> <dir> <tag> [light\|dark] [pages\|states]` | Design review captures in both themes at desktop, phone, 320px and 200% zoom, plus open menus, editor, shortfall and error states                                                                |
+
+## What v1.1 changed
+
+Built from the v1.1 handoff (`docs/handoff-v1.1/`), which supersedes the original handoff on visual and interaction matters only.
+
+- **Two themes.** Playful Workshop (light) and Game Companion (dark). The app follows the system setting until you pick one with the moon/sun button; the choice is saved under its own key (`paragon-planner/theme`), separate from your workspace, and applied by a small script in `index.html` before the first paint. "Match system theme" in the menu goes back to following the system.
+- **Pressable controls.** Actions are raised faces on a darker base. On press only the face moves, so the hit area and the layout never shift. Inputs are recessed wells, segmented controls seat the selected option, and steppers have tactile minus/plus buttons with direct entry.
+- **Start useful.** With no cash and no target, the plan offers three computed starting points (cheapest Paragon, a middle ground, the most cash alone can buy) instead of a cost table; one tap sets the target. The full table is under "All degrees".
+- **Trade-offs before choosing.** The Easy and Cheapest cards show each route's new towers and cash, and the saving.
+- **Editable recipes.** Change a quantity or a sacrifice path, or drop a line, and the plan previews the result: the slider is recomputed as the smallest legal amount that keeps the degree, within your cash, through the same forward check the optimizer uses. If the degree can no longer be kept, the actual degree and the shortfall are shown and recording is blocked. Nothing touches your towers until "I placed these"; "Undo edit" and "Restore plan" are always there.
+- **Quicker setup.** Each required T5 is a one-tap toggle (with undo), a tower can be duplicated into the add form, and Quick total can copy its numbers from the tower list without losing the list.
+- **Recovery.** An unreachable target offers "Target Degree N instead", a tower limit offers to raise it, and a banned required T5 offers to lift those bans. None of these change anything until tapped.
+- **Type.** Fredoka for display numbers and titles, Figtree (tabular figures) for everything else, both self-hosted.
 
 ## Supported rules
 
@@ -69,6 +85,8 @@ Browsers receive WebP copies rather than the original PNGs, so the SHA-1 cannot 
 - **Totem power, price and stock are extracted** (`ParagonSacrificeBonusModel.bonus = 2000`, $26,000, stock 1 to 2, +1 per round), not community figures.
 - **Extra T5s are only suggested as new purchases**, within the allowance you enter. Upgrading an owned tower can cover a _missing_ required T5.
 - **Tower portraits in recipe steps.** The handoff asks for base and upgrade icons for build actions. Steps show the tower's portrait for its tier instead, since that is what players recognise on the map; upgrade choices keep the upgrade icons.
+- **No "Balanced" preference in v1.1 either.** The v1.1 design system lists easy/cheapest/balanced; the reason above still holds, so the cards show both routes' numbers and "Compare routes" offers the in-between options.
+- **Recipe edits keep the degree with the slider only.** The v1.1 interaction spec asks for compensation "with valid slider contributions"; pops, totems and extra T5s are never added on your behalf.
 - **Not implemented** (P1 in the handoff): shareable URLs, saved scenarios, offline reload, per-tower pop counters, per-player co-op cash.
 
 ## Layout
@@ -77,12 +95,14 @@ Browsers receive WebP copies rather than the original PNGs, so the SHA-1 cannot 
 src/data      rule profile (generated) and validation
 src/domain    paths, prices, setup accounting, power, recipes
 src/solver    route search (Web Worker)
-src/app       workspace schema, commands and undo, persistence, solver client
-src/ui        React components
+src/app       workspace schema, commands and undo, persistence, solver client,
+              theme preference, recipe drafts, starting-point suggestions
+src/ui        React components (Btn is the pressable primitive)
+src/styles    tokens.css (both themes) and app.css
 scripts       data and icon pipelines, dev review helpers
 tests         unit, property, solver oracle, integration, data
 e2e           Playwright
-docs          architecture, data updates, probes, the original handoff
+docs          architecture, data updates, probes, the original and v1.1 handoffs
 ```
 
 ## Deploying

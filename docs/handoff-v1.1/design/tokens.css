@@ -1,0 +1,68 @@
+/* v1.1 approved palette families; semantic starting values, not a mandated UI kit. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --canvas: #EDF3F8;
+  --surface: #F8FBFE;
+  --surface-raised: #FFFFFF;
+  --surface-tint: #D3E4F2;
+  --field: #E1EBF4;
+  --text: #203C55;
+  --muted: #496477;
+  --decor-muted: #61788A;
+  --action: #286CA9;
+  --action-ink: #FFFFFF;
+  --action-base: #174C7C;
+  --secondary: #D3E4F2;
+  --secondary-ink: #203C55;
+  --secondary-base: #9BB6CC;
+  --accent: #F3C468;
+  --focus: #185E99;
+  --rule: #BDCEDD;
+  --success: #21613B;
+  --warning: #805200;
+  --error: #A32727;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #202C38;
+  --surface: #293846;
+  --surface-raised: #354656;
+  --surface-tint: #354656;
+  --field: #192630;
+  --text: #F1EBE1;
+  --muted: #B0C2D0;
+  --decor-muted: #A8BBCB;
+  --action: #F4C478;
+  --action-ink: #293139;
+  --action-base: #B9873D;
+  --secondary: #354656;
+  --secondary-ink: #F1EBE1;
+  --secondary-base: #101D28;
+  --accent: #85B9AE;
+  --focus: #F4C478;
+  --rule: #52687A;
+  --success: #A1D9B1;
+  --warning: #F4C478;
+  --error: #FFB4B0;
+}
+:root {
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-section: 1.375rem;
+  --text-result: 2.25rem;
+  --line-base: 1.45;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-control: 10px;
+  --radius-panel: 14px;
+  --control-height: 44px;
+  --touch-height: 44px;
+  --press-depth: 4px;
+  --focus-width: 2px;
+  --motion-fast: 100ms;
+}

@@ -44,6 +44,20 @@ Exactness is checked against a brute-force oracle (`tests/solver/oracle.ts`) tha
 
 `src/app/solverClient.ts` keys every request by the full normalized snapshot plus the profile id. A newer request terminates a busy worker. Responses for an older id are ignored. The UI treats a result as current only when its key equals the current key; otherwise it is shown dimmed as "Updating" and Apply is disabled. Any invalid draft clears the result rather than leaving an old one visible.
 
+## Recipe previews (v1.1)
+
+A proposed recipe can be edited before it is recorded. Edits live in component state (`RouteView`), as a stack of recipes for undo; the workspace never sees them.
+
+1. `editRecipe` (`src/app/draft.ts`) applies one edit: a count, a sacrifice path, or dropping a line. `lineLimits` says what each line allows (required T5s are fixed, owned-tower upgrades are capped by the towers owned, totems by stock). Identical purchases merge. The result has no slider.
+2. `compensateSlider` (`src/domain/recipe.ts`) finds the smallest slider, in slider steps and at most the slider maximum, that keeps the target degree under the low model. Degree never falls as the slider grows, so it is a binary search, and every probe is a full `checkPlan` replay. With a budget the slider never exceeds the cash left after the rest of the recipe. When the target is out of reach it uses the smallest slider giving the best possible degree and reports the cash or power still missing.
+3. Any `checkPlan` problem (over budget, target missed, limit broken, banned tier) is shown in place and blocks "I placed these". Recording goes through the existing `applyRoute` command, so it is one undo step.
+
+`checkPlan` also rejects buying a banned tier, matching the solver's own rule; the solver passes its bans in, and its rejected count stays zero in tests. Compensation takes 1.4 ms (median) on a 10-line Ace recipe, so it runs on the main thread.
+
+## Themes (v1.1)
+
+Tokens for both themes are in `src/styles/tokens.css`. `src/app/theme.ts` resolves the choice (system, light or dark), persists it under its own key and applies `data-theme` on `<html>`. The inline script in `index.html` does the same before the first paint, so there is no flash and the workspace is never touched.
+
 ## Deviations from the handoff
 
 See `README.md`.

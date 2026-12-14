@@ -4,6 +4,60 @@ Date: 2026-12-14. Machine: Windows 11, Node 26.12.1, pnpm 11.28.10, Python 3.14,
 
 Model fixtures check the arithmetic of the candidate rules. They are **not** game observations. No in-game test has been run yet.
 
+## v1.1 release review
+
+v1.1 is a visual and interaction revision (`docs/handoff-v1.1/`). It does not change the rule profile, prices, power rules or the optimizer, and it does not revalidate BTD6 behaviour. Every engineering gate below was rerun on the v1.1 code.
+
+| Review (V1.1-ACCEPTANCE) | Result                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Light and dark           | Both approved palettes as tokens (`src/styles/tokens.css`), 78 text and component contrast pairs checked per theme. Follows the system, explicit override, persisted apart from the workspace. E2E: the choice survives reload with the workspace intact, and with the app bundle blocked the pre-paint script alone sets the theme (no flash).                                                                                                                                                                             |
+| Perceived usability      | Raised faces on a visible base for actions, recessed wells with a 3:1 bottom edge for inputs, seated segmented selections, tactile steppers. Read-only facts (headline, chips, assumptions) are flat.                                                                                                                                                                                                                                                                                                                       |
+| Interaction feedback     | Focus-visible, selected, disabled, error and busy states were captured and reviewed in both themes. Hover and pressed are CSS only: E2E measures the button box during a press (it does not move; only the face does), and Enter gets the same press cue as Space. Reduced motion turns every animation off.                                                                                                                                                                                                                |
+| Visual craftsmanship     | No dashed placeholders. Working text 16px, labels 13 to 14px; the only smaller text is the tier number on upgrade tiles and the lane labels on phones (11px, both also in the accessible name). Display type for degrees and titles, sunburst portraits, a progress meter, a plan-panel accent. Before and after captures in `docs/verification/v1.1/`.                                                                                                                                                                     |
+| Assets                   | 237 of the 239 icons the v1 pipeline resolves are vendored (all 14 Paragons, 14 base towers, the totem, 208 of 210 upgrades). Missing: the Monkey Buccaneer's Faster Shooting and Double Shot, whose own files were not in the saved browser folder; the wiki CDN returns 403 to scripts. They fall back to text. A16 passes with every image blocked.                                                                                                                                                                      |
+| First use                | No cash and no target: three computed starting points (no invented resources) and the full table on demand. One tap sets the target (E2E). With a budget: a recipe immediately. With a target: the target is kept through every preference change (E2E).                                                                                                                                                                                                                                                                    |
+| Recipe edit              | Count, path and drop edits; slider compensation is the minimum that keeps the degree, within the budget, replayed through `checkPlan`. Unit tests: unchanged solver routes keep their slider exactly (40 random families and targets), dropping a line raises the slider by the least amount (one step less misses), the budget is never exceeded and the shortfall is exact, unreachable targets report power short. E2E: nothing is recorded until confirmed, restore and undo work, an infeasible edit blocks recording. |
+| Compare                  | Easy and Cheapest cards show both routes' towers, cash and saving at the same target; the route ladder stays on demand.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Hardening                | Keyboard-only, 320/375/390px, 1366/1440px, 683px (200% zoom), WebKit, touch, rapid edits, reload and storage recovery: 42/42 E2E with no overflow and axe WCAG 2.2 AA clean in both themes.                                                                                                                                                                                                                                                                                                                                 |
+| Performance              | Below.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+
+### Effort, before and after
+
+Counted from scripted walkthroughs of the same tasks on v1 and v1.1, not from observing players.
+
+| Task                                             | v1                                                                 | v1.1                                                      |
+| ------------------------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| First useful plan with nothing entered           | Scan an 11-row table, press "Target"                               | Pick one of three cards: 1 tap                            |
+| Reach a degree and see the cash/towers trade-off | Type the target, press Cheapest to see its numbers: 1 field, 1 tap | 1 field (or the stepper); both routes shown without a tap |
+| Mark one required T5 as not owned (tower list)   | Tap the tile, then Remove in the editor: 2 taps                    | 1 tap, with undo                                          |
+| Plan without one batch of sacrifices             | Not possible directly (only "Max new towers" under Limits)         | Drop the line: 1 tap, slider recomputed                   |
+| Add a second group like an existing tower        | Add towers, re-enter the path: 3+ taps                             | Duplicate, then adjust: 2 taps                            |
+| Check a setup, plan from a budget                | Unchanged; already minimal                                         | Unchanged                                                 |
+
+### Measured (v1.1)
+
+| Measure                                                               | v1                       | v1.1                                                           |
+| --------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------- |
+| Input to updated degree (desktop Chromium, 10 samples, isolated runs) | 2.9 to 8.1 ms            | 2.4 to 9.9 ms                                                  |
+| Input to settled plan, including the 120 ms debounce                  | 250 to 405 ms            | 175 to 322 ms                                                  |
+| Recipe edit recompute (Ace, Impoppable, 10-line recipe, Degree 79)    | n/a                      | 1.4 ms median, 4.7 ms max (main thread)                        |
+| Main-thread JS                                                        | 402.7 kB (122.4 kB gzip) | 446.0 kB (134.1 kB gzip)                                       |
+| CSS                                                                   | 17.8 kB (4.1 kB gzip)    | 44.1 kB (9.5 kB gzip)                                          |
+| Fonts                                                                 | none                     | about 50 kB in practice (Latin subsets of Fredoka and Figtree) |
+| Icons                                                                 | none                     | 237 WebP files, loaded lazily per screen                       |
+
+Under full parallel E2E load the degree update measured up to 64 ms once; the isolated runs above are the representative figures.
+
+### Defects found and fixed during the v1.1 review
+
+- Crosspaths broke across lines at their hyphens on phones ("0-0-" / "2"); paths now never wrap.
+- Recipe steppers did not line up between rows on desktop.
+- On a 375px phone the header took three rows because a native select sizes to its longest option ("Impoppable"); at 320px "Medium" was cut to "Med..". The select now shrinks and the theme toggle moves into the menu below 400px.
+- The floating mobile result bar covered open menus and the Paragon picker (stacking context). Raised the top bar and hid the bar while a popover is open.
+- A banned required T5 left no way forward; the shortfall now offers to lift bans on the missing T5 paths.
+- Entrance animations faded opacity, so a contrast scan taken mid-animation failed; animations are now transform-only.
+- `checkPlan` did not check banned tiers. It now does; the solver passes its bans in and its rejected count stays zero.
+
 ## Passed
 
 | Check                               | Command                                            | Result                                                                    |
@@ -11,11 +65,11 @@ Model fixtures check the arithmetic of the candidate rules. They are **not** gam
 | Handoff consistency script          | `pnpm check:handoff`                               | PASS: 200 boundaries, 18 arithmetic cases, 64 legal paths, 8 solver cases |
 | Profile schema and semantics        | `pnpm data:validate`                               | 4/4. Corrupt, negative and truncated profiles are rejected (fail closed)  |
 | Format, lint, typecheck             | `pnpm format:check && pnpm lint && pnpm typecheck` | Clean, zero warnings                                                      |
-| Unit, property, solver, integration | `pnpm test`                                        | **345 / 345** in 14 files, 0 skipped                                      |
+| Unit, property, solver, integration | `pnpm test`                                        | **422 / 422** in 17 files, 0 skipped                                      |
 | Production build                    | `pnpm build`                                       | OK                                                                        |
-| Browser tests                       | `pnpm e2e`                                         | **26 / 26** across 5 projects, three consecutive full runs                |
+| Browser tests                       | `pnpm e2e`                                         | **42 / 42** across 5 projects; the last full run was on the final code    |
 
-What the 345 Vitest tests cover:
+What the 422 Vitest tests cover (v1.1 added compensation, draft, suggestion, theme and two-theme contrast tests):
 
 - **Thresholds and model**: all 200 handoff degree boundaries and all 18 model cases (low mode). The profile's threshold table is identical to the handoff's.
 - **Legality**: the rule enumeration (64 = 49 + 15) equals the config list in the game export for **all 14 families**. Illegal paths (3-3-0, 2-2-2, 5-5-5 and others) are rejected. The crosspath editor's tap rule always yields a legal path (2,000 seeded runs).
@@ -30,9 +84,9 @@ What the 345 Vitest tests cover:
 - **Integration**: coalesced undo; atomic apply and undo of a route plus the budget (A08); no double spending after recording towers; family isolation (A12); A06; grouping of identical towers.
 - **Persistence (A10, A13)**: round trip; blank stays distinct from 0; invalid JSON and schema-invalid data are backed up; newer-schema data is never overwritten; migration runs and keeps a backup; a missing migration is recoverable; storage unavailable; a failed write is reported once.
 - **Solver client (A09)**: a late success or error from an older request is ignored; rapid edits coalesce; an invalid input clears results and invalidates work in flight; timeout and retry work. Regression found and fixed: re-requesting the same key during the debounce used to cancel the search for good.
-- **Contrast**: 20 token pairs meet WCAG 2.2 AA (4.5:1 for text, 3:1 for component boundaries and focus).
+- **Contrast**: 39 token pairs per theme (78 in all) meet WCAG 2.2 AA (4.5:1 for text, 3:1 for component boundaries, state cues and focus).
 
-What the 26 Playwright tests cover (production build):
+What the 42 Playwright tests cover (production build; v1.1 added first use, preference cards, target stepper, T5 toggles, three recipe-edit journeys, quick-total sync, theme persistence and pre-paint, system dark, press geometry and a dark-theme axe scan):
 
 - **Projects**: desktop 1366x768, a 683x384 viewport standing in for 200% zoom, phone 375x812 (Chromium), 320x640 touch, iPhone 13 (WebKit).
 - **The three journeys**: check a setup, plan from a budget, reach a target with easy vs cheapest (the target is kept).
@@ -40,7 +94,7 @@ What the 26 Playwright tests cover (production build):
 - **Interaction**: a keyboard-only pass (picker, ownership, target, Ctrl+Z); the crosspath editor switches main path in one tap and announces the change.
 - **Layout and accessibility**: axe WCAG 2.2 AA scans of three states on desktop, phone, 320px and WebKit; no horizontal overflow with a long recipe and an open editor; the mobile result bar hides for a focused input or an open editor and jumps to the plan.
 
-## Measured performance
+## Measured performance (v1)
 
 | Measure                                                                                                                  | Result                                                              |
 | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
@@ -78,12 +132,15 @@ Friction and defects found while exercising the app, all fixed:
 
 ## Outstanding
 
-| Item                                                     | Why                                                                                                                                                | What closes it                                                                                                          |
-| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Icons not vendored** (release blocker per the handoff) | The Bloons Wiki image host refused the script's download. File names and SHA-1s for all 239 icons are resolved. Text fallbacks are shown meanwhile | Save the images in a browser and run `pnpm assets:fetch --from <folder>` (README, Icons), then review the contact sheet |
-| **In-game probes P1 to P5**                              | No game access here                                                                                                                                | `docs/GAME-PROBES.md`; results go to `tests/fixtures/game-observed/`                                                    |
-| v58.2 price changes                                      | No v58.2 export; the patch notes could not be retrieved (Reddit blocks automation; the wiki has no 58.2 section)                                   | Read the notes, or wait for the next export                                                                             |
-| CI on GitHub                                             | No remote; the workflow is written but has never run                                                                                               | Push to GitHub                                                                                                          |
-| Observed first-use study                                 | Only scripted journeys were run; no real first-time user was observed                                                                              | Watch 2 or 3 players do the three journeys                                                                              |
-| Real devices                                             | Phones were emulated; the on-screen keyboard and safe areas were not tested on hardware                                                            | Test on one iOS and one Android phone                                                                                   |
-| Not built (P1 in the handoff)                            | Shareable URL, saved scenarios, offline reload, per-tower pops, per-player co-op cash                                                              | Future work                                                                                                             |
+| Item                                | Why                                                                                                                                                                                                 | What closes it                                                                                             |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Two upgrade icons not vendored**  | Buccaneer Faster Shooting and Double Shot were not in the saved browser folder; the CDN refuses scripts. Text fallbacks are shown                                                                   | Open `docs/verification/icon-download.html` in a browser, save it, run `pnpm assets:fetch --from <folder>` |
+| Icon pipeline in progress elsewhere | During this revision another session extended `scripts/assets/fetch-icons.mjs` and `src/ui/assets.ts` to tier portraits (463 expected). That work is not part of this report and was left untouched | Finish and review that change on its own                                                                   |
+| Contact sheet review                | `docs/verification/asset-contact-sheet.html` was generated but not reviewed icon by icon by a person                                                                                                | Look through it once                                                                                       |
+| **In-game probes P1 to P5**         | No game access here                                                                                                                                                                                 | `docs/GAME-PROBES.md`; results go to `tests/fixtures/game-observed/`                                       |
+| v58.2 price changes                 | No v58.2 export; the patch notes could not be retrieved (Reddit blocks automation; the wiki has no 58.2 section)                                                                                    | Read the notes, or wait for the next export                                                                |
+| CI on GitHub                        | No remote; the workflow is written but has never run                                                                                                                                                | Push to GitHub                                                                                             |
+| Observed first-use study            | Only scripted journeys were run, for v1 and v1.1; no real first-time user was observed, so the effort table counts taps, not observed behaviour                                                     | Watch 2 or 3 players do the three journeys                                                                 |
+| Real devices                        | Phones were emulated; the on-screen keyboard, safe areas and touch press feedback were not tested on hardware                                                                                       | Test on one iOS and one Android phone                                                                      |
+| Firefox                             | Not in the Playwright matrix. Layout relies on `:has()` and container queries (Firefox 121+ and 110+)                                                                                               | Add a Firefox project                                                                                      |
+| Not built (P1 in the handoff)       | Shareable URL, saved scenarios, offline reload, per-tower pops, per-player co-op cash                                                                                                               | Future work                                                                                                |

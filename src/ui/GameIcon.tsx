@@ -2,7 +2,8 @@ import { useState, type ReactNode } from 'react';
 
 /**
  * Authentic game artwork with an accessible text fallback when the file is missing or fails to load.
- * Pass `alt=""` when the name is shown next to the icon.
+ * Pass `alt=""` when the name is shown next to the icon. The fallback is a quiet filled tile, never
+ * a dashed placeholder, and keeps the icon's footprint so layout does not move.
  */
 export function GameIcon({
   src,

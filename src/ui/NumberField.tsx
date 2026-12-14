@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { Parsed } from '../domain/money';
+import { Btn } from './Btn';
 import { useValidity } from './context';
 
 interface Props {
@@ -12,6 +13,10 @@ interface Props {
   hint?: ReactNode;
   /** A value the field accepts as a shortcut, e.g. the useful maximum. */
   action?: { label: string; value: number };
+  /** Unit shown inside the well, after the value (e.g. "pops"). */
+  unit?: string;
+  /** Tactile minus/plus around the well. `start` is used when the field is blank. */
+  stepper?: { min: number; max: number; start: () => number };
   inputMode?: 'numeric' | 'decimal';
   /** Stable id for the invalid-field registry; defaults to the label. */
   name?: string;
@@ -31,6 +36,8 @@ export function NumberField({
   placeholder,
   hint,
   action,
+  unit,
+  stepper,
   inputMode = 'decimal',
   name,
   hideLabel,
@@ -51,7 +58,7 @@ export function NumberField({
     return () => report(key, label, true);
   }, [error, key, label, report]);
   useEffect(() => () => void (idle.current && clearTimeout(idle.current)), []);
-  // An outside change (undo, reset, Max) replaces any draft that no longer matches.
+  // An outside change (undo, reset, Max, a stepper) replaces any draft that no longer matches.
   const [seen, setSeen] = useState(value);
   if (seen !== value) {
     setSeen(value);
@@ -87,48 +94,86 @@ export function NumberField({
     setDraft(null);
     setShowError(false);
   };
+  const step = (by: -1 | 1) => {
+    if (!stepper) return;
+    const base = value ?? stepper.start();
+    const next = value === null ? base : Math.min(stepper.max, Math.max(stepper.min, base + by));
+    setDraft(null);
+    setShowError(false);
+    if (next !== value) onCommit(next);
+  };
+  const invalid = !!error && showError;
 
   return (
     <div className="field">
       <label className={hideLabel ? 'sr-only' : 'field__label'} htmlFor={id}>
         {label}
       </label>
-      <div className="field__row">
-        <input
-          id={id}
-          className="field__input"
-          inputMode={inputMode}
-          autoComplete="off"
-          spellCheck={false}
-          value={text}
-          placeholder={placeholder}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={`${id}-msg`}
-          onChange={(e) => change(e.target.value)}
-          onBlur={settle}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') settle();
-            if (e.key === 'Escape' && draft !== null) {
-              e.preventDefault();
-              restore();
-            }
-          }}
-        />
-        {action && (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              setDraft(null);
-              onCommit(action.value);
+      <div className="field__control">
+        {stepper && (
+          <Btn
+            iconOnly
+            icon="minus"
+            aria-label={`Lower ${label.toLowerCase()}`}
+            disabled={value !== null && value <= stepper.min}
+            onClick={() => step(-1)}
+          />
+        )}
+        <div className="field__well" data-invalid={invalid || undefined}>
+          <input
+            id={id}
+            className="field__input"
+            inputMode={inputMode}
+            autoComplete="off"
+            spellCheck={false}
+            value={text}
+            placeholder={placeholder}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={`${id}-msg`}
+            onChange={(e) => change(e.target.value)}
+            onBlur={settle}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') settle();
+              if (e.key === 'Escape' && draft !== null) {
+                e.preventDefault();
+                restore();
+              }
+              if (stepper && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && !error) {
+                e.preventDefault();
+                step(e.key === 'ArrowUp' ? 1 : -1);
+              }
             }}
-          >
-            {action.label}
-          </button>
+          />
+          {unit && (
+            <span className="field__unit" aria-hidden="true">
+              {unit}
+            </span>
+          )}
+          {action && (
+            <Btn
+              size="sm"
+              className="field__action"
+              onClick={() => {
+                setDraft(null);
+                onCommit(action.value);
+              }}
+            >
+              {action.label}
+            </Btn>
+          )}
+        </div>
+        {stepper && (
+          <Btn
+            iconOnly
+            icon="plus"
+            aria-label={`Raise ${label.toLowerCase()}`}
+            disabled={value !== null && value >= stepper.max}
+            onClick={() => step(1)}
+          />
         )}
       </div>
-      <div id={`${id}-msg`} aria-live="polite">
-        {error && showError ? (
+      <div id={`${id}-msg`} className="field__msg" aria-live="polite">
+        {invalid ? (
           <span className="field__error">{error}</span>
         ) : hint ? (
           <span className="field__hint">{hint}</span>

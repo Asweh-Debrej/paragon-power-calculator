@@ -2,9 +2,22 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const css = readFileSync('src/styles/tokens.css', 'utf8');
-const token = (name: string): string => {
-  const m = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`).exec(css);
-  if (!m) throw new Error(`token ${name} missing`);
+
+/** The declaration block that starts with `selector {`. */
+function block(selector: string): string {
+  const at = css.indexOf(selector);
+  if (at < 0) throw new Error(`block ${selector} missing`);
+  const open = css.indexOf('{', at);
+  return css.slice(open + 1, css.indexOf('}', open));
+}
+const THEMES = {
+  light: block("[data-theme='light']"),
+  dark: block("[data-theme='dark']"),
+} as const;
+
+const token = (theme: keyof typeof THEMES, name: string): string => {
+  const m = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})\\b`).exec(THEMES[theme]);
+  if (!m) throw new Error(`${theme} token ${name} missing`);
   return m[1]!;
 };
 const lum = (hex: string) => {
@@ -13,35 +26,55 @@ const lum = (hex: string) => {
     .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
 };
-const ratio = (a: string, b: string) => {
-  const [x, y] = [lum(token(a)), lum(token(b))].sort((p, q) => q - p);
+const ratio = (theme: keyof typeof THEMES, a: string, b: string) => {
+  const [x, y] = [lum(token(theme, a)), lum(token(theme, b))].sort((p, q) => q - p);
   return (x! + 0.05) / (y! + 0.05);
 };
 
-describe('WCAG 2.2 AA contrast of design tokens', () => {
-  it.each([
-    ['text', 'canvas'],
-    ['text', 'surface'],
-    ['text', 'sunken'],
-    ['muted', 'canvas'],
-    ['muted', 'surface'],
-    ['muted', 'sunken'],
-    ['selected-text', 'selected'],
-    ['selected', 'surface'],
-    ['selected', 'selected-subtle'],
-    ['success', 'surface'],
-    ['success', 'success-subtle'],
-    ['warning', 'warning-subtle'],
-    ['warning', 'surface'],
-    ['error', 'surface'],
-    ['error', 'error-subtle'],
-  ])('%s on %s >= 4.5:1', (fg, bg) => expect(ratio(fg, bg)).toBeGreaterThanOrEqual(4.5));
+const SURFACES = ['canvas', 'surface', 'surface-raised', 'surface-tint', 'field'];
 
-  it.each([
-    ['control-border', 'surface'],
-    ['control-border', 'canvas'],
-    ['focus', 'canvas'],
-    ['focus', 'surface'],
-    ['selected', 'canvas'],
-  ])('%s on %s >= 3:1 (components, focus)', (fg, bg) => expect(ratio(fg, bg)).toBeGreaterThanOrEqual(3));
+/** Normal-size text pairs: 4.5:1. */
+const TEXT: [string, string][] = [
+  ...SURFACES.flatMap((s) => [['text', s] as [string, string], ['muted', s] as [string, string]]),
+  ['text', 'field-focus'],
+  ['action-ink', 'action'],
+  ['secondary-ink', 'secondary'],
+  ['accent-ink', 'accent'],
+  ['disabled-ink', 'disabled'],
+  ['badge-ink', 'badge-from'],
+  ['badge-ink', 'badge-to'],
+  ['toast-ink', 'toast-bg'],
+  ['success', 'surface-raised'],
+  ['success', 'success-subtle'],
+  ['warning', 'surface-raised'],
+  ['warning', 'warning-subtle'],
+  ['error', 'surface-raised'],
+  ['error', 'error-subtle'],
+  ['error', 'field'],
+  ['info', 'info-subtle'],
+  ['info', 'surface-raised'],
+];
+
+/**
+ * Component boundaries, state cues and focus: 3:1 (WCAG 1.4.11). Text-labelled buttons are
+ * identified by their label, so a secondary button's lower edge is decoration and is not listed.
+ */
+const NON_TEXT: [string, string][] = [
+  ['field-edge', 'field'],
+  ['field-edge', 'surface'],
+  ['focus', 'canvas'],
+  ['focus', 'surface'],
+  ['focus', 'surface-raised'],
+  ['focus', 'field'],
+  ['action', 'surface'],
+  ['action', 'surface-raised'],
+  ['action-base', 'surface'],
+  ['pip-on', 'field'],
+  ['pip-on', 'surface-raised'],
+  ['error', 'surface'],
+];
+
+describe.each(Object.keys(THEMES) as (keyof typeof THEMES)[])('%s theme: WCAG 2.2 AA contrast', (theme) => {
+  it.each(TEXT)('%s on %s >= 4.5:1', (fg, bg) => expect(ratio(theme, fg, bg)).toBeGreaterThanOrEqual(4.5));
+  it.each(NON_TEXT)('%s on %s >= 3:1', (fg, bg) => expect(ratio(theme, fg, bg)).toBeGreaterThanOrEqual(3));
 });

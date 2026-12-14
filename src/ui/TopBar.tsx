@@ -3,7 +3,8 @@ import { DIFFICULTIES, type Difficulty } from '../data/profile';
 import { formatCash, parseCount } from '../domain/money';
 import { difficultyPrice } from '../domain/prices';
 import { exportRaw, safeStorage } from '../app/persistence';
-import { useServices, useStoreState } from './context';
+import { Btn } from './Btn';
+import { useServices, useStoreState, useTheme } from './context';
 import { Glyph } from './glyphs';
 import { NumberField } from './NumberField';
 import { ParagonPicker } from './ParagonPicker';
@@ -46,24 +47,41 @@ function Popover({ label, summary, children }: { label: string; summary: ReactNo
   const id = useId();
   return (
     <div className="anchor" ref={box}>
-      <button
+      <Btn
         ref={trigger}
-        type="button"
-        className="btn"
+        icon="settings"
+        className="topbar__settings"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         onClick={() => setOpen(!open)}
       >
-        <Glyph name="settings" />
         <span className="sr-only">{label}: </span>
         <span className="settings-summary">{summary}</span>
-      </button>
+      </Btn>
       {open && (
         <div id={id} className="popover" role="group" aria-label={label}>
           {children}
         </div>
       )}
     </div>
+  );
+}
+
+/** A native checkbox drawn as a tactile box; the whole row is the hit target. */
+function Check({
+  checked,
+  onChange,
+  children,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  children: ReactNode;
+}) {
+  return (
+    <label className="check">
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <span className="check__text">{children}</span>
+    </label>
   );
 }
 
@@ -84,36 +102,28 @@ function GameSettings() {
   return (
     <Popover label="Game settings" summary={summary}>
       <div className="stack">
-        <label className="row">
-          <input
-            type="checkbox"
-            checked={g.coop}
-            onChange={(e) =>
-              set({ coop: e.target.checked, players: e.target.checked ? Math.max(2, g.players) : 1 })
-            }
-          />
+        <h2 className="popover__title">Game settings</h2>
+        <Check checked={g.coop} onChange={(v) => set({ coop: v, players: v ? Math.max(2, g.players) : 1 })}>
           Co-op game
-        </label>
+        </Check>
         {g.coop && (
           <div className="field">
-            <label className="field__label" htmlFor="players">
+            <span className="field__label" id="players-label">
               Players
-            </label>
-            <select
-              id="players"
-              className="field__input"
-              value={g.players}
-              onChange={(e) => set({ players: Number(e.target.value) })}
-            >
-              {[2, 3, 4].map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-            <span className="field__hint">
-              Budget is treated as pooled cash. Transfers between players are assumed, not checked.
             </span>
+            <div className="seg" role="group" aria-labelledby="players-label">
+              {[2, 3, 4].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={g.players === n}
+                  onClick={() => set({ players: n })}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+            <span className="field__hint">Budget is pooled cash. Transfers are assumed, not checked.</span>
           </div>
         )}
         <NumberField
@@ -124,12 +134,12 @@ function GameSettings() {
           parse={(s) => parseCount(s, 50)}
           format={String}
           inputMode="numeric"
-          hint="Beyond one per path: co-op partners' T5s, Master Double Cross (Dart, not in CHIMPS) or Silas. Each adds 6,000 power."
+          stepper={{ min: 0, max: 50, start: () => 0 }}
+          hint="Co-op partners' T5s, Master Double Cross (Dart, not CHIMPS) or Silas. 6,000 power each."
         />
-        <label className="row">
-          <input type="checkbox" checked={g.geraldo} onChange={(e) => set({ geraldo: e.target.checked })} />
+        <Check checked={g.geraldo} onChange={(v) => set({ geraldo: v })}>
           Geraldo level {profile.totemShop.levelUnlockedAt}+ (Paragon Power Totems)
-        </label>
+        </Check>
         {g.geraldo && (
           <div className="grid-2">
             <NumberField
@@ -149,7 +159,7 @@ function GameSettings() {
               parse={(s) => parseCount(s, 1000)}
               format={String}
               inputMode="numeric"
-              hint={`${formatCash(totemPrice)} each. Shop holds up to ${profile.totemShop.maxQuantity}, +${profile.totemShop.amountToReplenish} per round.`}
+              hint={`${formatCash(totemPrice)} each. Shop holds ${profile.totemShop.maxQuantity}, +${profile.totemShop.amountToReplenish} a round.`}
             />
           </div>
         )}
@@ -158,20 +168,35 @@ function GameSettings() {
   );
 }
 
+function ThemeToggle() {
+  const { theme } = useServices();
+  const { theme: current } = useTheme();
+  const dark = current === 'dark';
+  return (
+    <Btn
+      iconOnly
+      icon={dark ? 'sun' : 'moon'}
+      className="topbar__theme"
+      aria-label="Dark theme"
+      aria-pressed={dark}
+      title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      onClick={() => theme.set(dark ? 'light' : 'dark')}
+    />
+  );
+}
+
 function MoreMenu() {
   const { open, setOpen, box, trigger } = usePopover();
   return (
     <div className="anchor" ref={box}>
-      <button
+      <Btn
         ref={trigger}
-        type="button"
-        className="icon-btn"
+        iconOnly
+        icon="more"
         aria-label="More actions"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-      >
-        <Glyph name="more" />
-      </button>
+      />
       {open && <MenuItems close={() => setOpen(false)} />}
     </div>
   );
@@ -179,8 +204,9 @@ function MoreMenu() {
 
 /** Mounted only while open, so a half-confirmed reset never survives closing the menu. */
 function MenuItems({ close }: { close: () => void }) {
-  const { store } = useServices();
+  const { store, theme } = useServices();
   const { canRedo } = useStoreState();
+  const { choice, theme: current } = useTheme();
   const [confirm, setConfirm] = useState<'family' | 'all' | null>(null);
   const reset = (kind: 'family' | 'all') => {
     if (confirm !== kind) return setConfirm(kind);
@@ -191,26 +217,40 @@ function MenuItems({ close }: { close: () => void }) {
     close();
   };
   return (
-    <div className="popover" role="group" aria-label="More actions" style={{ width: 260 }}>
-      <div className="stack" style={{ gap: 'var(--space-2)' }}>
-        <button
-          type="button"
-          className="btn menu-only-narrow"
+    <div className="popover popover--menu" role="group" aria-label="More actions">
+      <div className="menu">
+        <Btn
+          variant="quiet"
+          icon="redo"
+          className="menu-only-narrow"
           disabled={!canRedo}
           onClick={() => store.redo()}
         >
-          <Glyph name="redo" /> Redo
-        </button>
-        <button type="button" className="btn" onClick={() => reset('family')}>
+          Redo
+        </Btn>
+        <Btn
+          variant="quiet"
+          icon={current === 'dark' ? 'sun' : 'moon'}
+          className="menu-only-xs"
+          onClick={() => theme.set(current === 'dark' ? 'light' : 'dark')}
+        >
+          {current === 'dark' ? 'Light theme' : 'Dark theme'}
+        </Btn>
+        {choice !== 'system' && (
+          <Btn variant="quiet" icon={'restore'} onClick={() => theme.set('system')}>
+            Match system theme
+          </Btn>
+        )}
+        <Btn variant={confirm === 'family' ? 'danger' : 'quiet'} icon="trash" onClick={() => reset('family')}>
           {confirm === 'family' ? 'Confirm: clear this Paragon' : 'Clear this Paragon'}
-        </button>
-        <button type="button" className="btn" onClick={() => reset('all')}>
+        </Btn>
+        <Btn variant={confirm === 'all' ? 'danger' : 'quiet'} icon="trash" onClick={() => reset('all')}>
           {confirm === 'all' ? 'Confirm: reset everything' : 'Reset everything'}
-        </button>
-        <button type="button" className="btn btn--quiet" onClick={() => exportRaw(safeStorage())}>
+        </Btn>
+        <Btn variant="quiet" icon="copy" onClick={() => exportRaw(safeStorage())}>
           Download saved data
-        </button>
-        <span className="field__hint">Clearing can be undone.</span>
+        </Btn>
+        <span className="field__hint menu__note">Clearing can be undone.</span>
       </div>
     </div>
   );
@@ -222,49 +262,54 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar__inner">
+        <h1 className="brand">
+          <span className="brand__mark" aria-hidden="true">
+            <Glyph name="spark" />
+          </span>
+          Paragon Planner
+        </h1>
         <ParagonPicker />
         <div className="topbar__context">
-          <label className="sr-only" htmlFor="difficulty">
-            Difficulty
-          </label>
-          <select
-            id="difficulty"
-            className="field__input"
-            style={{ width: 'auto' }}
-            value={workspace.game.difficulty}
-            onChange={(e) =>
-              store.dispatch({ type: 'setGame', patch: { difficulty: e.target.value as Difficulty } })
-            }
-          >
-            {DIFFICULTIES.map((d) => (
-              <option key={d} value={d}>
-                {DIFFICULTY_LABEL[d]}
-              </option>
-            ))}
-          </select>
+          <div className="select">
+            <label className="sr-only" htmlFor="difficulty">
+              Difficulty
+            </label>
+            <select
+              id="difficulty"
+              value={workspace.game.difficulty}
+              onChange={(e) =>
+                store.dispatch({ type: 'setGame', patch: { difficulty: e.target.value as Difficulty } })
+              }
+            >
+              {DIFFICULTIES.map((d) => (
+                <option key={d} value={d}>
+                  {DIFFICULTY_LABEL[d]}
+                </option>
+              ))}
+            </select>
+            <Glyph name="chevron" />
+          </div>
           <GameSettings />
         </div>
         <div className="topbar__actions">
-          <button
-            type="button"
-            className="icon-btn"
+          <ThemeToggle />
+          <Btn
+            iconOnly
+            icon="undo"
             aria-label="Undo"
             title="Undo (Ctrl+Z)"
             disabled={!canUndo}
             onClick={store.undo}
-          >
-            <Glyph name="undo" />
-          </button>
-          <button
-            type="button"
-            className="icon-btn topbar__redo"
+          />
+          <Btn
+            iconOnly
+            icon="redo"
+            className="topbar__redo"
             aria-label="Redo"
             title="Redo (Ctrl+Shift+Z)"
             disabled={!canRedo}
             onClick={store.redo}
-          >
-            <Glyph name="redo" />
-          </button>
+          />
           <MoreMenu />
         </div>
       </div>

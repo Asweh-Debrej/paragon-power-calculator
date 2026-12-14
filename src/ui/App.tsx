@@ -9,6 +9,8 @@ import { PlanPanel } from './PlanPanel';
 import { SetupPanel } from './SetupPanel';
 import { TopBar } from './TopBar';
 import { iconCount } from './assets';
+import { Btn } from './Btn';
+import { Glyph } from './glyphs';
 
 const NOTICE_TEXT: Record<LoadNotice['kind'], string> = {
   corrupt:
@@ -51,7 +53,7 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
       } else if (o.kind === 'unreachable')
         setAnnounce(`Degree ${o.target} is not reachable with these limits.`);
       else if (o.kind === 'nothing-affordable') setAnnounce('Not enough cash to buy the Paragon yet.');
-      else setAnnounce('Showing cost by degree.');
+      else setAnnounce('Showing starting points by degree.');
     }, 600);
     return () => clearTimeout(t);
   }, [solverState, key, workspace]);
@@ -91,14 +93,16 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
         <div className="notices">
           {notice && !dismissed && (
             <div className="notice" role="status">
+              <Glyph name="info" />
               <span>{NOTICE_TEXT[notice.kind]}</span>
-              <button type="button" className="btn btn--small" onClick={() => setDismissed(true)}>
+              <Btn size="sm" onClick={() => setDismissed(true)}>
                 OK
-              </button>
+              </Btn>
             </div>
           )}
           {saveFailed && (
             <div className="notice" role="status">
+              <Glyph name="alert" />
               <span>Saving failed (storage full or blocked). Your changes stay in this tab only.</span>
             </div>
           )}
@@ -113,16 +117,17 @@ export function App({ notice, saveFailed }: { notice: LoadNotice | null; saveFai
       {toast && (
         <div className="toast" role="status">
           <span>{toast}</span>
-          <button
-            type="button"
-            className="btn"
+          <Btn
+            size="sm"
+            variant="accent"
+            icon="undo"
             onClick={() => {
               store.undo();
               setHiddenSeq(labelSeq);
             }}
           >
             Undo
-          </button>
+          </Btn>
         </div>
       )}
       <div className="sr-only" aria-live="polite" role="status">
@@ -161,22 +166,23 @@ function MobileBar({ currentKey }: { currentKey: string | null }) {
       text = `Degree ${r.degree} · ${formatCash(r.cashHi)}`;
     } else if (o.kind === 'unreachable') text = `Degree ${o.target} not reachable`;
     else if (o.kind === 'nothing-affordable') text = 'Not enough cash yet';
-    else text = 'Cost by degree';
+    else text = 'Pick a degree';
   } else if (s.status === 'pending') text = 'Updating';
   return (
     <div className="mobile-bar" hidden={!visible || typing}>
-      <span className="num" style={{ fontWeight: 700 }}>
-        {text}
-      </span>
-      <button
-        type="button"
-        className="btn btn--primary"
+      <span className="mobile-bar__text num">{text}</span>
+      <Btn
+        variant="primary"
+        icon="arrow"
         onClick={() =>
-          document.getElementById('plan-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          document.getElementById('plan-result')?.scrollIntoView({
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            block: 'start',
+          })
         }
       >
         View plan
-      </button>
+      </Btn>
     </div>
   );
 }
@@ -185,6 +191,7 @@ function Footer() {
   const { profile } = useServices();
   return (
     <footer className="footer">
+      <p className="footer__brand">Paragon Planner v1.1</p>
       <p>
         Rules and prices: {profile.label} (
         <a

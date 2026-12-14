@@ -7,6 +7,15 @@ import { useServices, useStoreState } from './context';
 import { GameIcon } from './GameIcon';
 import { Glyph } from './glyphs';
 
+/** The Paragon portrait on its gold sunburst: the app's identity anchor. Decorative. */
+export function Portrait({ id, size }: { id: FamilyId; size: number }) {
+  return (
+    <span className="portrait" style={{ width: size, height: size }} aria-hidden="true">
+      <GameIcon src={paragonIcon(id)} alt="" size={Math.round(size * 0.86)} fallback="" />
+    </span>
+  );
+}
+
 export function ParagonPicker() {
   const { profile, store } = useServices();
   const { workspace } = useStoreState();
@@ -16,8 +25,14 @@ export function ParagonPicker() {
   const panel = useRef<HTMLDivElement>(null);
   const listId = useId();
   const families = profile.families;
+  const difficulty = workspace.game.difficulty;
   const active = families.find((f) => f.id === workspace.active)!;
-  const price = priceTable(profile, active, workspace.game.difficulty).paragon;
+  const price = (id: FamilyId) =>
+    priceTable(
+      profile,
+      families.find((f) => f.id === id)!,
+      difficulty,
+    ).paragon;
 
   const close = (refocus = true) => {
     setOpen(false);
@@ -48,7 +63,8 @@ export function ParagonPicker() {
   }, [open, focus]);
 
   const onKey = (e: React.KeyboardEvent) => {
-    const cols = window.matchMedia('(max-width: 719px)').matches ? 4 : 7;
+    const grid = panel.current?.querySelector('.picker__grid');
+    const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').length : 7;
     const n = families.length;
     const move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols } as Record<string, number>;
     if (e.key in move) {
@@ -73,13 +89,11 @@ export function ParagonPicker() {
         aria-controls={open ? listId : undefined}
         onClick={() => (open ? close() : openPanel())}
       >
-        <GameIcon src={paragonIcon(active.id)} alt="" size={44} fallback="" />
-        <span style={{ minWidth: 0 }}>
-          <span className="picker__name" style={{ display: 'block' }}>
-            {active.paragon}
-          </span>
+        <Portrait id={active.id} size={52} />
+        <span className="picker__text">
+          <span className="picker__name">{active.paragon}</span>
           <span className="picker__meta">
-            {active.tower} · <span className="num">{formatCash(price)}</span>
+            {active.tower} · <span className="num">{formatCash(price(active.id))}</span>
           </span>
         </span>
         <span className="sr-only">, change Paragon</span>
@@ -89,6 +103,9 @@ export function ParagonPicker() {
       </button>
       {open && (
         <div ref={panel} className="picker__panel">
+          <p className="picker__heading" aria-hidden="true">
+            Choose a Paragon
+          </p>
           <div
             id={listId}
             role="listbox"
@@ -114,9 +131,17 @@ export function ParagonPicker() {
                 }}
                 onFocus={() => setFocus(i)}
               >
-                <GameIcon src={paragonIcon(f.id)} alt="" size={44} fallback="" />
-                <span>{f.paragon}</span>
-                <span className="picker__option-tower">{f.tower}</span>
+                <Portrait id={f.id} size={60} />
+                <span className="picker__option-name">{f.paragon}</span>
+                <span className="picker__option-meta">
+                  {f.tower}
+                  <span className="num"> · {formatCash(price(f.id))}</span>
+                </span>
+                {f.id === workspace.active && (
+                  <span className="picker__check" aria-hidden="true">
+                    <Glyph name="check" />
+                  </span>
+                )}
               </div>
             ))}
           </div>

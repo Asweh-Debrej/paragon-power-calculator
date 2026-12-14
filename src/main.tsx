@@ -1,5 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/figtree/wght.css';
+import '@fontsource-variable/fredoka/wght.css';
 import './styles/app.css';
 import { PROFILE_RESULT } from './data';
 import { createStore } from './app/store';

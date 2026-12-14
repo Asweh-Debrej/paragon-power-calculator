@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { fill, fresh, ownAllT5s, settled } from './helpers';
+import { calm, fill, fresh, ownAllT5s, settled } from './helpers';
 
 const noOverflow = async (page: import('@playwright/test').Page) => {
   const { vw, sw } = await page.evaluate(() => ({
@@ -32,6 +32,7 @@ test('@layout no horizontal overflow with a long recipe and an open editor', asy
 test('@layout @mobile accessibility scan of the main states', async ({ page }) => {
   await fresh(page);
   const scan = async () => {
+    await calm(page);
     const r = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();

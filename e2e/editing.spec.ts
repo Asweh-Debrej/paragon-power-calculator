@@ -52,7 +52,7 @@ test('A10 blank and zero stay distinct after reload', async ({ page }) => {
   await page.getByLabel('Cash available now', { exact: true }).fill('');
   await page.getByLabel('Cash available now', { exact: true }).press('Tab');
   await settled(page);
-  await expect(result(page).getByText('Cost by degree', { exact: false })).toBeVisible();
+  await expect(result(page).getByText('Where to start', { exact: false })).toBeVisible();
 });
 
 test('A08 apply a plan, then undo restores towers and budget together', async ({ page }) => {
@@ -85,7 +85,7 @@ test('A12 switching Paragons keeps each inventory separate', async ({ page }) =>
   await page.getByRole('option', { name: /Goliath Doomship/ }).click();
   await expect(page.getByRole('button', { name: /Goliath Doomship/ })).toBeFocused();
   await expect(page.getByLabel('Pops', { exact: true })).toHaveValue('');
-  await expect(page.getByText('No T5s yet', { exact: false })).toBeVisible();
+  await expect(page.getByText('Not buildable yet', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: /change Paragon/ }).click();
   await page.keyboard.press('Home');
   await page.keyboard.press('Enter');
@@ -130,7 +130,9 @@ test('A14/A15 unreachable target keeps the target and names the shortfall', asyn
 test('A16 missing artwork falls back to text, never a broken image', async ({ page }) => {
   await page.route(/\.webp$/, (r) => r.abort());
   await fresh(page);
-  await expect(page.locator('img.gicon')).toHaveCount(0);
+  // Offscreen icons load lazily, so check what is on screen: every visible icon fell back to text.
+  await expect(page.locator('img.gicon:visible')).toHaveCount(0);
+  await expect(page.locator('.gicon--fallback:visible').first()).toBeVisible();
   await expect(page.getByRole('button', { name: /change Paragon/ })).toBeVisible();
 });
 

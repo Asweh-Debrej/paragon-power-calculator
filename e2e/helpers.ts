@@ -23,3 +23,12 @@ export async function fill(page: Page, label: string | RegExp, value: string) {
 export async function ownAllT5s(page: Page) {
   await page.getByRole('button', { name: 'I own all 3' }).click();
 }
+
+/** Waits for finite CSS animations (entrances, the degree pop) to end, so scans see settled colours. */
+export async function calm(page: Page) {
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
+  );
+}

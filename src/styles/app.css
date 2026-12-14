@@ -679,6 +679,26 @@ strong {
   align-items: center;
   gap: 2px;
 }
+/* The repository link: off to the side of the calculator controls, set apart by space, not a rule. */
+.topbar__repo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--muted);
+  transition:
+    color var(--motion-fast),
+    background var(--motion-fast);
+}
+.topbar__repo:hover {
+  color: var(--text);
+  background: var(--surface-tint);
+}
+a.btn {
+  text-decoration: none;
+}
 .select {
   position: relative;
   display: inline-flex;
@@ -2232,6 +2252,9 @@ strong {
     margin-left: auto;
   }
   .topbar__redo {
+    display: none;
+  }
+  .topbar__repo {
     display: none;
   }
   .menu-only-narrow {

@@ -5,7 +5,8 @@ import { difficultyPrice } from '../domain/prices';
 import { exportRaw, safeStorage } from '../app/persistence';
 import { Btn } from './Btn';
 import { useServices, useStoreState, useTheme } from './context';
-import { Glyph } from './glyphs';
+import { GitHubMark, Glyph } from './glyphs';
+import { REPO_URL } from '../app/site';
 import { NumberField } from './NumberField';
 import { ParagonPicker } from './ParagonPicker';
 
@@ -252,6 +253,18 @@ function MenuItems({ close }: { close: () => void }) {
         <Btn variant="quiet" icon="copy" onClick={() => exportRaw(safeStorage())}>
           Download saved data
         </Btn>
+        <a
+          className="btn btn--quiet menu-only-narrow"
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="btn__face">
+            <GitHubMark size={18} />
+            Source on GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
+          </span>
+        </a>
       </div>
     </div>
   );
@@ -310,6 +323,16 @@ export function TopBar() {
           />
           <MoreMenu />
         </div>
+        <a
+          className="topbar__repo"
+          href={REPO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Source on GitHub"
+        >
+          <GitHubMark />
+          <span className="sr-only">Source on GitHub (opens in a new tab)</span>
+        </a>
       </div>
     </header>
   );

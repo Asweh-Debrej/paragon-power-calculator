@@ -15,7 +15,7 @@ import type { SolveOutcome, SolveRequest } from '../solver/search';
 import type { Route } from '../solver/routes';
 import { editRecipe, lineLimits, sameLines, sliderOf, type LineEdit } from '../app/draft';
 import { familyState } from '../app/schema';
-import { paragonIcon, totemIcon, towerIcon } from './assets';
+import { cashIcon, paragonIcon, totemIcon, towerIcon } from './assets';
 import { Btn } from './Btn';
 import { useServices, useStoreState } from './context';
 import { LaneGrid, Pips, upgradeName } from './CrosspathEditor';
@@ -91,7 +91,7 @@ function describe(
         title: 'Cash slider',
         parts: ['Cash slider', '', ''],
         kind: '',
-        icon: null,
+        icon: cashIcon(),
         amount: formatCash(a.amount),
       };
   }
@@ -247,7 +247,7 @@ function Ladder({ routes, chosen, onPick }: { routes: Route[]; chosen: Route; on
       </ul>
       {shown.length < routes.length && (
         <p className="field__hint ladder__more">
-          Showing {shown.length} of {routes.length}. For another count, set Max new towers under Limits.
+          Showing {shown.length} of {routes.length}
         </p>
       )}
     </details>
@@ -390,7 +390,7 @@ export function RouteView({
       <li key={`${a.kind}${i}`} className="step" data-kind={a.kind}>
         <span className="step__art">
           {d.icon ? (
-            <GameIcon src={d.icon} alt="" size={40} fallback={family.tower} />
+            <GameIcon src={d.icon} alt="" size={40} fallback={a.kind === 'slider' ? '$' : family.tower} />
           ) : (
             <span className="step__glyph" aria-hidden="true">
               <Glyph name={a.kind === 'slider' ? 'wallet' : 'spark'} />

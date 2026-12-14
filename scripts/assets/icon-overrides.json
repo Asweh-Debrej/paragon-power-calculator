@@ -65,6 +65,7 @@
       "file": "GuildedMagicUpgradeIcon.png",
       "why": "Guided Magic: wiki file name has a typo"
     },
-    "totem": { "file": "ParagonPowerTotem.png", "why": "Geraldo shop item" }
+    "totem": { "file": "ParagonPowerTotem.png", "why": "Geraldo shop item" },
+    "cash": { "file": "Money icon.png", "why": "BTD6 cash icon, shown on the wiki's Money article" }
   }
 }

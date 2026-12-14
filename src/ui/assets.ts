@@ -17,6 +17,8 @@ export const baseIcon = (f: FamilyId) => at(`${f}/base.webp`);
 /** The round icon of one upgrade, for upgrade choices and build steps. */
 export const upgradeIcon = (f: FamilyId, lane: number, tier: number) => at(`${f}/${lane}-${tier}.webp`);
 export const totemIcon = () => at('totem.webp');
+/** The game's cash coins, for the cash slider. */
+export const cashIcon = () => at('cash.webp');
 
 /**
  * The tower as players see it, whose look changes with every tier: the portrait for its main

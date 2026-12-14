@@ -12,7 +12,15 @@ const UA = { 'User-Agent': 'paragon-planner-asset-script' };
 const FETCHED = new Date().toISOString().slice(0, 10);
 // paragon and upgrade are the round upgrade icons; paragon-portrait, base and portrait show the
 // tower itself, which changes look with every tier on a single path.
-const SIZES = { paragon: 96, 'paragon-portrait': 96, base: 80, portrait: 80, upgrade: 80, totem: 64 };
+const SIZES = {
+  paragon: 96,
+  'paragon-portrait': 96,
+  base: 80,
+  portrait: 80,
+  upgrade: 80,
+  totem: 64,
+  cash: 64,
+};
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const sha1 = (buf) => createHash('sha1').update(buf).digest('hex');
@@ -119,6 +127,7 @@ async function main() {
     );
   }
   wanted.push({ key: 'totem', kind: 'totem', label: 'Paragon Power Totem', candidates: [] });
+  wanted.push({ key: 'cash', kind: 'cash', label: 'Cash', candidates: [] });
 
   const probe = await imageInfo([
     ...new Set(wanted.flatMap((w) => [overrides[w.key]?.file, ...w.candidates].filter(Boolean))),
@@ -214,8 +223,8 @@ async function main() {
     }
     const [kind, family, tier] = w.key.split(':');
     const rel =
-      kind === 'totem'
-        ? 'totem.webp'
+      kind === 'totem' || kind === 'cash'
+        ? `${kind}.webp`
         : kind === 'upgrade'
           ? `${family}/${tier}.webp`
           : kind === 'portrait'
@@ -286,7 +295,7 @@ async function main() {
         `<section><h2>${f.tower}</h2><div class="row">${cell(`paragon:${f.id}`)}${cell(`paragon-portrait:${f.id}`)}${cell(`base:${f.id}`)}</div>${[0, 1, 2].map((l) => ['upgrade', 'portrait'].map((k) => `<div class="row">${[1, 2, 3, 4, 5].map((t) => cell(`${k}:${f.id}:${l}-${t}`)).join('')}</div>`).join('')).join('')}</section>`,
     )
     .join('');
-  const sheet = `<!doctype html><meta charset="utf-8"><title>Asset contact sheet</title><style>body{font:13px system-ui;margin:16px;background:#f8f7f3}.row{display:flex;gap:6px;margin-bottom:4px}figure{margin:0;width:96px;text-align:center}img{width:48px;height:48px;object-fit:contain}figcaption{font-size:10px}.missing{color:#a32727}</style><h1>Icons fetched ${FETCHED}</h1><div class="row">${cell('totem')}</div>${rows}`;
+  const sheet = `<!doctype html><meta charset="utf-8"><title>Asset contact sheet</title><style>body{font:13px system-ui;margin:16px;background:#f8f7f3}.row{display:flex;gap:6px;margin-bottom:4px}figure{margin:0;width:96px;text-align:center}img{width:48px;height:48px;object-fit:contain}figcaption{font-size:10px}.missing{color:#a32727}</style><h1>Icons fetched ${FETCHED}</h1><div class="row">${cell('totem')}${cell('cash')}</div>${rows}`;
   await writeFile(join(ROOT, 'docs/verification/asset-contact-sheet.html'), sheet);
   const total = Object.values(items).reduce((s, i) => s + i.bytes, 0);
   console.log(`Wrote ${manifest.count} of ${expected.length} icons (${(total / 1024).toFixed(0)} KiB).`);

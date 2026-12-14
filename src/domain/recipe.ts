@@ -3,6 +3,7 @@ import { canUpgrade, isLegal, pathKey, t5Lane, type Lane, type Path } from './pa
 import {
   addRange,
   exact,
+  priceTable,
   scaleRange,
   towerCost,
   upgradeCost,
@@ -10,7 +11,7 @@ import {
   type PriceTable,
   type Range,
 } from './prices';
-import { evaluateRange, type DegreeRange } from './power';
+import { evaluateRange, powerForDegree, type DegreeRange } from './power';
 import {
   analyzeSetup,
   sliderMax,
@@ -170,6 +171,15 @@ export interface PlanLimits {
   extraPops: number;
   /** Maximum new placements, or null for no limit. */
   maxNewTowers: number | null;
+  /** Banned upgrades as "lane-tier" keys. A plan may not buy them (owned tiers are kept). */
+  bans?: readonly string[];
+}
+
+/** True when going from `from` to `to` buys a banned tier. */
+export function buysBanned(bans: ReadonlySet<string>, from: Path, to: Path): boolean {
+  for (let lane = 0; lane < 3; lane++)
+    for (let tier = from[lane]! + 1; tier <= to[lane]!; tier++) if (bans.has(`${lane}-${tier}`)) return true;
+  return false;
 }
 
 export interface PlanCheck {
@@ -193,6 +203,7 @@ export function checkPlan(
   const before = analyzeSetup(profile, familyId, setup, game);
   const table = before.table;
   const problems: string[] = [];
+  const bans = new Set(limits.bans ?? []);
   let newTowers = 0;
   let pops = 0;
   let totems = 0;
@@ -201,8 +212,11 @@ export function checkPlan(
       newTowers += a.count;
       if (!isLegal(a.path)) problems.push('illegal path');
       if (!(Number.isInteger(a.count) && a.count > 0)) problems.push('bad count');
+      if (buysBanned(bans, [0, 0, 0], a.path)) problems.push('banned upgrade');
     } else if (a.kind === 'upgrade') {
       if (!canUpgrade(a.from, a.to) || !isLegal(a.to)) problems.push('illegal upgrade');
+      else if (buysBanned(bans, a.from, a.to)) problems.push('banned upgrade');
+      if (!(Number.isInteger(a.count) && a.count > 0)) problems.push('bad count');
     } else if (a.kind === 'pops') pops += a.amount;
     else if (a.kind === 'totems') totems += a.count;
     else if (a.kind === 'slider') {
@@ -224,6 +238,78 @@ export function checkPlan(
   const range = evaluateRange(profile, after.powerInput);
   if (target !== null && range.low.degree < target) problems.push('target not reached');
   return { after, range, cost, newTowers, problems };
+}
+
+export interface Compensation {
+  /** The recipe with its slider replaced by the compensating amount (no slider action when 0). */
+  recipe: Recipe;
+  /** Forward check of `recipe`: the actual degree, cost and any broken limit. */
+  check: PlanCheck;
+  /** Smallest slider reaching the target, ignoring the budget; null if even the maximum cannot. */
+  sliderNeeded: number | null;
+  /** Extra cash the target would need beyond the budget (0 when it fits or no budget is set). */
+  cashShort: number;
+  /** Power still missing at the largest usable slider (0 when the target is reached). */
+  powerShort: number;
+}
+
+/**
+ * Keeps an edited recipe at `target` by changing only its final slider: the smallest legal amount
+ * (a multiple of the slider step, at most the slider maximum) that reaches the target under the
+ * guaranteed (low) model. Within a budget the slider never exceeds what is left after the rest of
+ * the recipe; when the target is out of reach it uses the smallest slider giving the best degree
+ * possible, and reports the shortfall. Every candidate is replayed through `checkPlan`.
+ */
+export function compensateSlider(
+  profile: Profile,
+  familyId: FamilyId,
+  setup: FamilySetup,
+  game: GameContext,
+  recipe: Recipe,
+  limits: PlanLimits,
+  target: number,
+): Compensation {
+  const family = profile.families.find((f) => f.id === familyId)!;
+  const table = priceTable(profile, family, game.difficulty);
+  const step = profile.slider.step;
+  const maxSteps = Math.floor(sliderMax(profile, table.paragon) / step);
+  const base = recipe.actions.filter((a) => a.kind !== 'slider');
+  const at = (steps: number): Recipe => ({
+    actions: steps > 0 ? [...base, { kind: 'slider', amount: steps * step }] : base,
+  });
+  const run = (steps: number) => checkPlan(profile, familyId, setup, game, at(steps), limits, target);
+  const degreeAt = (steps: number) => run(steps).range.low.degree;
+  /** Fewest slider steps in [0, cap] reaching `goal`, or null. Degree never falls as the slider grows. */
+  const fewest = (goal: number, cap: number): number | null => {
+    if (degreeAt(cap) < goal) return null;
+    let lo = 0;
+    let hi = cap;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (degreeAt(mid) >= goal) hi = mid;
+      else lo = mid + 1;
+    }
+    return lo;
+  };
+
+  const fixed = recipeCost(table, { actions: base }).total.hi;
+  const affordable =
+    game.budget === null
+      ? maxSteps
+      : Math.max(0, Math.min(maxSteps, Math.floor((game.budget - fixed) / step)));
+  const needed = fewest(target, maxSteps);
+  let steps: number;
+  if (needed !== null && needed <= affordable) steps = needed;
+  else steps = fewest(degreeAt(affordable), affordable) ?? 0;
+  const check = run(steps);
+  const reached = check.range.low.degree >= target;
+  return {
+    recipe: at(steps),
+    check,
+    sliderNeeded: needed === null ? null : needed * step,
+    cashShort: needed !== null && game.budget !== null ? Math.max(0, fixed + needed * step - game.budget) : 0,
+    powerShort: reached ? 0 : Math.max(0, powerForDegree(profile, target) - check.range.low.total),
+  };
 }
 
 export const laneOf = (a: PlanAction): Lane | null =>

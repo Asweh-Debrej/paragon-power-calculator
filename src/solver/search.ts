@@ -685,7 +685,11 @@ function finalize(
       ctx.req.setup,
       ctx.req.game,
       recipe,
-      { extraPops: ctx.req.limits.extraPops, maxNewTowers: ctx.req.limits.maxNewTowers },
+      {
+        extraPops: ctx.req.limits.extraPops,
+        maxNewTowers: ctx.req.limits.maxNewTowers,
+        bans: ctx.req.limits.bans,
+      },
       target,
     );
     if (check.problems.length || check.cost.total.hi !== p.cashHi) {

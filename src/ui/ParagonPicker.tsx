@@ -2,12 +2,12 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { FamilyId } from '../data/profile';
 import { formatCash } from '../domain/money';
 import { priceTable } from '../domain/prices';
-import { paragonIcon } from './assets';
+import { baseIcon, paragonIcon } from './assets';
 import { useServices, useStoreState } from './context';
 import { GameIcon } from './GameIcon';
 import { Glyph } from './glyphs';
 
-/** The Paragon portrait on its gold sunburst: the app's identity anchor. Decorative. */
+/** The Paragon portrait, the app's visual anchor. Game art only; decorative. */
 export function Portrait({ id, size }: { id: FamilyId; size: number }) {
   return (
     <span className="portrait" style={{ width: size, height: size }} aria-hidden="true">
@@ -131,6 +131,9 @@ export function ParagonPicker() {
                 }}
                 onFocus={() => setFocus(i)}
               >
+                <span className="picker__base" aria-hidden="true">
+                  <GameIcon src={baseIcon(f.id)} alt="" size={24} fallback="" />
+                </span>
                 <Portrait id={f.id} size={60} />
                 <span className="picker__option-name">{f.paragon}</span>
                 <span className="picker__option-meta">

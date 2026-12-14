@@ -858,6 +858,17 @@ strong {
 .picker__option-meta {
   color: var(--muted);
 }
+.picker__base {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-tint);
+}
 .picker__check {
   position: absolute;
   top: 6px;
